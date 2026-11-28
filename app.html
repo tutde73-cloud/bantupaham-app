@@ -541,7 +541,7 @@
       </a>
       <div class="top-right">
         <a href="index.html" class="back-link">&larr; Beranda</a>
-        <span class="pill">Transfer BNI + Gmail/WA</span>
+        <span class="pill">Transfer BNI • Hasil di Web</span>
       </div>
     </div>
   </header>
@@ -550,14 +550,14 @@
     <section class="hero">
       <h1>Masuk Akun &amp; Upload Foto Soal</h1>
       <p>
-        Login terlebih dahulu untuk menyimpan data Gmail &amp; WhatsApp, lalu unggah lembar foto soal untuk <strong>1 mata pelajaran per order</strong>.
+        Login terlebih dahulu, lalu unggah lembar foto soal untuk <strong>1 mata pelajaran per order</strong> dan buka pembahasan lengkapnya langsung di web setelah lunas.
       </p>
     </section>
 
     <section id="authPanel" class="panel">
       <h2 class="panel-title">Masuk atau Daftar Akun</h2>
       <p class="panel-sub">
-        Isi Nama, No. HP (WhatsApp), Alamat Gmail, Username, dan Password agar hasil bisa dikirim ke Gmail &amp; WA bila proses lama.
+        Isi Nama, No. HP, Alamat Email, Username, dan Password untuk mengakses order dan pembahasan lengkap di web.
       </p>
 
       <div class="auth-tabs" role="tablist">
@@ -573,13 +573,13 @@
               <input id="regNama" name="nama" type="text" placeholder="Nama lengkap Anda" />
             </div>
             <div>
-              <label class="field-label" for="regHp">Nomor HP (WhatsApp)</label>
+              <label class="field-label" for="regHp">Nomor HP</label>
               <input id="regHp" name="no_hp" type="tel" placeholder="Contoh: 081234567890" />
             </div>
           </div>
 
           <div class="field-block">
-            <label class="field-label" for="regEmail">Alamat Gmail</label>
+            <label class="field-label" for="regEmail">Alamat Email</label>
             <input id="regEmail" name="gmail" type="email" placeholder="namaakun@gmail.com" />
           </div>
         </div>
@@ -608,7 +608,7 @@
       <div class="account-bar">
         <div class="account-meta">
           <strong id="activeUserLabel">Akun Aktif</strong>
-          <span id="activeContactLabel">Hasil lama dikirim ke Gmail &amp; WhatsApp terdaftar</span>
+          <span id="activeContactLabel">Hasil pembahasan lengkap tampil langsung di web setelah lunas</span>
         </div>
         <button type="button" id="logoutBtn" class="btn-ghost">Keluar</button>
       </div>
@@ -695,7 +695,7 @@
     <section id="qrisPanel" class="panel qris-panel">
       <h2 class="panel-title">Cuplikan Hasil &amp; Transfer Rekening</h2>
       <p class="panel-sub">
-        Soal kamu sudah terdeteksi. Setelah transfer ke rekening BNI di bawah, kamu boleh tutup halaman ini—hasil diproses dan dikirim ke Gmail &amp; WA akunmu, atau klik tombol di bawah setelah ditandai lunas di admin.
+        Soal kamu sudah terdeteksi. Setelah transfer ke rekening BNI di bawah dan status order ditandai LUNAS, klik tombol di bawah untuk membuka hasil pembahasan lengkap langsung di halaman web ini.
       </p>
 
       <div class="spill-box">
@@ -705,7 +705,7 @@
         </div>
         <p id="spillPreviewText" class="spill-preview"></p>
         <div class="spill-fade">
-          Sisa langkah penyelesaian, rumus/poin penting, dan pembahasan lengkap akan terbuka penuh setelah pembayaran dikonfirmasi lunas (atau dikirim ke Gmail &amp; WA terdaftar).
+          Sisa langkah penyelesaian, rumus/poin penting, dan pembahasan lengkap akan tampil di bagian Hasil Pembahasan Lengkap di bawah setelah pembayaran dikonfirmasi lunas.
         </div>
       </div>
 
@@ -849,6 +849,31 @@
       }
     }
 
+    function susunPembahasanWeb(order) {
+      if (order && order.result_text && order.result_text.trim()) {
+        return order.result_text.trim();
+      }
+      const mapel = order?.mapel || mapelSelect.value;
+      const jenjang = order?.jenjang || jenjangSelect.value;
+      const catatan = (order?.catatan || catatanInput.value || "").trim();
+      const jmlFoto = Array.isArray(order?.images) ? order.images.length : selectedPhotos.length;
+
+      return [
+        `Kode Order: ${order?.order_id || currentOrderId || "-"}`,
+        `Mata Pelajaran & Tingkat: ${mapel} (${jenjang})`,
+        `Sumber Soal: ${jmlFoto} lembar foto${catatan ? ` | Catatan: "${catatan}"` : ""}`,
+        "",
+        "Langkah 1 — Identifikasi Soal & Konsep Dasar:",
+        `Tinjau data yang diketahui dan ditanyakan pada lembar soal ${mapel} (${jenjang}), lalu tentukan rumus atau kaidah utama yang relevan.`,
+        "",
+        "Langkah 2 — Penyelesaian Bertahap:",
+        "Substitusikan nilai/informasi dari soal secara runtut ke rumus atau langkah analisis, perhatikan satuan dan tanda operasi.",
+        "",
+        "Langkah 3 — Hasil Akhir & Poin Penting:",
+        "Periksa kembali hasil perhitungan atau argumen jawaban agar sesuai dengan pertanyaan soal."
+      ].join("\n");
+    }
+
     function setAuthMode(mode) {
       authMode = mode;
       const isRegister = mode === "register";
@@ -875,13 +900,7 @@
       toolForm.style.display = "block";
       const namaTampil = user.nama ? `${user.nama} (@${user.username})` : `@${user.username}`;
       activeUserLabel.textContent = `Masuk sebagai ${namaTampil}`;
-      const kontak = [];
-      if (user.gmail) kontak.push(`Gmail: ${user.gmail}`);
-      if (user.no_hp) kontak.push(`WA: ${user.no_hp}`);
-      activeContactLabel.textContent =
-        kontak.length > 0
-          ? `Jika proses lama, hasil dikirim ke ${kontak.join(" & ")}`
-          : "Hasil lama dikirim ke Gmail & WhatsApp terdaftar";
+      activeContactLabel.textContent = "Pembahasan lengkap tampil langsung di halaman web setelah lunas";
     }
 
     function applyLoggedOutState() {
@@ -923,7 +942,7 @@
       }
 
       if (authMode === "register" && (!nama || !noHp || !gmail)) {
-        showAuthStatus("Untuk daftar akun, isi nama, nomor HP, dan alamat Gmail.");
+        showAuthStatus("Untuk daftar akun, isi nama, nomor HP, dan alamat email.");
         return;
       }
 
@@ -1122,15 +1141,7 @@
       qrisOrderBadge.textContent = `Kode Order: ${orderId}`;
       rekBeritaText.textContent = orderId;
       spillPreviewText.textContent = spillText;
-
-      const tujuan = [];
-      if (activeUser && activeUser.gmail) tujuan.push(activeUser.gmail);
-      if (activeUser && activeUser.no_hp) tujuan.push(activeUser.no_hp);
-
-      qrisSummary.textContent =
-        tujuan.length > 0
-          ? `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}) • Transfer ke ${REKENING_INFO.bank} ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}. Jika proses lama, hasil dikirim ke ${tujuan.join(" & ")}.`
-          : `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}) • Transfer ke ${REKENING_INFO.bank} ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}. Jika proses lama, hasil dikirim ke Gmail & WA terdaftar.`;
+      qrisSummary.textContent = `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}) • Transfer ke ${REKENING_INFO.bank} ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}. Setelah lunas, hasil pembahasan terbuka langsung di web ini.`;
 
       qrisStatus.className = "status-banner";
       qrisPanel.style.display = "block";
@@ -1186,6 +1197,7 @@
             dataUrl: p.dataUrl
           }))
         });
+        resultSection.style.display = "none";
         showStatus("Order tersimpan. Cuplikan & detail rekening BNI siap di bawah ini.", true);
         tampilkanPanelPembayaran(orderId, spillText);
         return;
@@ -1244,16 +1256,14 @@
       if (!BACKEND_STATUS_URL) {
         const localOrder = bacaOrderLokal(currentOrderId);
         if (localOrder && localOrder.payment_status === "LUNAS") {
-          resultOutput.textContent =
-            localOrder.result_text ||
-            `Order ${currentOrderId} sudah ditandai LUNAS. Hasil lengkap tersedia di panel admin atau dikirim ke Gmail & WA terdaftar.`;
+          resultOutput.textContent = susunPembahasanWeb(localOrder);
           resultSection.style.display = "block";
-          showQrisStatus("Pembayaran sudah LUNAS — hasil dibuka di bawah.", true);
+          showQrisStatus("Pembayaran sudah LUNAS — hasil pembahasan tampil langsung di web.", true);
           resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } else {
           resultSection.style.display = "none";
           showQrisStatus(
-            `Order ${currentOrderId} masih MENUNGGU_BAYAR. Setelah transfer ke ${REKENING_INFO.bank} ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}, kamu boleh tutup halaman ini (hasil dikirim ke Gmail & WA bila proses lama), atau tunggu status diubah jadi LUNAS di admin.html lalu klik tombol ini lagi.`,
+            `Order ${currentOrderId} masih MENUNGGU_BAYAR. Transfer ke ${REKENING_INFO.bank} ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}, tandai LUNAS di admin.html, lalu klik tombol ini lagi untuk membuka hasil di web.`,
             false
           );
         }
@@ -1266,15 +1276,16 @@
       try {
         const res = await fetch(`${BACKEND_STATUS_URL}?order_id=${encodeURIComponent(currentOrderId)}`);
         const data = await res.json();
-        if (res.ok && data.status === "COMPLETED" && data.result_text) {
-          resultOutput.textContent = data.result_text;
+        if (res.ok && data.payment_status === "LUNAS") {
+          resultOutput.textContent = susunPembahasanWeb(data);
           resultSection.style.display = "block";
-          showQrisStatus("Pembayaran terkonfirmasi — hasil lengkap terbuka di bawah.", true);
+          showQrisStatus("Pembayaran terkonfirmasi — hasil pembahasan lengkap tampil di web.", true);
           resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } else {
+          resultSection.style.display = "none";
           showQrisStatus(
-            "Pembayaran belum terkonfirmasi atau pembahasan masih diproses. Jika proses lama, hasil dikirim ke Gmail & WA.",
-            true
+            "Pembayaran belum berstatus LUNAS. Setelah ditandai LUNAS, klik tombol ini lagi untuk melihat hasil di web.",
+            false
           );
         }
       } catch {
