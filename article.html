@@ -33,6 +33,19 @@
     rel="stylesheet"
   />
 
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      showMathMenu: false,
+      messageStyle: "none"
+    });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_SVG"></script>
+
   <style>
     :root {
       --bg: #f3f5fb;
@@ -318,6 +331,112 @@
       box-shadow: 0 8px 20px rgba(79, 70, 229, 0.24);
     }
 
+    .related-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .related-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .related-all-link {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .related-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .related-card:hover {
+      transform: translateY(-2px);
+      border-color: #c7d2fe;
+      background: #ffffff;
+    }
+
+    .related-card__thumb {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .related-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .related-card__title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .related-card__summary {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .related-card__cta {
+      margin-top: auto;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .related-empty {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px dashed #d5dbe8;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
     .site-footer {
       max-width: 860px;
       margin: 0 auto 36px;
@@ -381,6 +500,16 @@
         <a class="btn-primary" href="app.html">Kirim Soal Sekarang →</a>
       </div>
     </article>
+
+    <section class="card" id="relatedArticlesSection" aria-label="Artikel Lainnya">
+      <div class="related-head">
+        <h2>Artikel Belajar Lainnya</h2>
+        <a class="related-all-link" href="journal.html">Lihat Semua Artikel →</a>
+      </div>
+      <div id="relatedArticlesList" class="related-grid">
+        <div class="related-empty">Memuat daftar artikel lainnya...</div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -400,7 +529,7 @@
     ]);
 
     function escapeHtml(text = "") {
-      return text
+      return String(text)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -409,7 +538,7 @@
     }
 
     function formatInlineBold(text = "") {
-      return text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      return String(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     }
 
     function plainOrMarkdownToHtml(rawText = "") {
@@ -528,6 +657,17 @@
       return (div.textContent || "").trim();
     }
 
+    function triggerMathJaxTypeset(elements = []) {
+      const queue = window.MathJax && window.MathJax.Hub;
+      if (!queue) return;
+      const targets = elements.filter(Boolean);
+      if (targets.length) {
+        queue.Queue(["Typeset", queue, targets]);
+      } else {
+        queue.Queue(["Typeset", queue]);
+      }
+    }
+
     function applySeoMeta({ title, description, canonicalUrl, indexable, imageUrl, schemaObj }) {
       document.title = title;
       document.getElementById("metaDescription").setAttribute("content", description);
@@ -567,6 +707,66 @@
       };
     }
 
+    async function loadRelatedArticles(currentSlug = "") {
+      const listEl = document.getElementById("relatedArticlesList");
+      if (!listEl) return;
+
+      try {
+        const { data, error } = await sb
+          .from("articles")
+          .select("id, title, slug, topic, read_time, summary, cover_image, created_at")
+          .eq("is_published", true)
+          .order("created_at", { ascending: false })
+          .limit(8);
+
+        if (error) {
+          listEl.innerHTML = `<div class="related-empty">Belum dapat memuat artikel lainnya. <a href="journal.html">Buka Jurnal</a></div>`;
+          return;
+        }
+
+        const others = (Array.isArray(data) ? data : [])
+          .filter((item) => item && item.slug && String(item.slug).toLowerCase() !== String(currentSlug).toLowerCase())
+          .slice(0, 6);
+
+        if (!others.length) {
+          listEl.innerHTML = `<div class="related-empty">Belum ada artikel lain yang dipublikasikan. Lihat semua panduan di <a href="journal.html">Halaman Jurnal</a>.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = others
+          .map((item) => {
+            const safeSlug = encodeURIComponent(item.slug);
+            const titleText = stripTags(item.title || "Artikel Belajar");
+            const summaryText = stripTags(item.summary || "") || "Baca panduan lengkap dan contoh soal pembahasan di SatisfyNex.";
+            const topicText = stripTags(item.topic || "Panduan");
+            const readTimeText = stripTags(item.read_time || "");
+            const thumb = resolveImageUrl(item.cover_image);
+
+            const thumbHtml = thumb
+              ? `<img class="related-card__thumb" src="${escapeHtml(thumb)}" alt="${escapeHtml(titleText)}" loading="lazy" onerror="this.style.display='none'" />`
+              : "";
+
+            return `
+              <a class="related-card" href="article.html?slug=${safeSlug}">
+                ${thumbHtml}
+                <div class="related-card__meta">
+                  <span class="topic-pill">${escapeHtml(topicText)}</span>
+                  <span>${escapeHtml(readTimeText)}</span>
+                </div>
+                <div class="related-card__title">${escapeHtml(titleText)}</div>
+                <p class="related-card__summary">${escapeHtml(summaryText)}</p>
+                <span class="related-card__cta">Baca artikel →</span>
+              </a>
+            `;
+          })
+          .join("");
+
+        triggerMathJaxTypeset([listEl]);
+      } catch (err) {
+        listEl.innerHTML = `<div class="related-empty">Lihat panduan lainnya di <a href="journal.html">Halaman Jurnal</a>.</div>`;
+      }
+    }
+
     function renderFallback(rawSlug, messageText) {
       const fallbackCanonical = "https://satisfynex.com/journal.html";
       renderCover("", "");
@@ -591,6 +791,8 @@
       document.getElementById("artTitle").textContent = "Artikel Belum Tersedia";
       document.getElementById("artSummary").textContent = messageText;
       document.getElementById("artBody").innerHTML = `<p><a href="journal.html">← Kembali ke daftar artikel di Jurnal</a></p>`;
+
+      loadRelatedArticles(rawSlug);
     }
 
     (async function initArticleFromSupabase() {
@@ -652,7 +854,7 @@
 
         renderCover(coverUrl, cleanTitle);
         applySeoMeta({
-          title: `${cleanTitle} — SatisfyNex`,
+          title: `${stripTags(cleanTitle)} — SatisfyNex`,
           description: plainSummary.slice(0, 160),
           canonicalUrl,
           indexable: true,
@@ -660,13 +862,20 @@
           schemaObj
         });
 
+        const titleEl = document.getElementById("artTitle");
+        const summaryEl = document.getElementById("artSummary");
+        const bodyEl = document.getElementById("artBody");
+
         document.getElementById("artTopic").textContent = data.topic || "Panduan";
         document.getElementById("artReadTime").textContent = data.read_time || "";
         document.getElementById("artSlugBadge").textContent = `slug: ${data.slug}`;
         document.getElementById("crumbCurrent").textContent = data.slug;
-        document.getElementById("artTitle").textContent = cleanTitle;
-        document.getElementById("artSummary").innerHTML = sanitizeHtml(data.summary || "");
-        document.getElementById("artBody").innerHTML = formatArticleBody(data.content_html || "");
+        titleEl.innerHTML = sanitizeHtml(cleanTitle);
+        summaryEl.innerHTML = sanitizeHtml(data.summary || "");
+        bodyEl.innerHTML = formatArticleBody(data.content_html || "");
+
+        triggerMathJaxTypeset([titleEl, summaryEl, bodyEl]);
+        loadRelatedArticles(data.slug);
       } catch (err) {
         renderFallback(rawSlug, err.message || "Terjadi kesalahan saat memuat artikel.");
       }
