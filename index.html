@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BantuPaham — Ruang Pemahaman &amp; Latihan Soal</title>
+  <title>SatisfyNex — Ruang Pemahaman &amp; Latihan Soal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -141,7 +141,7 @@
 
     .hero {
       text-align: center;
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto 28px;
     }
 
@@ -175,6 +175,7 @@
       border-radius: 20px;
       padding: 26px;
       box-shadow: 0 18px 45px -24px rgba(20, 21, 24, 0.14);
+      margin-bottom: 20px;
     }
 
     @media (max-width: 600px) {
@@ -189,87 +190,64 @@
       }
     }
 
-    .section-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-
-    .tier-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    /* Kotak Akun / Login */
+    .account-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    @media (max-width: 600px) {
-      .tier-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tier-card {
-      border: 1.5px solid var(--line);
+      background: #fcfbf9;
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 16px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      background: var(--surface);
-      text-align: left;
+      margin-bottom: 20px;
     }
 
-    .tier-card:hover {
-      border-color: var(--line-strong);
+    .account-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
-    .tier-card.active {
-      border-color: var(--accent);
-      background: #fcfbf9;
-      box-shadow: 0 6px 18px -10px rgba(20, 21, 24, 0.22);
-    }
-
-    .tier-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .tier-title {
-      font-weight: 700;
-      font-size: 14px;
+    .account-meta strong {
       color: var(--ink);
+      display: block;
+      font-size: 14px;
     }
 
-    .tier-badge {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       background: var(--surface-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 18px;
     }
 
-    .tier-card.active .tier-badge {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .tier-desc {
-      font-size: 12.5px;
+    .auth-tab {
+      border: 0;
+      background: transparent;
       color: var(--ink-muted);
-      margin: 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(20, 21, 24, 0.08);
     }
 
     .field-row {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 640px) {
@@ -288,6 +266,9 @@
 
     select,
     input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"],
     textarea {
       width: 100%;
       border: 1px solid var(--line-strong);
@@ -302,14 +283,123 @@
 
     select:focus,
     input[type="text"]:focus,
+    input[type="tel"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
     textarea:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(24, 26, 31, 0.08);
     }
 
+    .upload-box {
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fcfbf9;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      margin-bottom: 16px;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: #f9f7f2;
+    }
+
+    .upload-input {
+      display: none;
+    }
+
+    .upload-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .upload-trigger:hover {
+      border-color: var(--accent);
+    }
+
+    .upload-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .preview-wrap {
+      margin-top: 14px;
+      display: none;
+      text-align: left;
+    }
+
+    .preview-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .preview-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .preview-img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .preview-meta {
+      min-width: 0;
+    }
+
+    .preview-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-size {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .btn-remove {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     textarea {
-      min-height: 170px;
+      min-height: 110px;
       resize: vertical;
       line-height: 1.6;
     }
@@ -357,6 +447,18 @@
       cursor: not-allowed;
     }
 
+    .btn-ghost {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
     .fine-print {
       margin-top: 14px;
       padding-top: 14px;
@@ -386,7 +488,6 @@
     }
 
     .result-panel {
-      margin-top: 22px;
       display: none;
     }
 
@@ -405,18 +506,6 @@
       margin: 0;
     }
 
-    .btn-ghost {
-      border: 1px solid var(--line-strong);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
     .result-body {
       white-space: pre-wrap;
       background: #fcfbf9;
@@ -427,7 +516,6 @@
       line-height: 1.7;
     }
 
-    /* Bagian Penjelasan Panjang di Bawah */
     .info-section {
       margin-top: 44px;
       display: grid;
@@ -470,6 +558,23 @@
 
     .info-card p:last-child {
       margin-bottom: 0;
+    }
+
+    .subject-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .subject-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
     .info-list {
@@ -516,51 +621,109 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <span class="brand-mark">B</span>
+        <span class="brand-mark">S</span>
         <div class="brand-text">
-          <span class="brand-name">BantuPaham</span>
-          <span class="brand-sub">Alat bantu uraian langkah, poin inti, &amp; latihan soal</span>
+          <span class="brand-name">SatisfyNex</span>
+          <span class="brand-sub">Upload foto soal, bahas langkah &amp; kirim hasil ke Gmail / WA</span>
         </div>
       </div>
       <div class="top-actions">
-        <a href="#tentang-web" class="top-link">Cara Kerja &amp; Info</a>
-        <span class="pill">QRIS Otomatis</span>
+        <a href="#tentang-web" class="top-link">Mapel &amp; Info</a>
+        <span class="pill">QRIS + Gmail/WA</span>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="hero-kicker">BantuPaham &bull; Alat Bantu Pemahaman Mandiri</span>
-      <h1>Urai Langkah &amp; Pahami Konsep Lebih Cepat</h1>
+      <span class="hero-kicker">SatisfyNex &bull; Alat Bantu Pemahaman Mandiri</span>
+      <h1>Upload Foto Soal &amp; Pahami Langkahnya</h1>
       <p>
-        Web ini membantu menguraikan langkah penyelesaian soal, merangkum poin penting materi, dan menyediakan latihan serupa secara otomatis—dirancang untuk mempercepat pemahaman, bukan menyalin jawaban mentah.
+        Masuk ke akun Anda, unggah foto soal atau catatan materi, lalu dapatkan uraian langkah penyelesaian dan latihan serupa. Jika prosesnya memakan waktu lebih lama, hasil juga dikirimkan otomatis ke Gmail dan WhatsApp Anda.
       </p>
     </section>
 
-    <form id="toolForm" class="panel">
-      <span class="section-label">1. Pilih Mode Pembahasan</span>
-      <div class="tier-grid" id="tierGrid">
-        <button type="button" class="tier-card active" data-paket="5_soal" data-max="2500">
-          <div class="tier-top">
-            <span class="tier-title">Mode Mendalam</span>
-            <span class="tier-badge">Maks. 5 Soal</span>
-          </div>
-          <p class="tier-desc">Langkah detail per bagian + contoh latihan serupa.</p>
-        </button>
+    <!-- Panel Wajib Login / Daftar Akun -->
+    <section id="authPanel" class="panel">
+      <h2 style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; margin: 0 0 6px;">
+        Masuk atau Daftar Akun Terlebih Dahulu
+      </h2>
+      <p style="margin: 0 0 16px; font-size: 13.5px; color: var(--ink-muted);">
+        Alamat Gmail dan nomor HP/WhatsApp dipakai untuk mengirimkan hasil apabila pemrosesan soal berjalan lebih lama dari perkiraan.
+      </p>
 
-        <button type="button" class="tier-card" data-paket="10_soal" data-max="5000">
-          <div class="tier-top">
-            <span class="tier-title">Mode Bundel Terstruktur</span>
-            <span class="tier-badge">Maks. 10 Soal</span>
-          </div>
-          <p class="tier-desc">Alasan ringkas untuk pilihan ganda &amp; kerangka poin esai.</p>
-        </button>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tabLogin" class="auth-tab active">Login Akun</button>
+        <button type="button" id="tabRegister" class="auth-tab">Daftar Akun Baru</button>
       </div>
 
-      <input type="hidden" id="paket" name="paket" value="5_soal" />
+      <form id="authForm">
+        <div id="registerFields" style="display: none;">
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="regNama">Nama Lengkap</label>
+              <input id="regNama" name="nama" type="text" placeholder="Nama lengkap Anda" />
+            </div>
+            <div>
+              <label class="field-label" for="regHp">Nomor HP (WhatsApp)</label>
+              <input id="regHp" name="no_hp" type="tel" placeholder="Contoh: 081234567890" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label class="field-label" for="regEmail">Alamat Gmail</label>
+            <input id="regEmail" name="gmail" type="email" placeholder="namaakun@gmail.com" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="authUser">Username</label>
+            <input id="authUser" name="username" type="text" placeholder="Masukkan username" required />
+          </div>
+          <div>
+            <label class="field-label" for="authPassword">Password</label>
+            <input id="authPassword" name="password" type="password" placeholder="Masukkan password" required />
+          </div>
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="btn-primary">
+          <span>Masuk ke SatisfyNex</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+
+        <div id="authStatus" class="status-banner"></div>
+      </form>
+    </section>
+
+    <!-- Panel Utama Setelah Login -->
+    <form id="toolForm" class="panel" style="display: none;">
+      <div class="account-bar">
+        <div class="account-meta">
+          <strong id="activeUserLabel">Akun Aktif</strong>
+          <span id="activeContactLabel">Hasil lama dikirim ke Gmail &amp; WhatsApp terdaftar</span>
+        </div>
+        <button type="button" id="logoutBtn" class="btn-ghost">Keluar</button>
+      </div>
 
       <div class="field-row">
+        <div>
+          <label class="field-label" for="mapel">1. Mata Pelajaran</label>
+          <select id="mapel" name="mapel">
+            <option value="Matematika">Matematika</option>
+            <option value="Fisika">Fisika</option>
+            <option value="Kimia">Kimia</option>
+            <option value="Biologi">Biologi</option>
+            <option value="IPA">IPA</option>
+            <option value="IPS">IPS</option>
+            <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+            <option value="Bahasa Inggris">Bahasa Inggris</option>
+            <option value="Ekonomi / Akuntansi">Ekonomi / Akuntansi</option>
+            <option value="Informatika / Komputer">Informatika / Komputer</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
         <div>
           <label class="field-label" for="jenjang">2. Tingkat / Konteks</label>
           <select id="jenjang" name="jenjang">
@@ -569,32 +732,51 @@
             <option value="Kuliah / Mandiri">Kuliah / Belajar Mandiri</option>
           </select>
         </div>
+      </div>
 
-        <div>
-          <label class="field-label" for="catatan">3. Preferensi Gaya (Opsional)</label>
-          <input
-            id="catatan"
-            name="catatan"
-            type="text"
-            maxlength="140"
-            placeholder="Misal: jelaskan dengan bahasa sederhana atau fokus rumus"
-          />
+      <label class="field-label">3. Upload Foto Soal</label>
+      <div class="upload-box" id="uploadBox">
+        <input
+          type="file"
+          id="fotoInput"
+          name="fotoInput"
+          class="upload-input"
+          accept="image/jpeg,image/png,image/webp"
+        />
+        <label for="fotoInput" class="upload-trigger">
+          <span>Pilih Foto Soal dari Galeri / Kamera</span>
+        </label>
+        <p class="upload-note">
+          Format JPG, PNG, atau WEBP (maks. 5 MB). Pastikan tulisan atau gambar soal terlihat jelas dan tidak terpotong.
+        </p>
+
+        <div id="previewWrap" class="preview-wrap">
+          <div class="preview-card">
+            <div class="preview-left">
+              <img id="previewImg" class="preview-img" alt="Pratinjau foto soal" />
+              <div class="preview-meta">
+                <div id="previewName" class="preview-name"></div>
+                <div id="previewSize" class="preview-size"></div>
+              </div>
+            </div>
+            <button type="button" id="removeFotoBtn" class="btn-remove">Hapus</button>
+          </div>
         </div>
       </div>
 
-      <div>
-        <label class="field-label" for="soalInput">4. Teks Soal atau Topik Materi</label>
+      <div style="margin-bottom: 16px;">
+        <label class="field-label" for="catatan">4. Catatan Tambahan / Teks Pendukung (Opsional)</label>
         <textarea
-          id="soalInput"
-          name="soalInput"
-          placeholder="Tempelkan teks soal Anda di sini secara jelas..."
-          required
+          id="catatan"
+          name="catatan"
+          maxlength="2000"
+          placeholder="Opsional: tulis bagian soal yang kurang jelas di foto, atau tambahkan instruksi singkat..."
         ></textarea>
       </div>
 
       <div class="editor-footer">
-        <span id="charCount">0 / 2.500 karakter</span>
-        <span>Hindari materi berhak cipta penuh &amp; data pribadi sensitif</span>
+        <span id="charCount">0 / 2.000 karakter catatan</span>
+        <span>Jika proses lama, hasil dikirim ke Gmail &amp; WA akun</span>
       </div>
 
       <button type="submit" id="submitBtn" class="btn-primary">
@@ -605,7 +787,7 @@
       <div id="statusBox" class="status-banner"></div>
 
       <p class="fine-print">
-        Dirancang sebagai alat bantu pemahaman mandiri, bukan pengganti proses belajar. Hasil pemrosesan AI dapat keliru dan tetap perlu dicocokkan kembali dengan catatan kelas atau panduan pengajar.
+        Dirancang sebagai alat bantu pemahaman mandiri, bukan pengganti proses belajar. Hasil pemrosesan AI dapat keliru (terutama bila foto kurang jelas) dan tetap perlu dicocokkan kembali dengan catatan kelas atau panduan pengajar.
       </p>
     </form>
 
@@ -619,70 +801,116 @@
 
     <section id="tentang-web" class="info-section">
       <div>
-        <h2 class="info-heading">Tentang Layanan, AI, &amp; Cara Kerjanya</h2>
+        <h2 class="info-heading">Mata Pelajaran, AI, &amp; Cara Kerja</h2>
         <p class="info-lead">
-          Penjelasan transparan mengenai siapa yang mengelola sistem, bagaimana hasil disusun, serta batas penggunaan yang wajar.
+          Informasi jelas mengenai mata pelajaran yang didukung, pengiriman hasil lewat Gmail/WA, peran AI, serta batas penggunaan.
         </p>
       </div>
 
       <div class="info-card">
-        <h3>1. Diproses oleh AI, Bukan Penulisan Manual Manusia</h3>
+        <h3>1. Mata Pelajaran yang Dapat Dibantu</h3>
         <p>
-          Pembahasan langkah, ringkasan poin, dan latihan soal pada layanan ini disusun secara otomatis oleh sistem kecerdasan buatan (<strong>AI</strong>) berdasarkan teks yang Anda masukkan—bukan dikerjakan atau dikoreksi satu per satu secara manual oleh manusia.
+          Layanan ini mendukung berbagai mata pelajaran umum dan kejuruan selama soal atau materi dapat terbaca dengan jelas:
+        </p>
+        <div class="subject-tags">
+          <span class="subject-tag">Matematika</span>
+          <span class="subject-tag">Fisika</span>
+          <span class="subject-tag">Kimia</span>
+          <span class="subject-tag">Biologi</span>
+          <span class="subject-tag">IPA</span>
+          <span class="subject-tag">IPS</span>
+          <span class="subject-tag">Bahasa Indonesia</span>
+          <span class="subject-tag">Bahasa Inggris</span>
+          <span class="subject-tag">Ekonomi &amp; Akuntansi</span>
+          <span class="subject-tag">Informatika / Komputer</span>
+          <span class="subject-tag">Mata Pelajaran Lainnya</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>2. Pengiriman Otomatis ke Gmail &amp; WhatsApp Bila Proses Lama</h3>
+        <p>
+          Setiap pengguna masuk dengan akun berisi <strong>Nama</strong>, <strong>Nomor HP</strong>, <strong>Alamat Gmail</strong>, <strong>Username</strong>, dan <strong>Password</strong>.
         </p>
         <p>
-          Karena dihasilkan otomatis oleh AI, keluaran terkadang bisa kurang tepat pada konteks tertentu, sehingga tetap perlu diperiksa ulang dan disesuaikan dengan materi atau aturan penilaian di kelas/kampus Anda.
+          Apabila soal yang diunggah banyak, butuh waktu antre, atau memakan waktu pemrosesan lebih lama, pengguna tidak harus terus menunggui layar—sistem disiapkan untuk meneruskan hasilnya ke <strong>Gmail</strong> dan <strong>WhatsApp</strong> sesuai data akun.
         </p>
       </div>
 
       <div class="info-card">
-        <h3>2. Siapa yang Mengelola &amp; Membantu Sistem Ini?</h3>
+        <h3>3. Diproses oleh AI, Bukan Penulisan Manual Manusia</h3>
         <p>
-          Web ini dikelola secara mandiri sebagai proyek alat bantu digital, dengan dukungan infrastruktur teknis otomatis (penyimpanan/fungsi <em>backend</em>, layanan pembayaran QRIS, dan model AI) agar pengguna bisa mendapatkan hasil tanpa antre balasan manual.
+          Pembacaan foto soal, uraian langkah, poin penting, dan latihan soal disusun secara otomatis oleh sistem kecerdasan buatan (<strong>AI</strong>)—bukan dikerjakan atau diketik satu per satu secara manual oleh manusia.
         </p>
         <p>
-          Dalam perancangan tampilan, struktur kode, dan alur informasinya, pengelola juga menggunakan bantuan asisten AI selama proses pengembangan.
+          Karena diproses otomatis oleh AI, hasil tetap bisa keliru jika foto buram, tulisan tangan sulit dibaca, atau ada aturan rumus/format khusus dari guru maupun dosen. Selalu periksa kembali sebelum dipakai.
         </p>
       </div>
 
       <div class="info-card">
-        <h3>3. Bagaimana Alur Otomatisnya Berjalan?</h3>
+        <h3>4. Siapa yang Mengelola &amp; Membantu Sistem Ini?</h3>
+        <p>
+          <strong>SatisfyNex</strong> dikelola secara mandiri sebagai proyek alat bantu digital yang berjalan otomatis melalui sistem autentikasi akun, pembayaran QRIS, fungsi pemrosesan di <em>server</em>, dan model AI.
+        </p>
+        <p>
+          Dalam penyusunan antarmuka, struktur kode, dan alur informasinya, pengelola juga menggunakan bantuan asisten AI selama proses pengembangan.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>5. Batas Wajar, Hak Cipta, &amp; Privasi</h3>
         <ul class="info-list">
-          <li><strong>Isi &amp; pilih mode:</strong> Tentukan mode pembahasan, tingkat/konteks, lalu masukkan teks soal atau materi sesuai batas karakter.</li>
-          <li><strong>Pembayaran QRIS terverifikasi:</strong> Tagihan dibuat otomatis melalui sistem pembayaran; begitu pembayaran terkonfirmasi, sistem melanjutkan proses tanpa perlu cek mutasi manual.</li>
-          <li><strong>Pembahasan muncul di layar:</strong> AI menyusun langkah atau kerangka poin sesuai instruksi yang ditetapkan, lalu menampilkannya agar mudah dibaca atau disalin.</li>
-        </ul>
-      </div>
-
-      <div class="info-card">
-        <h3>4. Batas Wajar, Hak Cipta, &amp; Privasi</h3>
-        <ul class="info-list">
-          <li><strong>Bukan jasa joki:</strong> Tujuannya membantu memahami alur dan cara kerja, bukan menggantikan usaha belajar atau melanggar tata tertib sekolah/kampus.</li>
-          <li><strong>Hindari data sensitif:</strong> Jangan memasukkan nama lengkap, alamat, nomor identitas, atau informasi pribadi sensitif ke dalam kolom teks.</li>
-          <li><strong>Hargai hak cipta:</strong> Hindari menempelkan naskah buku, modul berbayar, atau soal berhak cipta penuh secara utuh.</li>
+          <li><strong>Bukan jasa joki:</strong> Tujuannya membantu memahami langkah dan konsep, bukan menggantikan usaha belajar atau melanggar aturan sekolah/kampus.</li>
+          <li><strong>Hindari data sensitif:</strong> Jangan mengunggah foto yang memuat identitas siswa, kartu pelajar, atau informasi pribadi sensitif di luar keperluan akun.</li>
+          <li><strong>Hargai hak cipta:</strong> Hindari mengunggah halaman penuh buku paket, modul berbayar, atau naskah ujian berhak cipta.</li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>&copy; 2026 BantuPaham</span>
+    <span>&copy; 2026 SatisfyNex</span>
     <div>
-      <a href="#terms" onclick="alert('Syarat & Ketentuan: Alat bantu belajar otomatis berbasis AI. Pengguna bertanggung jawab atas teks yang dikirimkan dan kesesuaiannya dengan aturan lembaga masing-masing.'); return false;">Syarat &amp; Ketentuan</a>
-      <a href="#privacy" onclick="alert('Kebijakan Privasi: Teks diproses untuk memenuhi permintaan Anda dan tidak dipublikasikan sebagai bank soal terbuka.'); return false;">Kebijakan Privasi</a>
+      <a href="#terms" onclick="alert('Syarat & Ketentuan SatisfyNex: Alat bantu belajar otomatis berbasis AI. Pengguna bertanggung jawab atas gambar/teks yang dikirimkan dan kesesuaiannya dengan aturan lembaga masing-masing.'); return false;">Syarat &amp; Ketentuan</a>
+      <a href="#privacy" onclick="alert('Kebijakan Privasi SatisfyNex: Data akun, gambar, dan catatan diproses untuk memenuhi permintaan Anda serta pengiriman hasil bila diperlukan, dan tidak dipublikasikan sebagai bank soal terbuka.'); return false;">Kebijakan Privasi</a>
     </div>
   </footer>
 
   <script>
+    const BACKEND_LOGIN_URL = "/api/auth/login";
+    const BACKEND_REGISTER_URL = "/api/auth/register";
     const BACKEND_CREATE_ORDER_URL = "/api/create-order";
     const BACKEND_STATUS_URL = "/api/order-status";
+    const SESSION_STORAGE_KEY = "satisfynex_user_session";
+    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
 
-    const form = document.getElementById("toolForm");
-    const tierCards = document.querySelectorAll(".tier-card");
-    const paketHidden = document.getElementById("paket");
-    const soalInput = document.getElementById("soalInput");
-    const catatanInput = document.getElementById("catatan");
+    const authPanel = document.getElementById("authPanel");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const registerFields = document.getElementById("registerFields");
+    const regNama = document.getElementById("regNama");
+    const regHp = document.getElementById("regHp");
+    const regEmail = document.getElementById("regEmail");
+    const authUser = document.getElementById("authUser");
+    const authPassword = document.getElementById("authPassword");
+    const authForm = document.getElementById("authForm");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authStatus = document.getElementById("authStatus");
+
+    const toolForm = document.getElementById("toolForm");
+    const activeUserLabel = document.getElementById("activeUserLabel");
+    const activeContactLabel = document.getElementById("activeContactLabel");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const mapelSelect = document.getElementById("mapel");
     const jenjangSelect = document.getElementById("jenjang");
+    const fotoInput = document.getElementById("fotoInput");
+    const previewWrap = document.getElementById("previewWrap");
+    const previewImg = document.getElementById("previewImg");
+    const previewName = document.getElementById("previewName");
+    const previewSize = document.getElementById("previewSize");
+    const removeFotoBtn = document.getElementById("removeFotoBtn");
+    const catatanInput = document.getElementById("catatan");
     const charCount = document.getElementById("charCount");
     const submitBtn = document.getElementById("submitBtn");
     const statusBox = document.getElementById("statusBox");
@@ -690,50 +918,211 @@
     const resultOutput = document.getElementById("resultOutput");
     const copyBtn = document.getElementById("copyBtn");
 
-    let maxChars = 2500;
+    let authMode = "login";
+    let activeUser = null;
+    let selectedFile = null;
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isRegister = mode === "register";
+      tabLogin.classList.toggle("active", !isRegister);
+      tabRegister.classList.toggle("active", isRegister);
+      registerFields.style.display = isRegister ? "block" : "none";
+      regNama.required = isRegister;
+      regHp.required = isRegister;
+      regEmail.required = isRegister;
+      authSubmitBtn.innerHTML = isRegister
+        ? '<span>Daftar &amp; Masuk ke SatisfyNex</span><span aria-hidden="true">&rarr;</span>'
+        : '<span>Masuk ke SatisfyNex</span><span aria-hidden="true">&rarr;</span>';
+      authStatus.className = "status-banner";
+    }
+
+    function showAuthStatus(message, isOk = false) {
+      authStatus.textContent = message;
+      authStatus.className = isOk ? "status-banner show ok" : "status-banner show";
+    }
+
+    function applyLoggedInState(user) {
+      activeUser = user;
+      authPanel.style.display = "none";
+      toolForm.style.display = "block";
+      const namaTampil = user.nama ? `${user.nama} (@${user.username})` : `@${user.username}`;
+      activeUserLabel.textContent = `Masuk sebagai ${namaTampil}`;
+      const kontakParts = [];
+      if (user.gmail) kontakParts.push(`Gmail: ${user.gmail}`);
+      if (user.no_hp) kontakParts.push(`WA: ${user.no_hp}`);
+      activeContactLabel.textContent =
+        kontakParts.length > 0
+          ? `Jika proses lama, hasil dikirim ke ${kontakParts.join(" & ")}`
+          : "Hasil lama dikirim ke Gmail & WhatsApp terdaftar";
+    }
+
+    function applyLoggedOutState() {
+      activeUser = null;
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      toolForm.style.display = "none";
+      resultSection.style.display = "none";
+      authPanel.style.display = "block";
+      authPassword.value = "";
+    }
+
+    tabLogin.addEventListener("click", () => setAuthMode("login"));
+    tabRegister.addEventListener("click", () => setAuthMode("register"));
+
+    logoutBtn.addEventListener("click", () => {
+      applyLoggedOutState();
+    });
+
+    // Pulihkan sesi jika sudah login pada tab aktif
+    const savedSession = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (savedSession) {
+      try {
+        applyLoggedInState(JSON.parse(savedSession));
+      } catch {
+        sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      }
+    }
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const username = authUser.value.trim();
+      const password = authPassword.value;
+      const nama = regNama.value.trim();
+      const noHp = regHp.value.trim();
+      const gmail = regEmail.value.trim();
+
+      if (!username || !password) {
+        showAuthStatus("Username dan password wajib diisi.");
+        return;
+      }
+
+      if (authMode === "register" && (!nama || !noHp || !gmail)) {
+        showAuthStatus("Untuk daftar akun, isi nama, nomor HP, dan alamat Gmail.");
+        return;
+      }
+
+      authSubmitBtn.disabled = true;
+      showAuthStatus(authMode === "register" ? "Mendaftarkan akun..." : "Memeriksa akun...");
+
+      const endpoint = authMode === "register" ? BACKEND_REGISTER_URL : BACKEND_LOGIN_URL;
+      const payload =
+        authMode === "register"
+          ? { nama, no_hp: noHp, gmail, username, password }
+          : { username, password };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("Endpoint autentikasi belum aktif.");
+        }
+
+        const data = await res.json();
+        const userSession = data.user || {
+          nama: data.nama || nama,
+          no_hp: data.no_hp || noHp,
+          gmail: data.gmail || gmail,
+          username: data.username || username
+        };
+
+        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(userSession));
+        showAuthStatus("Berhasil masuk. Membuka halaman pembahasan soal...", true);
+        applyLoggedInState(userSession);
+      } catch (err) {
+        // Fallback pratinjau lokal apabila endpoint backend belum terpasang
+        const fallbackSession = {
+          nama: nama || username,
+          no_hp: noHp || "-",
+          gmail: gmail || "-",
+          username
+        };
+        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(fallbackSession));
+        showAuthStatus(
+          "Mode pratinjau aktif (endpoint login backend belum terhubung). Sesi lokal dibuka.",
+          true
+        );
+        applyLoggedInState(fallbackSession);
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
 
     function formatAngka(n) {
       return n.toLocaleString("id-ID");
     }
 
-    function updateCounter() {
-      soalInput.maxLength = maxChars;
-      if (soalInput.value.length > maxChars) {
-        soalInput.value = soalInput.value.slice(0, maxChars);
+    function formatUkuranFile(bytes) {
+      if (bytes < 1024 * 1024) {
+        return `${(bytes / 1024).toFixed(1)} KB`;
       }
-      charCount.textContent = `${formatAngka(soalInput.value.length)} / ${formatAngka(maxChars)} karakter`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
     }
 
-    tierCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        tierCards.forEach((c) => c.classList.remove("active"));
-        card.classList.add("active");
-        paketHidden.value = card.dataset.paket;
-        maxChars = Number(card.dataset.max || 2500);
-        updateCounter();
-      });
-    });
-
-    soalInput.addEventListener("input", updateCounter);
-    updateCounter();
+    function updateCounter() {
+      charCount.textContent = `${formatAngka(catatanInput.value.length)} / 2.000 karakter catatan`;
+    }
 
     function showStatus(message, isOk = false) {
       statusBox.textContent = message;
       statusBox.className = isOk ? "status-banner show ok" : "status-banner show";
     }
 
-    form.addEventListener("submit", async (e) => {
+    function resetFoto() {
+      selectedFile = null;
+      fotoInput.value = "";
+      previewImg.src = "";
+      previewWrap.style.display = "none";
+    }
+
+    fotoInput.addEventListener("change", () => {
+      const file = fotoInput.files && fotoInput.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showStatus("Silakan pilih file gambar (JPG, PNG, atau WEBP).");
+        resetFoto();
+        return;
+      }
+
+      if (file.size > MAX_FILE_BYTES) {
+        showStatus("Ukuran foto maksimal 5 MB. Silakan kompres atau pilih foto yang lebih ringan.");
+        resetFoto();
+        return;
+      }
+
+      selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        previewName.textContent = file.name;
+        previewSize.textContent = formatUkuranFile(file.size);
+        previewWrap.style.display = "block";
+        statusBox.className = "status-banner";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removeFotoBtn.addEventListener("click", resetFoto);
+    catatanInput.addEventListener("input", updateCounter);
+    updateCounter();
+
+    toolForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const payload = {
-        jenjang: jenjangSelect.value,
-        paket: paketHidden.value,
-        catatan: catatanInput.value.trim(),
-        soal: soalInput.value.trim()
-      };
+      if (!activeUser) {
+        showStatus("Silakan login terlebih dahulu.");
+        return;
+      }
 
-      if (!payload.soal) {
-        showStatus("Silakan masukkan teks soal atau materi terlebih dahulu.");
+      const catatan = catatanInput.value.trim();
+
+      if (!selectedFile && !catatan) {
+        showStatus("Silakan upload foto soal atau isi catatan teks terlebih dahulu.");
         return;
       }
 
@@ -742,10 +1131,21 @@
       showStatus("Menyiapkan tagihan QRIS...");
 
       try {
+        const formData = new FormData();
+        formData.append("username", activeUser.username || "");
+        formData.append("nama", activeUser.nama || "");
+        formData.append("gmail", activeUser.gmail || "");
+        formData.append("no_hp", activeUser.no_hp || "");
+        formData.append("mapel", mapelSelect.value);
+        formData.append("jenjang", jenjangSelect.value);
+        formData.append("catatan", catatan);
+        if (selectedFile) {
+          formData.append("foto", selectedFile);
+        }
+
         const res = await fetch(BACKEND_CREATE_ORDER_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: formData
         });
 
         if (!res.ok) {
@@ -760,7 +1160,10 @@
         }
 
         if (data.order_id) {
-          showStatus("Menunggu konfirmasi pembayaran QRIS & memproses hasil...");
+          showStatus(
+            "Menunggu konfirmasi QRIS & proses soal. Jika proses lama, hasil juga dikirim ke Gmail & WA.",
+            true
+          );
           const hasil = await tungguHasilOtomatis(data.order_id);
           resultOutput.textContent = hasil;
           resultSection.style.display = "block";
@@ -770,7 +1173,7 @@
         }
       } catch (err) {
         showStatus(
-          "Pratinjau tampilan siap. Sambungkan endpoint /api/create-order & /api/order-status agar alur QRIS + AI berjalan otomatis."
+          "Pratinjau tampilan SatisfyNex siap. Sambungkan endpoint /api/auth/*, /api/create-order & /api/order-status agar login, QRIS, AI, serta pengiriman Gmail/WA berjalan otomatis."
         );
       } finally {
         submitBtn.disabled = false;
@@ -790,12 +1193,19 @@
         if (statusData.status === "COMPLETED" && statusData.result_text) {
           return statusData.result_text;
         }
+        if (statusData.status === "DELIVERED_ASYNC") {
+          throw new Error(
+            "Pemrosesan memakan waktu lebih lama dan hasilnya sudah dikirim ke Gmail serta WhatsApp akun Anda."
+          );
+        }
         if (statusData.status === "FAILED") {
           throw new Error(statusData.error_message || "Pemrosesan gagal.");
         }
       }
 
-      throw new Error("Waktu tunggu habis. Muat ulang halaman jika pembayaran sudah selesai.");
+      throw new Error(
+        "Waktu tunggu layar habis. Jika proses masih berjalan, hasil akan dikirimkan ke Gmail dan WhatsApp terdaftar."
+      );
     }
 
     copyBtn.addEventListener("click", async () => {
