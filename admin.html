@@ -290,6 +290,7 @@
     .meta-val {
       font-weight: 600;
       color: var(--text);
+      word-break: break-word;
     }
 
     .notes-box {
@@ -426,6 +427,11 @@
       margin-left: auto;
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .notice {
       padding: 11px 14px;
       border-radius: 10px;
@@ -443,6 +449,12 @@
       background: var(--warn-bg);
       border: 1px solid var(--warn-line);
       color: var(--warn-text);
+    }
+
+    .notice.err {
+      background: var(--err-bg);
+      border: 1px solid var(--err-line);
+      color: var(--err-text);
     }
 
     .empty-state {
@@ -529,6 +541,7 @@
       text-decoration: none;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -548,14 +561,14 @@
     <section class="card">
       <h1>Panel Admin Order &amp; Pembahasan</h1>
       <p class="lead">
-        Ketuk gambar bukti transfer atau soal untuk memperbesar dan menyimpan ke Foto, tempel pembahasan, lalu tandai <strong>LUNAS</strong> (biaya <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, maksimal pengerjaan <strong>3 jam</strong> oleh manusia asli, bukan AI).
+        Data order terhubung langsung ke Supabase. Ketuk gambar bukti transfer atau soal untuk memperbesar, tempel pembahasan, lalu tandai <strong>LUNAS</strong> (<strong>Rp10.000</strong> per mapel, maks. <strong>3 jam</strong> oleh manusia asli, bukan AI).
       </p>
 
       <div class="toolbar">
         <input
           id="searchInput"
           type="search"
-          placeholder="Cari kode order (SN-...), mata pelajaran, atau catatan..."
+          placeholder="Cari ID order (SN-...), email siswa, mata pelajaran, atau catatan..."
         />
         <button type="button" id="refreshBtn" class="btn-save">Muat Ulang Data</button>
       </div>
@@ -580,12 +593,15 @@
   </div>
 
   <footer class="footer">
-    <span>© 2026 SatisfyNex Admin • BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
+    <span>© 2026 SatisfyNex Admin</span>
     <a href="app.html">Buka Halaman Siswa</a>
   </footer>
 
   <script>
-    const STORAGE_KEY = "satisfynex_orders_v1";
+    const SUPABASE_URL = "https://inwrtwwdqsilohdgipng.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlud3J0d3dkcXNpbG9oZGdpcG5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDI5NzAsImV4cCI6MjExMTQxODk3MH0.oAz_9lf2_c4ueEMn4U-KWKVqyt1TI55lQm1lrD8gUwg";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
@@ -599,21 +615,9 @@
 
     let activeFilter = "ALL";
     let searchQuery = "";
+    let cachedOrders = [];
+    let isLoading = false;
     const feedbackByOrder = {};
-
-    function loadOrders() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveOrders(orders) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -662,6 +666,42 @@
       }
     });
 
+    function normalizeStatus(statusVal) {
+      const up = String(statusVal || "").toUpperCase();
+      if (up === "LUNAS") return "LUNAS";
+      return "PENDING";
+    }
+
+    async function fetchOrdersFromSupabase() {
+      isLoading = true;
+      refreshBtn.disabled = true;
+      ordersContainer.innerHTML = `
+        <div class="card empty-state">
+          <p class="lead">Memuat data order dari Supabase...</p>
+        </div>
+      `;
+
+      const { data, error } = await sb
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      isLoading = false;
+      refreshBtn.disabled = false;
+
+      if (error) {
+        ordersContainer.innerHTML = `
+          <div class="card">
+            <div class="notice err">Gagal memuat data dari Supabase: ${escapeHtml(error.message)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      cachedOrders = Array.isArray(data) ? data : [];
+      renderOrders();
+    }
+
     function renderMediaCards(items, prefixLabel, orderCode) {
       if (!Array.isArray(items) || !items.length) {
         return `<div class="notice warn">Tidak ada file pada bagian ini.</div>`;
@@ -671,8 +711,10 @@
         <div class="media-grid">
           ${items
             .map((file, idx) => {
+              const dataUrl = file && file.dataUrl ? file.dataUrl : "";
+              const rawName = file && file.name ? file.name : `${prefixLabel}-${idx + 1}.jpg`;
               const safeName = sanitizeFilename(
-                file.name,
+                rawName,
                 `${orderCode}-${prefixLabel}-${idx + 1}.jpg`
               );
               const labelName = `${orderCode}-${safeName}`;
@@ -680,23 +722,23 @@
                 <div class="media-card">
                   <img
                     class="media-preview zoomable-img"
-                    src="${escapeHtml(file.dataUrl)}"
-                    alt="${escapeHtml(file.name)}"
+                    src="${escapeHtml(dataUrl)}"
+                    alt="${escapeHtml(rawName)}"
                     data-caption="${escapeHtml(labelName)}"
                   />
-                  <div class="media-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                  <div class="media-name" title="${escapeHtml(rawName)}">${escapeHtml(rawName)}</div>
                   <div class="media-actions">
                     <button
                       type="button"
                       class="btn-zoom zoomable-img"
-                      data-src="${escapeHtml(file.dataUrl)}"
+                      data-src="${escapeHtml(dataUrl)}"
                       data-caption="${escapeHtml(labelName)}"
                     >
                       Perbesar
                     </button>
                     <a
                       class="btn-download"
-                      href="${escapeHtml(file.dataUrl)}"
+                      href="${escapeHtml(dataUrl)}"
                       download="${escapeHtml(labelName)}"
                     >
                       Unduh ${idx + 1}
@@ -711,21 +753,23 @@
     }
 
     function renderOrders() {
-      const orders = loadOrders();
+      if (isLoading) return;
       const q = searchQuery.trim().toLowerCase();
 
-      const filtered = orders.filter((order) => {
-        const statusUpper = String(order.status || "PENDING").toUpperCase();
-        if (activeFilter !== "ALL" && statusUpper !== activeFilter) {
+      const filtered = cachedOrders.filter((order) => {
+        const code = String(order.id || order.order_code || "");
+        const statusNorm = normalizeStatus(order.status);
+        if (activeFilter !== "ALL" && statusNorm !== activeFilter) {
           return false;
         }
         if (!q) return true;
         const hay = [
-          order.order_code,
-          order.subject,
-          order.level,
-          order.notes,
-          statusUpper
+          code,
+          order.user_email,
+          order.mapel || order.subject,
+          order.jenjang || order.level,
+          order.catatan || order.notes,
+          statusNorm
         ]
           .join(" ")
           .toLowerCase();
@@ -736,7 +780,7 @@
         ordersContainer.innerHTML = `
           <div class="card empty-state">
             <h2>Belum Ada Order yang Cocok</h2>
-            <p class="lead">Order baru yang dikirim siswa lewat <strong>app.html</strong> di perangkat ini akan muncul di sini.</p>
+            <p class="lead">Pastikan tabel <strong>orders</strong> di Supabase sudah berisi data order atau ubah filter pencarian.</p>
           </div>
         `;
         return;
@@ -744,10 +788,24 @@
 
       ordersContainer.innerHTML = filtered
         .map((order) => {
-          const code = order.order_code || "";
-          const isPaid = String(order.status || "").toUpperCase() === "LUNAS";
-          const proofList = order.proof_image ? [order.proof_image] : [];
-          const questionList = Array.isArray(order.question_images) ? order.question_images : [];
+          const code = String(order.id || order.order_code || "");
+          const statusNorm = normalizeStatus(order.status);
+          const isPaid = statusNorm === "LUNAS";
+          const subjectVal = order.mapel || order.subject || "-";
+          const levelVal = order.jenjang || order.level || "-";
+          const notesVal = order.catatan || order.notes || "";
+          const solutionVal = order.solution || order.result_text || "";
+          const amountVal = Number(order.amount || order.price || 10000);
+          const emailVal = order.user_email || "-";
+
+          const rawProof = order.bukti_image || order.proof_image;
+          const proofList = rawProof ? [rawProof] : [];
+          const questionList = Array.isArray(order.soal_images)
+            ? order.soal_images
+            : Array.isArray(order.question_images)
+              ? order.question_images
+              : [];
+
           const fb = feedbackByOrder[code];
 
           return `
@@ -765,19 +823,19 @@
               <div class="meta-grid">
                 <div>
                   <span class="meta-label">Mata Pelajaran &amp; Jenjang</span>
-                  <span class="meta-val">${escapeHtml(order.subject)} (${escapeHtml(order.level)})</span>
+                  <span class="meta-val">${escapeHtml(subjectVal)} (${escapeHtml(levelVal)})</span>
                 </div>
                 <div>
-                  <span class="meta-label">Biaya &amp; Rekening Tujuan</span>
-                  <span class="meta-val">Rp${Number(order.price || 10000).toLocaleString("id-ID")} • BNI 2081691431 (Ketut Gede Ariyasa)</span>
+                  <span class="meta-label">Akun Siswa &amp; Nominal</span>
+                  <span class="meta-val">${escapeHtml(emailVal)} • Rp${amountVal.toLocaleString("id-ID")}</span>
                 </div>
               </div>
 
               <div>
                 <span class="meta-label" style="margin-bottom:6px;">Catatan Siswa</span>
                 <div class="notes-box">${
-                  order.notes && order.notes.trim()
-                    ? escapeHtml(order.notes.trim())
+                  notesVal.trim()
+                    ? escapeHtml(notesVal.trim())
                     : "Tidak ada catatan tambahan."
                 }</div>
               </div>
@@ -799,7 +857,7 @@
                 <textarea
                   id="res-${escapeHtml(code)}"
                   placeholder="Tempelkan langkah penyelesaian dan jawaban soal di sini..."
-                >${escapeHtml(order.result_text || "")}</textarea>
+                >${escapeHtml(solutionVal)}</textarea>
               </div>
 
               <div class="actions-row">
@@ -811,7 +869,7 @@
                 </button>
                 ${
                   isPaid
-                    ? `<button type="button" class="btn-pending" data-action="mark-pending" data-code="${escapeHtml(code)}">Kembalikan ke Pending</button>`
+                    ? `<button type="button" class="btn-pending" data-action="mark-pending" data-code="${escapeHtml(code)}">Kembalikan ke Menunggu</button>`
                     : ""
                 }
                 <button type="button" class="btn-delete" data-action="delete-order" data-code="${escapeHtml(code)}">
@@ -832,13 +890,12 @@
       bindOrderEvents();
     }
 
-    function updateOrder(orderCode, updater) {
-      const orders = loadOrders();
-      const idx = orders.findIndex((item) => item.order_code === orderCode);
-      if (idx === -1) return false;
-      updater(orders[idx], orders, idx);
-      saveOrders(orders);
-      return true;
+    function setButtonsDisabled(code, disabled) {
+      const cardEl = ordersContainer.querySelector(`[data-order-code="${CSS.escape(code)}"]`);
+      if (!cardEl) return;
+      cardEl.querySelectorAll("button").forEach((b) => {
+        b.disabled = disabled;
+      });
     }
 
     function bindOrderEvents() {
@@ -851,53 +908,72 @@
       });
 
       ordersContainer.querySelectorAll("[data-action]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const action = btn.getAttribute("data-action");
           const code = btn.getAttribute("data-code");
           const textarea = document.getElementById(`res-${code}`);
           const textVal = textarea ? textarea.value : "";
 
-          if (action === "mark-paid") {
-            const ok = updateOrder(code, (ord) => {
-              ord.result_text = textVal;
-              ord.status = "LUNAS";
-              ord.paid_at = new Date().toISOString();
-            });
-            if (ok) {
+          setButtonsDisabled(code, true);
+
+          try {
+            if (action === "mark-paid") {
+              const { error } = await sb
+                .from("orders")
+                .update({
+                  solution: textVal,
+                  status: "LUNAS"
+                })
+                .eq("id", code);
+              if (error) throw error;
+
               feedbackByOrder[code] = {
                 type: "ok",
-                message: `Order ${code} disimpan dan ditandai LUNAS. Pembahasan sekarang tampil di halaman siswa.`
+                message: `Order ${code} disimpan di Supabase dan ditandai LUNAS.`
               };
-              renderOrders();
-            }
-          } else if (action === "save-only") {
-            const ok = updateOrder(code, (ord) => {
-              ord.result_text = textVal;
-              ord.updated_at = new Date().toISOString();
-            });
-            if (ok) {
+              await fetchOrdersFromSupabase();
+            } else if (action === "save-only") {
+              const { error } = await sb
+                .from("orders")
+                .update({ solution: textVal })
+                .eq("id", code);
+              if (error) throw error;
+
               feedbackByOrder[code] = {
                 type: "ok",
-                message: `Pembahasan untuk order ${code} tersimpan.`
+                message: `Pembahasan untuk order ${code} tersimpan di Supabase.`
               };
-              renderOrders();
-            }
-          } else if (action === "mark-pending") {
-            const ok = updateOrder(code, (ord) => {
-              ord.result_text = textVal;
-              ord.status = "PENDING";
-            });
-            if (ok) {
+              await fetchOrdersFromSupabase();
+            } else if (action === "mark-pending") {
+              const { error } = await sb
+                .from("orders")
+                .update({
+                  solution: textVal,
+                  status: "MENUNGGU"
+                })
+                .eq("id", code);
+              if (error) throw error;
+
               feedbackByOrder[code] = {
                 type: "warn",
-                message: `Status order ${code} dikembalikan ke PENDING.`
+                message: `Status order ${code} dikembalikan ke MENUNGGU.`
               };
-              renderOrders();
+              await fetchOrdersFromSupabase();
+            } else if (action === "delete-order") {
+              const { error } = await sb
+                .from("orders")
+                .delete()
+                .eq("id", code);
+              if (error) throw error;
+
+              delete feedbackByOrder[code];
+              await fetchOrdersFromSupabase();
             }
-          } else if (action === "delete-order") {
-            const orders = loadOrders().filter((item) => item.order_code !== code);
-            saveOrders(orders);
-            delete feedbackByOrder[code];
+          } catch (err) {
+            feedbackByOrder[code] = {
+              type: "err",
+              message: `Gagal memperbarui order ${code}: ${err.message}`
+            };
             renderOrders();
           }
         });
@@ -910,7 +986,7 @@
     });
 
     refreshBtn.addEventListener("click", () => {
-      renderOrders();
+      fetchOrdersFromSupabase();
     });
 
     filterButtons.forEach((btn) => {
@@ -921,13 +997,7 @@
       });
     });
 
-    window.addEventListener("storage", (event) => {
-      if (event.key === STORAGE_KEY) {
-        renderOrders();
-      }
-    });
-
-    renderOrders();
+    fetchOrdersFromSupabase();
   </script>
 </body>
 </html>
