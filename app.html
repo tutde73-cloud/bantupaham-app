@@ -787,17 +787,17 @@
     <section id="qrisPanel" class="panel qris-panel">
       <h2 class="panel-title">Cuplikan Hasil &amp; Pembayaran QRIS</h2>
       <p class="panel-sub">
-        Soal kamu sudah terdeteksi. Baca cuplikan singkat di bawah, lalu selesaikan pembayaran QRIS untuk membuka pembahasan lengkapnya.
+        Soal kamu sudah terdeteksi. Setelah bayar QRIS, kamu boleh tutup halaman ini—hasil diproses dan dikirim ke Gmail &amp; WA akunmu, atau klik tombol di bawah untuk cek/buka hasil penuh.
       </p>
 
       <div class="spill-box">
         <div class="spill-head">
           <span class="spill-tag">Cuplikan Terdeteksi</span>
-          <span class="spill-lock">Terkunci — Buka penuh setelah bayar</span>
+          <span class="spill-lock">Terkunci — Buka penuh setelah Lunas</span>
         </div>
         <p id="spillPreviewText" class="spill-preview"></p>
         <div class="spill-fade">
-          Sisa langkah penyelesaian, rumus/poin penting, dan latihan soal akan terbuka penuh setelah pembayaran QRIS dikonfirmasi (atau dikirim ke Gmail &amp; WA jika proses lama).
+          Sisa langkah penyelesaian, rumus/poin penting, dan pembahasan lengkap akan terbuka penuh setelah pembayaran QRIS dikonfirmasi lunas (atau dikirim ke Gmail &amp; WA terdaftar).
         </div>
       </div>
 
@@ -841,6 +841,7 @@
     const DEFAULT_QRIS_IMAGE = "qris-bayar.png";
     const SESSION_STORAGE_KEY = "satisfynex_user_session";
     const LOCAL_USERS_KEY = "satisfynex_local_users";
+    const ORDERS_STORAGE_KEY = "satisfynex_qris_orders";
     const MAX_FILES = 5;
     const MAX_FILE_BYTES = 3 * 1024 * 1024;
 
@@ -890,7 +891,6 @@
     let activeUser = null;
     let selectedPhotos = [];
     let currentOrderId = null;
-    let currentSpillText = "";
 
     function readLocalUsers() {
       try {
@@ -902,6 +902,24 @@
 
     function writeLocalUsers(users) {
       localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+    }
+
+    function simpanOrderLokal(orderObj) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
+        const filtered = existing.filter((o) => o.order_id !== orderObj.order_id);
+        filtered.unshift(orderObj);
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(filtered));
+      } catch {}
+    }
+
+    function bacaOrderLokal(orderId) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
+        return existing.find((o) => o.order_id === orderId) || null;
+      } catch {
+        return null;
+      }
     }
 
     function setAuthMode(mode) {
@@ -942,7 +960,6 @@
     function applyLoggedOutState() {
       activeUser = null;
       currentOrderId = null;
-      currentSpillText = "";
       sessionStorage.removeItem(SESSION_STORAGE_KEY);
       toolForm.style.display = "none";
       qrisPanel.style.display = "none";
@@ -1175,7 +1192,6 @@
 
     function tampilkanPanelQris(orderId, qrSrc, spillText) {
       currentOrderId = orderId;
-      currentSpillText = spillText;
       qrisOrderBadge.textContent = `Kode Order: ${orderId}`;
       qrisImage.src = qrSrc || DEFAULT_QRIS_IMAGE;
       spillPreviewText.textContent = spillText;
@@ -1222,7 +1238,27 @@
       );
 
       if (!BACKEND_CREATE_ORDER_URL) {
-        showStatus("Cuplikan & kode QRIS ditampilkan untuk uji coba.", true);
+        simpanOrderLokal({
+          order_id: orderId,
+          username: activeUser.username,
+          nama: activeUser.nama,
+          gmail: activeUser.gmail,
+          no_hp: activeUser.no_hp,
+          mapel: mapelSelect.value,
+          jenjang: jenjangSelect.value,
+          single_subject_confirmed: true,
+          catatan,
+          preview_text: spillText,
+          result_text: "",
+          payment_status: "MENUNGGU_BAYAR",
+          status: "MENUNGGU_BAYAR",
+          images: selectedPhotos.map((p) => ({
+            name: p.name,
+            mime: p.mime,
+            dataUrl: p.dataUrl
+          }))
+        });
+        showStatus("Order tersimpan. Cuplikan & kode QRIS siap di bawah ini.", true);
         tampilkanPanelQris(orderId, DEFAULT_QRIS_IMAGE, spillText);
         return;
       }
@@ -1279,19 +1315,26 @@
       if (!currentOrderId) return;
 
       if (!BACKEND_STATUS_URL) {
-        resultOutput.textContent =
-          `${currentSpillText}\n\nLangkah 2 & seterusnya: Akan terbuka otomatis setelah konfirmasi pembayaran QRIS aktif di server, atau dikirim ke Gmail & WhatsApp terdaftar bila proses lama.`;
-        resultSection.style.display = "block";
-        showQrisStatus(
-          "Mode uji coba: cuplikan dibuka di bawah. Sambungkan BACKEND_STATUS_URL untuk verifikasi pembayaran otomatis.",
-          true
-        );
-        resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const localOrder = bacaOrderLokal(currentOrderId);
+        if (localOrder && localOrder.payment_status === "LUNAS") {
+          resultOutput.textContent =
+            localOrder.result_text ||
+            `Order ${currentOrderId} sudah ditandai LUNAS di panel admin. Silakan isi/tempel pembahasan lengkap di admin.html atau cek Gmail & WA terdaftar.`;
+          resultSection.style.display = "block";
+          showQrisStatus("Pembayaran sudah LUNAS — hasil dibuka di bawah.", true);
+          resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          resultSection.style.display = "none";
+          showQrisStatus(
+            `Order ${currentOrderId} masih MENUNGGU_BAYAR. Setelah bayar QRIS, kamu boleh tutup halaman ini (hasil dikirim ke Gmail & WA bila proses lama), atau tunggu status diubah jadi LUNAS di admin.html lalu klik tombol ini lagi.`,
+            false
+          );
+        }
         return;
       }
 
       paidConfirmBtn.disabled = true;
-      showQrisStatus("Memverifikasi pembayaran & membuka hasil lengkap...", true);
+      showQrisStatus("Memeriksa status pembayaran & membuka hasil lengkap...", true);
 
       try {
         const res = await fetch(`${BACKEND_STATUS_URL}?order_id=${encodeURIComponent(currentOrderId)}`);
