@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Artikel Belajar — SatisfyNex</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <meta
+    id="metaDescription"
+    name="description"
+    content="Panduan belajar dan pembahasan contoh soal PR SMP/SMA dari SatisfyNex."
+  />
+  <meta id="metaRobots" name="robots" content="index, follow, max-image-preview:large" />
+  <link id="canonicalLink" rel="canonical" href="https://satisfynex.com/journal.html" />
+
+  <meta id="ogTitle" property="og:title" content="Artikel Belajar — SatisfyNex" />
+  <meta id="ogDescription" property="og:description" content="Panduan belajar dan pembahasan contoh soal PR SMP/SMA." />
+  <meta id="ogUrl" property="og:url" content="https://satisfynex.com/journal.html" />
+  <meta id="ogImage" property="og:image" content="" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="SatisfyNex" />
+
+  <script id="articleSchema" type="application/ld+json">{}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #f3f5fb;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fc;
+      --text: #141827;
+      --muted: #5c657d;
+      --line: #e4e8f2;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --radius-lg: 26px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(99, 102, 241, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.11), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(228, 232, 242, 0.85);
+    }
+
+    .site-header__inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .site-brand__mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .site-nav a:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 26px auto 52px;
+      padding: 0 20px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      box-shadow: 0 12px 32px rgba(20, 24, 39, 0.045);
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .meta-line {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .topic-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .slug-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .article-lead {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .cover-wrap {
+      display: none;
+      margin: 0 0 24px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .cover-wrap.is-visible {
+      display: block;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-body h2 {
+      margin: 24px 0 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .article-body h3 {
+      margin: 18px 0 6px;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .article-body p {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .article-body blockquote {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(150deg, #f8faff 0%, #f1fcf7 100%);
+      border-left: 4px solid var(--primary);
+      font-size: 0.93rem;
+    }
+
+    .article-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .article-body pre {
+      overflow-x: auto;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+
+    .article-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      display: block;
+      margin: 12px 0;
+    }
+
+    .article-body a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .cta-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.24);
+    }
+
+    .site-footer {
+      max-width: 860px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand__mark" aria-hidden="true">S</span>
+        <span>SatisfyNex</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi Artikel">
+        <a href="index.html">Beranda</a>
+        <a href="journal.html">← Semua Jurnal</a>
+        <a href="app.html">Kirim Soal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card" id="articleContainer">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <a href="journal.html">Jurnal</a>
+        <span>/</span>
+        <span id="crumbCurrent">Memuat...</span>
+      </div>
+
+      <div class="meta-line">
+        <span id="artTopic" class="topic-pill">Jurnal</span>
+        <span id="artReadTime"></span>
+        <span id="artSlugBadge" class="slug-badge">slug</span>
+      </div>
+
+      <h1 id="artTitle">Memuat artikel dari Supabase...</h1>
+      <p id="artSummary" class="article-lead">Mohon tunggu sebentar.</p>
+
+      <div id="coverWrap" class="cover-wrap">
+        <img id="coverImg" src="" alt="" loading="lazy" />
+      </div>
+
+      <div id="artBody" class="article-body"></div>
+
+      <div class="cta-box">
+        <div>
+          <strong>Butuh pembahasan soal PR milikmu sendiri?</strong>
+          <p>Kirim foto soal 1 mata pelajaran (Rp10.000), dikerjakan manusia asli maks. 3 jam.</p>
+        </div>
+        <a class="btn-primary" href="app.html">Kirim Soal Sekarang →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 SatisfyNex (satisfynex.com)</span>
+    <span>Pembahasan PR &amp; Tugas SMP/SMA</span>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://inwrtwwdqsilohdgipng.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlud3J0d3dkcXNpbG9oZGdpcG5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDI5NzAsImV4cCI6MjExMTQxODk3MH0.oAz_9lf2_c4ueEMn4U-KWKVqyt1TI55lQm1lrD8gUwg";
+    const DEFAULT_COVER_BUCKET = "article-covers";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const BLOCKED_TAGS = new Set([
+      "SCRIPT", "IFRAME", "OBJECT", "EMBED", "STYLE", "LINK", "META", "BASE", "FORM", "INPUT", "BUTTON"
+    ]);
+
+    function resolveImageUrl(rawVal) {
+      if (!rawVal) return "";
+      if (typeof rawVal === "object" && rawVal.dataUrl) {
+        return String(rawVal.dataUrl);
+      }
+      const val = String(rawVal).trim();
+      if (!val) return "";
+      if (/^(https?:\/\/|data:image\/)/i.test(val)) {
+        return val;
+      }
+      const cleanPath = val.replace(/^\/+/, "");
+      const parts = cleanPath.split("/");
+      let bucket = DEFAULT_COVER_BUCKET;
+      let objectPath = cleanPath;
+
+      if (parts.length > 1 && parts[0] === DEFAULT_COVER_BUCKET) {
+        bucket = parts[0];
+        objectPath = parts.slice(1).join("/");
+      }
+
+      const { data } = sb.storage.from(bucket).getPublicUrl(objectPath);
+      return (data && data.publicUrl) ? data.publicUrl : "";
+    }
+
+    function sanitizeHtml(rawHtml) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(`<div>${rawHtml || ""}</div>`, "text/html");
+      const root = doc.body.firstElementChild;
+      if (!root) return "";
+
+      function cleanNode(node) {
+        const children = Array.from(node.childNodes);
+        for (const child of children) {
+          if (child.nodeType === Node.ELEMENT_NODE) {
+            const tag = child.tagName.toUpperCase();
+            if (BLOCKED_TAGS.has(tag)) {
+              child.remove();
+              continue;
+            }
+
+            for (const attr of Array.from(child.attributes)) {
+              const name = attr.name.toLowerCase();
+              const val = (attr.value || "").trim().toLowerCase();
+              if (name.startsWith("on") || name === "srcdoc") {
+                child.removeAttribute(attr.name);
+                continue;
+              }
+              if ((name === "href" || name === "src") && val.startsWith("javascript:")) {
+                child.removeAttribute(attr.name);
+              }
+            }
+
+            if (tag === "A" && child.getAttribute("target") === "_blank") {
+              child.setAttribute("rel", "noopener noreferrer");
+            }
+
+            cleanNode(child);
+          }
+        }
+      }
+
+      cleanNode(root);
+      return root.innerHTML;
+    }
+
+    function stripTags(html) {
+      const div = document.createElement("div");
+      div.innerHTML = sanitizeHtml(html);
+      return (div.textContent || "").trim();
+    }
+
+    function applySeoMeta({ title, description, canonicalUrl, indexable, imageUrl, schemaObj }) {
+      document.title = title;
+      document.getElementById("metaDescription").setAttribute("content", description);
+      document.getElementById("canonicalLink").setAttribute("href", canonicalUrl);
+      document.getElementById("ogTitle").setAttribute("content", title);
+      document.getElementById("ogDescription").setAttribute("content", description);
+      document.getElementById("ogUrl").setAttribute("content", canonicalUrl);
+
+      const ogImgEl = document.getElementById("ogImage");
+      if (imageUrl && /^https?:\/\//i.test(imageUrl)) {
+        ogImgEl.setAttribute("content", imageUrl);
+      } else {
+        ogImgEl.removeAttribute("content");
+      }
+
+      document.getElementById("metaRobots").setAttribute(
+        "content",
+        indexable ? "index, follow, max-image-preview:large" : "noindex, follow"
+      );
+
+      document.getElementById("articleSchema").textContent = JSON.stringify(schemaObj);
+    }
+
+    function renderCover(imageUrl, altText) {
+      const wrap = document.getElementById("coverWrap");
+      const img = document.getElementById("coverImg");
+      if (!imageUrl) {
+        wrap.classList.remove("is-visible");
+        img.removeAttribute("src");
+        return;
+      }
+      img.src = imageUrl;
+      img.alt = altText || "Gambar cover artikel";
+      wrap.classList.add("is-visible");
+      img.onerror = () => {
+        wrap.classList.remove("is-visible");
+      };
+    }
+
+    function renderFallback(rawSlug, messageText) {
+      const fallbackCanonical = "https://satisfynex.com/journal.html";
+      renderCover("", "");
+      applySeoMeta({
+        title: "Artikel Tidak Ditemukan — Jurnal SatisfyNex",
+        description: "Artikel tidak ditemukan. Kembali ke halaman Jurnal SatisfyNex untuk melihat panduan lainnya.",
+        canonicalUrl: fallbackCanonical,
+        indexable: false,
+        imageUrl: "",
+        schemaObj: {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "url": fallbackCanonical,
+          "name": "Jurnal SatisfyNex"
+        }
+      });
+
+      document.getElementById("artTopic").textContent = "Info";
+      document.getElementById("artReadTime").textContent = "";
+      document.getElementById("artSlugBadge").textContent = rawSlug ? `slug: ${rawSlug}` : "tanpa slug";
+      document.getElementById("crumbCurrent").textContent = "Tidak Ditemukan";
+      document.getElementById("artTitle").textContent = "Artikel Belum Tersedia";
+      document.getElementById("artSummary").textContent = messageText;
+      document.getElementById("artBody").innerHTML = `<p><a href="journal.html">← Kembali ke daftar artikel di Jurnal</a></p>`;
+    }
+
+    (async function initArticleFromSupabase() {
+      const params = new URLSearchParams(window.location.search);
+      const rawSlug = (params.get("slug") || "").trim().toLowerCase();
+
+      if (!rawSlug) {
+        renderFallback("", "Parameter slug artikel belum disertakan pada URL.");
+        return;
+      }
+
+      try {
+        const { data, error } = await sb
+          .from("articles")
+          .select("*")
+          .eq("slug", rawSlug)
+          .eq("is_published", true)
+          .maybeSingle();
+
+        if (error) {
+          renderFallback(rawSlug, `Gagal memuat artikel dari Supabase: ${error.message}`);
+          return;
+        }
+
+        if (!data) {
+          renderFallback(rawSlug, "Artikel dengan slug tersebut tidak ditemukan atau belum dipublikasikan.");
+          return;
+        }
+
+        const rawCover = data.cover_image || data.cover_url || data.image_url || data.thumbnail || "";
+        const coverUrl = resolveImageUrl(rawCover);
+        const cleanTitle = data.title || "Artikel Belajar";
+        const plainSummary = stripTags(data.summary) || `Panduan ${cleanTitle} dari SatisfyNex.`;
+        const pubDate = data.created_at ? String(data.created_at).slice(0, 10) : "2026-11-28";
+        const canonicalUrl = `https://satisfynex.com/article.html?slug=${encodeURIComponent(data.slug)}`;
+
+        const schemaObj = {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": cleanTitle,
+          "description": plainSummary.slice(0, 160),
+          "datePublished": pubDate,
+          "dateModified": pubDate,
+          "inLanguage": "id-ID",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": canonicalUrl
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "SatisfyNex",
+            "url": "https://satisfynex.com/"
+          }
+        };
+
+        if (coverUrl && /^https?:\/\//i.test(coverUrl)) {
+          schemaObj.image = [coverUrl];
+        }
+
+        renderCover(coverUrl, cleanTitle);
+        applySeoMeta({
+          title: `${cleanTitle} — SatisfyNex`,
+          description: plainSummary.slice(0, 160),
+          canonicalUrl,
+          indexable: true,
+          imageUrl: coverUrl,
+          schemaObj
+        });
+
+        document.getElementById("artTopic").textContent = data.topic || "Panduan";
+        document.getElementById("artReadTime").textContent = data.read_time || "";
+        document.getElementById("artSlugBadge").textContent = `slug: ${data.slug}`;
+        document.getElementById("crumbCurrent").textContent = data.slug;
+        document.getElementById("artTitle").textContent = cleanTitle;
+        document.getElementById("artSummary").innerHTML = sanitizeHtml(data.summary || "");
+        document.getElementById("artBody").innerHTML = sanitizeHtml(data.content_html || "");
+      } catch (err) {
+        renderFallback(rawSlug, err.message || "Terjadi kesalahan saat memuat artikel.");
+      }
+    })();
+  </script>
+</body>
+</html>
