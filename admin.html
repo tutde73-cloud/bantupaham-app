@@ -3,16 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatisfyNex Admin — Kelola Order &amp; Pembahasan</title>
+  <title>SatisfyNex Admin — Kelola Order, Pembahasan &amp; Artikel</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f3f5fb;
       --surface: #ffffff;
-      --surface-soft: #f1f3f6;
-      --text: #111827;
-      --muted: #5b6472;
-      --line: #e2e6ec;
-      --accent: #111827;
+      --surface-soft: #f7f8fc;
+      --text: #141827;
+      --muted: #5c657d;
+      --line: #e4e8f2;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --accent: #141827;
       --accent-hover: #27303f;
       --success-bg: #ecfdf3;
       --success-line: #a6f4c5;
@@ -23,17 +35,25 @@
       --err-bg: #fef2f2;
       --err-line: #fecaca;
       --err-text: #b91c1c;
-      --radius: 14px;
+      --radius: 18px;
+      --radius-lg: 24px;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(99, 102, 241, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.09), transparent 34%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
     }
@@ -42,13 +62,13 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 14px 18px;
       display: flex;
@@ -64,20 +84,20 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.05rem;
     }
 
     .brand-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--accent);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
       color: #fff;
       display: grid;
       place-items: center;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .nav-links {
@@ -90,12 +110,19 @@
     .nav-link {
       text-decoration: none;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      border-color: #c7d2fe;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
     }
 
     .nav-link.subtle {
@@ -105,19 +132,19 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 24px auto 64px;
       padding: 0 18px;
       display: grid;
-      gap: 18px;
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(20, 24, 39, 0.04);
     }
 
     .card h1,
@@ -128,17 +155,21 @@
     }
 
     .card h1 {
-      font-size: 1.4rem;
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .card h2 {
-      font-size: 1.12rem;
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
 
     .lead {
       margin: 0;
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .toolbar {
@@ -156,26 +187,31 @@
     }
 
     input[type="search"],
+    input[type="text"],
+    select,
     textarea {
       width: 100%;
-      border: 1px solid #cfd6e0;
-      border-radius: 11px;
+      border: 1px solid #d5dbe8;
+      border-radius: 12px;
       padding: 11px 13px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-family: inherit;
       color: var(--text);
-      background: #fff;
+      background: #f8f9fd;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
     input[type="search"]:focus,
+    input[type="text"]:focus,
+    select:focus,
     textarea:focus {
-      outline: 2px solid #111827;
-      outline-offset: 1px;
-      border-color: #111827;
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
     }
 
     textarea {
-      min-height: 150px;
+      min-height: 140px;
       resize: vertical;
       line-height: 1.55;
     }
@@ -188,20 +224,20 @@
     }
 
     .chip-btn {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
       color: var(--muted);
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .chip-btn.active {
-      background: var(--accent);
+      background: var(--primary);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--primary);
     }
 
     .orders-list {
@@ -212,11 +248,11 @@
     .order-item {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 20px;
       display: grid;
       gap: 16px;
-      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
+      box-shadow: 0 8px 24px rgba(20, 24, 39, 0.035);
     }
 
     .order-head {
@@ -269,9 +305,9 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px 16px;
       font-size: 0.9rem;
-      background: #fafbfc;
+      background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
     }
 
@@ -294,9 +330,9 @@
     }
 
     .notes-box {
-      background: #fafbfc;
+      background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 12px 14px;
       font-size: 0.9rem;
       white-space: pre-wrap;
@@ -315,7 +351,7 @@
 
     .media-card {
       border: 1px solid var(--line);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 10px;
       background: #fff;
       display: grid;
@@ -326,7 +362,7 @@
       width: 100%;
       height: 135px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
       cursor: zoom-in;
@@ -352,8 +388,8 @@
       align-items: center;
       justify-content: center;
       padding: 7px 8px;
-      border-radius: 8px;
-      border: 1px solid #cfd6e0;
+      border-radius: 9px;
+      border: 1px solid #d5dbe8;
       background: var(--surface-soft);
       color: var(--text);
       font-size: 0.8rem;
@@ -377,26 +413,22 @@
     .btn-paid {
       padding: 11px 16px;
       border: none;
-      border-radius: 10px;
-      background: var(--accent);
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #fff;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-    }
-
-    .btn-paid:hover {
-      background: var(--accent-hover);
     }
 
     .btn-save {
       padding: 11px 15px;
-      border-radius: 10px;
-      border: 1px solid #cfd6e0;
+      border-radius: 11px;
+      border: 1px solid #d5dbe8;
       background: #fff;
       color: var(--text);
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
@@ -406,23 +438,23 @@
 
     .btn-pending {
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--warn-line);
       background: var(--warn-bg);
       color: var(--warn-text);
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
     .btn-delete {
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--err-line);
       background: var(--err-bg);
       color: var(--err-text);
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
       margin-left: auto;
     }
@@ -434,7 +466,7 @@
 
     .notice {
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.88rem;
       font-weight: 500;
     }
@@ -461,6 +493,272 @@
       text-align: center;
       padding: 36px 20px;
       color: var(--muted);
+    }
+
+    /* ==================== SECTION KELOLA ARTIKEL ==================== */
+    .article-admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .article-admin-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .art-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .art-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .art-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    @media (max-width: 720px) {
+      .art-grid-2,
+      .art-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .art-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .art-field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .art-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .art-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f4fbf8;
+      border: 1px solid #cceee0;
+      color: #065f46;
+    }
+
+    .art-cover-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .art-cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .art-compress-opts {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .art-compress-opts select {
+      padding: 5px 9px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      width: auto;
+      display: inline-block;
+    }
+
+    .art-cover-preview {
+      margin-top: 12px;
+    }
+
+    .art-cover-preview img {
+      max-width: 280px;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .art-editor-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .art-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .art-tool-btn {
+      border: 1px solid #d5dbe8;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .art-tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .art-tool-btn--accent {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+      color: var(--primary-dark);
+    }
+
+    .art-html-preview {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .art-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .art-btn--primary {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+    }
+
+    .art-btn--ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: #d5dbe8;
+    }
+
+    .art-btn--sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .art-btn--danger {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-line);
+    }
+
+    .art-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .art-divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 24px 0 18px;
+    }
+
+    .art-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .art-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .art-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .art-item__title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .art-item__meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .art-item__actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .art-empty {
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      border: 1px dashed #d5dbe8;
     }
 
     .lightbox {
@@ -524,7 +822,7 @@
     }
 
     .footer {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto 36px;
       padding: 0 18px;
       display: flex;
@@ -552,6 +850,8 @@
       </a>
       <nav class="nav-links">
         <a class="nav-link subtle" href="index.html">Beranda</a>
+        <a class="nav-link subtle" href="journal.html">Jurnal</a>
+        <a class="nav-link subtle" href="#kelola-artikel">Tulis Artikel</a>
         <a class="nav-link" href="app.html">Halaman Siswa</a>
       </nav>
     </div>
@@ -581,6 +881,185 @@
     </section>
 
     <section id="ordersContainer" class="orders-list"></section>
+
+    <!-- ==================== SECTION KELOLA ARTIKEL ==================== -->
+    <section id="kelola-artikel" class="card">
+      <div class="article-admin-head">
+        <div>
+          <span class="article-admin-eyebrow">Jurnal &amp; SEO</span>
+          <h2>Tulis &amp; Kelola Artikel</h2>
+          <p class="lead">
+            Tulis artikel dengan auto-convert ke HTML, format tebal (bold), dan upload cover terkompresi ke Supabase Storage.
+          </p>
+        </div>
+        <button type="button" id="btnResetArticleForm" class="art-btn art-btn--ghost">+ Artikel Baru</button>
+      </div>
+
+      <form id="articleForm" class="art-form" novalidate>
+        <input type="hidden" id="artId" value="" />
+
+        <div class="art-grid-2">
+          <div class="art-field">
+            <label for="artTitleInput">Judul Artikel</label>
+            <input
+              type="text"
+              id="artTitleInput"
+              placeholder="Contoh: Rumus Luas dan Keliling Bangun Datar"
+              required
+            />
+          </div>
+
+          <div class="art-field">
+            <label for="artSlugInput">URL Slug (otomatis &amp; bisa diedit)</label>
+            <input
+              type="text"
+              id="artSlugInput"
+              placeholder="rumus-luas-keliling-bangun-datar"
+              required
+            />
+            <small class="art-hint">URL: <code>article.html?slug=<span id="slugPreviewText">...</span></code></small>
+          </div>
+        </div>
+
+        <div class="art-grid-3">
+          <div class="art-field">
+            <label for="artTopicInput">Topik / Kategori</label>
+            <input
+              type="text"
+              id="artTopicInput"
+              placeholder="Matematika"
+              value="Matematika"
+            />
+          </div>
+
+          <div class="art-field">
+            <label for="artReadTimeInput">Estimasi Baca</label>
+            <input
+              type="text"
+              id="artReadTimeInput"
+              placeholder="4 menit baca"
+              value="4 menit baca"
+            />
+          </div>
+
+          <div class="art-field">
+            <label class="art-checkbox">
+              <input type="checkbox" id="artPublishedInput" checked />
+              <span>Publikasikan (tampil di Jurnal)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="art-field">
+          <label for="artSummaryInput">Ringkasan Singkat (untuk Meta Description &amp; Kartu Jurnal)</label>
+          <textarea
+            id="artSummaryInput"
+            rows="2"
+            style="min-height: 76px;"
+            placeholder="Ringkasan singkat isi artikel agar SEO-friendly..."
+          ></textarea>
+        </div>
+
+        <div class="art-cover-box">
+          <div class="art-cover-top">
+            <div>
+              <label for="artCoverFile" style="margin-bottom:2px; display:block; font-weight:700;">
+                Gambar Cover Artikel (Auto Compress)
+              </label>
+              <small class="art-hint">
+                Otomatis dikompres sebelum diunggah ke bucket <code>article-covers</code>.
+              </small>
+            </div>
+            <div class="art-compress-opts">
+              <label>
+                Lebar maks:
+                <select id="compressMaxWidth">
+                  <option value="960">960px</option>
+                  <option value="1280" selected>1280px</option>
+                  <option value="1600">1600px</option>
+                </select>
+              </label>
+              <label>
+                Kualitas:
+                <select id="compressQuality">
+                  <option value="0.72">72% (Kecil)</option>
+                  <option value="0.82" selected>82% (Seimbang)</option>
+                  <option value="0.9">90% (Tajam)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="art-grid-2" style="margin-top:12px; align-items:center;">
+            <div class="art-field" style="margin:0;">
+              <input type="file" id="artCoverFile" accept="image/*" />
+              <small id="compressInfo" class="art-hint">Belum ada file dipilih.</small>
+            </div>
+            <div class="art-field" style="margin:0;">
+              <label for="artCoverUrlInput">Path / URL Cover di Supabase</label>
+              <input
+                type="text"
+                id="artCoverUrlInput"
+                placeholder="article-covers/nama-file.jpg atau URL publik"
+              />
+            </div>
+          </div>
+
+          <div id="artCoverPreviewBox" class="art-cover-preview" style="display:none;">
+            <img id="artCoverPreviewImg" src="" alt="Preview Cover" />
+          </div>
+        </div>
+
+        <div class="art-editor-wrap">
+          <div class="art-toolbar" role="toolbar" aria-label="Toolbar Editor Artikel">
+            <button type="button" id="btnBoldSelection" class="art-tool-btn" title="Tebalkan teks terpilih">
+              <strong>B</strong> Bold
+            </button>
+            <button type="button" id="btnAutoConvertHtml" class="art-tool-btn art-tool-btn--accent" title="Ubah teks biasa menjadi tag HTML">
+              ⚡ Auto Convert Text → HTML
+            </button>
+            <button type="button" id="btnInsertSubhead" class="art-tool-btn">
+              H2 Subjudul
+            </button>
+            <button type="button" id="btnInsertList" class="art-tool-btn">
+              • List
+            </button>
+            <button type="button" id="btnTogglePreview" class="art-tool-btn">
+              👁 Preview HTML
+            </button>
+          </div>
+
+          <div class="art-field" style="margin:0;">
+            <label for="artContentInput">Isi Artikel (Teks Biasa atau HTML)</label>
+            <textarea
+              id="artContentInput"
+              rows="10"
+              placeholder="Tulis teks biasa di sini lalu klik 'Auto Convert Text → HTML', atau tulis langsung tag HTML seperti <p>...</p> dan <strong>...</strong>."
+            ></textarea>
+          </div>
+
+          <div id="artHtmlPreview" class="art-html-preview" style="display:none;"></div>
+        </div>
+
+        <div id="artStatusMsg" class="art-status" role="status" aria-live="polite"></div>
+
+        <div class="actions-row">
+          <button type="submit" id="btnSaveArticle" class="art-btn art-btn--primary">
+            Simpan Artikel ke Supabase
+          </button>
+        </div>
+      </form>
+
+      <hr class="art-divider" />
+
+      <div class="art-list-header">
+        <h3>Daftar Artikel Tersimpan</h3>
+        <button type="button" id="btnRefreshArticles" class="art-btn art-btn--ghost">Muat Ulang</button>
+      </div>
+      <div id="adminArticlesList" class="art-list">
+        <div class="art-empty">Memuat artikel...</div>
+      </div>
+    </section>
   </main>
 
   <div id="imageLightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -600,6 +1079,7 @@
   <script>
     const SUPABASE_URL = "https://inwrtwwdqsilohdgipng.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlud3J0d3dkcXNpbG9oZGdpcG5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDI5NzAsImV4cCI6MjExMTQxODk3MH0.oAz_9lf2_c4ueEMn4U-KWKVqyt1TI55lQm1lrD8gUwg";
+    const COVER_BUCKET = "article-covers";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -998,6 +1478,415 @@
     });
 
     fetchOrdersFromSupabase();
+
+    // ==================== KELOLA ARTIKEL ====================
+    const artForm = document.getElementById("articleForm");
+    const artIdEl = document.getElementById("artId");
+    const titleEl = document.getElementById("artTitleInput");
+    const slugEl = document.getElementById("artSlugInput");
+    const slugPreviewEl = document.getElementById("slugPreviewText");
+    const topicEl = document.getElementById("artTopicInput");
+    const readTimeEl = document.getElementById("artReadTimeInput");
+    const publishedEl = document.getElementById("artPublishedInput");
+    const summaryEl = document.getElementById("artSummaryInput");
+    const coverFileEl = document.getElementById("artCoverFile");
+    const coverUrlEl = document.getElementById("artCoverUrlInput");
+    const coverPreviewBox = document.getElementById("artCoverPreviewBox");
+    const coverPreviewImg = document.getElementById("artCoverPreviewImg");
+    const compressMaxWidthEl = document.getElementById("compressMaxWidth");
+    const compressQualityEl = document.getElementById("compressQuality");
+    const compressInfoEl = document.getElementById("compressInfo");
+    const contentEl = document.getElementById("artContentInput");
+    const htmlPreviewEl = document.getElementById("artHtmlPreview");
+    const artStatusEl = document.getElementById("artStatusMsg");
+    const artListEl = document.getElementById("adminArticlesList");
+
+    let slugManuallyEdited = false;
+    let compressedBlob = null;
+
+    function toSlug(text) {
+      return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 80);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 KB";
+      if (bytes < 1024) return `${bytes} B`;
+      const kb = bytes / 1024;
+      if (kb < 1024) return `${kb.toFixed(1)} KB`;
+      return `${(kb / 1024).toFixed(2)} MB`;
+    }
+
+    function setArtStatus(msg, isError = false) {
+      artStatusEl.textContent = msg;
+      artStatusEl.style.color = isError ? "#b91c1c" : "#067647";
+    }
+
+    function syncSlugPreview() {
+      slugPreviewEl.textContent = toSlug(slugEl.value) || "...";
+    }
+
+    titleEl.addEventListener("input", () => {
+      if (!slugManuallyEdited) {
+        slugEl.value = toSlug(titleEl.value);
+      }
+      syncSlugPreview();
+    });
+
+    slugEl.addEventListener("input", () => {
+      slugManuallyEdited = true;
+      syncSlugPreview();
+    });
+
+    document.getElementById("btnBoldSelection").addEventListener("click", () => {
+      const start = contentEl.selectionStart;
+      const end = contentEl.selectionEnd;
+      const current = contentEl.value;
+
+      if (start !== end) {
+        const selected = current.slice(start, end);
+        const replacement = `<strong>${selected}</strong>`;
+        contentEl.value = current.slice(0, start) + replacement + current.slice(end);
+        contentEl.focus();
+        contentEl.setSelectionRange(start + 8, start + 8 + selected.length);
+      } else {
+        const placeholder = "teks tebal";
+        const snippet = `<strong>${placeholder}</strong>`;
+        contentEl.value = current.slice(0, start) + snippet + current.slice(end);
+        contentEl.focus();
+        contentEl.setSelectionRange(start + 8, start + 8 + placeholder.length);
+      }
+
+      if (htmlPreviewEl.style.display !== "none") {
+        htmlPreviewEl.innerHTML = contentEl.value;
+      }
+    });
+
+    function convertPlainTextToHtml(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return "";
+
+      if (/^<(p|h2|h3|ul|ol|blockquote|div)\b/i.test(text)) {
+        return text;
+      }
+
+      const blocks = text.split(/\n\s*\n/);
+      return blocks.map((block) => {
+        const trimmed = block.trim();
+        if (!trimmed) return "";
+
+        if (/^##\s+/.test(trimmed)) {
+          return `<h2>${escapeHtml(trimmed.replace(/^##\s+/, ""))}</h2>`;
+        }
+
+        const lines = trimmed.split(/\n/).map((l) => l.trim()).filter(Boolean);
+        const allBullets = lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l));
+
+        if (allBullets) {
+          const items = lines.map((l) => `<li>${escapeHtml(l.replace(/^[-*•]\s+/, ""))}</li>`).join("");
+          return `<ul>${items}</ul>`;
+        }
+
+        const joinedLines = lines.map((l) => escapeHtml(l)).join("<br>");
+        return `<p>${joinedLines}</p>`;
+      }).filter(Boolean).join("\n\n");
+    }
+
+    document.getElementById("btnAutoConvertHtml").addEventListener("click", () => {
+      if (!contentEl.value.trim()) {
+        setArtStatus("Isi teks artikel dulu sebelum di-convert ke HTML.", true);
+        return;
+      }
+      contentEl.value = convertPlainTextToHtml(contentEl.value);
+      setArtStatus("Teks berhasil dikonversi menjadi format HTML.");
+      if (htmlPreviewEl.style.display !== "none") {
+        htmlPreviewEl.innerHTML = contentEl.value;
+      }
+    });
+
+    document.getElementById("btnInsertSubhead").addEventListener("click", () => {
+      const start = contentEl.selectionStart;
+      const snippet = "\n<h2>Subjudul Bagian</h2>\n";
+      contentEl.value = contentEl.value.slice(0, start) + snippet + contentEl.value.slice(start);
+      contentEl.focus();
+    });
+
+    document.getElementById("btnInsertList").addEventListener("click", () => {
+      const start = contentEl.selectionStart;
+      const snippet = "\n<ul>\n  <li>Poin pertama</li>\n  <li>Poin kedua</li>\n</ul>\n";
+      contentEl.value = contentEl.value.slice(0, start) + snippet + contentEl.value.slice(start);
+      contentEl.focus();
+    });
+
+    document.getElementById("btnTogglePreview").addEventListener("click", () => {
+      const willShow = htmlPreviewEl.style.display === "none";
+      if (willShow) {
+        htmlPreviewEl.innerHTML = contentEl.value || "<p><em>Belum ada konten.</em></p>";
+        htmlPreviewEl.style.display = "block";
+      } else {
+        htmlPreviewEl.style.display = "none";
+      }
+    });
+
+    async function compressImageFile(file, maxWidth, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let targetW = img.width;
+            let targetH = img.height;
+
+            if (targetW > maxWidth) {
+              targetH = Math.round((targetH * maxWidth) / targetW);
+              targetW = maxWidth;
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            canvas.toBlob(
+              (blob) => {
+                if (!blob) {
+                  reject(new Error("Gagal mengompres gambar."));
+                  return;
+                }
+                resolve({ blob, width: targetW, height: targetH });
+              },
+              "image/jpeg",
+              quality
+            );
+          };
+          img.onerror = () => reject(new Error("File gambar tidak valid."));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Gagal membaca file gambar."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleCoverCompression() {
+      const file = coverFileEl.files && coverFileEl.files[0];
+      if (!file) {
+        compressedBlob = null;
+        return;
+      }
+
+      const maxWidth = Number(compressMaxWidthEl.value || 1280);
+      const quality = Number(compressQualityEl.value || 0.82);
+
+      try {
+        const result = await compressImageFile(file, maxWidth, quality);
+        compressedBlob = result.blob;
+        const previewUrl = URL.createObjectURL(result.blob);
+        coverPreviewImg.src = previewUrl;
+        coverPreviewBox.style.display = "block";
+        compressInfoEl.textContent = `Asli: ${formatBytes(file.size)} → Terkompresi (${result.width}x${result.height}px): ${formatBytes(result.blob.size)}`;
+      } catch (err) {
+        setArtStatus(err.message, true);
+      }
+    }
+
+    coverFileEl.addEventListener("change", handleCoverCompression);
+    compressMaxWidthEl.addEventListener("change", handleCoverCompression);
+    compressQualityEl.addEventListener("change", handleCoverCompression);
+
+    coverUrlEl.addEventListener("input", () => {
+      const val = coverUrlEl.value.trim();
+      if (/^https?:\/\//i.test(val)) {
+        coverPreviewImg.src = val;
+        coverPreviewBox.style.display = "block";
+      }
+    });
+
+    async function uploadCompressedCoverIfNeeded(slug) {
+      if (!compressedBlob) {
+        return coverUrlEl.value.trim();
+      }
+
+      const fileName = `${slug || "artikel"}-${Date.now()}.jpg`;
+      const { error } = await sb.storage
+        .from(COVER_BUCKET)
+        .upload(fileName, compressedBlob, {
+          contentType: "image/jpeg",
+          upsert: true
+        });
+
+      if (error) {
+        throw new Error(`Upload cover gagal: ${error.message}`);
+      }
+
+      const { data } = sb.storage.from(COVER_BUCKET).getPublicUrl(fileName);
+      return (data && data.publicUrl) ? data.publicUrl : `${COVER_BUCKET}/${fileName}`;
+    }
+
+    function resetArticleForm() {
+      artIdEl.value = "";
+      titleEl.value = "";
+      slugEl.value = "";
+      slugManuallyEdited = false;
+      syncSlugPreview();
+      topicEl.value = "Matematika";
+      readTimeEl.value = "4 menit baca";
+      publishedEl.checked = true;
+      summaryEl.value = "";
+      coverFileEl.value = "";
+      coverUrlEl.value = "";
+      compressedBlob = null;
+      compressInfoEl.textContent = "Belum ada file dipilih.";
+      coverPreviewBox.style.display = "none";
+      coverPreviewImg.removeAttribute("src");
+      contentEl.value = "";
+      htmlPreviewEl.style.display = "none";
+      setArtStatus("");
+    }
+
+    document.getElementById("btnResetArticleForm").addEventListener("click", resetArticleForm);
+
+    async function loadArticlesList() {
+      artListEl.innerHTML = `<div class="art-empty">Memuat artikel...</div>`;
+      const { data, error } = await sb
+        .from("articles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        artListEl.innerHTML = `<div class="art-empty">Gagal memuat artikel: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      const rows = Array.isArray(data) ? data : [];
+      if (!rows.length) {
+        artListEl.innerHTML = `<div class="art-empty">Belum ada artikel tersimpan di Supabase.</div>`;
+        return;
+      }
+
+      artListEl.innerHTML = rows.map((row) => {
+        const badge = row.is_published ? "PUBLISHED" : "DRAFT";
+        return `
+          <div class="art-item">
+            <div>
+              <div class="art-item__title">${escapeHtml(row.title)}</div>
+              <div class="art-item__meta">
+                <strong>${escapeHtml(badge)}</strong> • ${escapeHtml(row.topic || "-")} • <code>article.html?slug=${escapeHtml(row.slug)}</code>
+              </div>
+            </div>
+            <div class="art-item__actions">
+              <a class="art-btn art-btn--ghost art-btn--sm" style="text-decoration:none;" href="article.html?slug=${encodeURIComponent(row.slug)}" target="_blank" rel="noopener">Lihat</a>
+              <button type="button" class="art-btn art-btn--ghost art-btn--sm" data-edit-id="${escapeHtml(row.id)}">Edit</button>
+              <button type="button" class="art-btn art-btn--danger art-btn--sm" data-del-id="${escapeHtml(row.id)}">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      artListEl.querySelectorAll("[data-edit-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = rows.find((r) => String(r.id) === String(btn.dataset.editId));
+          if (!found) return;
+          artIdEl.value = found.id;
+          titleEl.value = found.title || "";
+          slugEl.value = found.slug || "";
+          slugManuallyEdited = true;
+          syncSlugPreview();
+          topicEl.value = found.topic || "";
+          readTimeEl.value = found.read_time || "";
+          publishedEl.checked = Boolean(found.is_published);
+          summaryEl.value = found.summary || "";
+          coverUrlEl.value = found.cover_image || "";
+          compressedBlob = null;
+          coverFileEl.value = "";
+          if (found.cover_image && /^https?:\/\//i.test(found.cover_image)) {
+            coverPreviewImg.src = found.cover_image;
+            coverPreviewBox.style.display = "block";
+          } else {
+            coverPreviewBox.style.display = "none";
+          }
+          contentEl.value = found.content_html || "";
+          setArtStatus(`Mode edit: ${found.title}`);
+          artForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      artListEl.querySelectorAll("[data-del-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delId;
+          const { error: delError } = await sb.from("articles").delete().eq("id", id);
+          if (delError) {
+            setArtStatus(`Gagal menghapus: ${delError.message}`, true);
+            return;
+          }
+          setArtStatus("Artikel berhasil dihapus.");
+          loadArticlesList();
+        });
+      });
+    }
+
+    document.getElementById("btnRefreshArticles").addEventListener("click", loadArticlesList);
+
+    artForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const title = titleEl.value.trim();
+      const slug = toSlug(slugEl.value || title);
+      if (!title || !slug) {
+        setArtStatus("Judul dan slug wajib diisi.", true);
+        return;
+      }
+
+      const btnSave = document.getElementById("btnSaveArticle");
+      btnSave.disabled = true;
+      setArtStatus("Menyiapkan cover & menyimpan artikel...");
+
+      try {
+        const finalCoverUrl = await uploadCompressedCoverIfNeeded(slug);
+        const rawContent = contentEl.value;
+        const finalHtml = /<[a-z][\s\S]*>/i.test(rawContent)
+          ? rawContent.trim()
+          : convertPlainTextToHtml(rawContent);
+
+        const payload = {
+          title,
+          slug,
+          topic: topicEl.value.trim() || "Panduan",
+          read_time: readTimeEl.value.trim() || "4 menit baca",
+          summary: summaryEl.value.trim(),
+          content_html: finalHtml,
+          cover_image: finalCoverUrl,
+          is_published: Boolean(publishedEl.checked)
+        };
+
+        const existingId = artIdEl.value.trim();
+        let res;
+        if (existingId) {
+          res = await sb.from("articles").update(payload).eq("id", existingId);
+        } else {
+          res = await sb.from("articles").insert([payload]);
+        }
+
+        if (res.error) {
+          throw new Error(res.error.message);
+        }
+
+        setArtStatus("Artikel berhasil disimpan ke Supabase!");
+        resetArticleForm();
+        loadArticlesList();
+      } catch (err) {
+        setArtStatus(err.message || "Gagal menyimpan artikel.", true);
+      } finally {
+        btnSave.disabled = false;
+      }
+    });
+
+    loadArticlesList();
   </script>
 </body>
 </html>
