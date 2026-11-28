@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatisfyNex Admin — Kelola Order QRIS Manual</title>
+  <title>SatisfyNex Admin — Kelola Order &amp; Transfer BNI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -312,9 +312,9 @@
   <main class="container">
     <div class="head-row">
       <div>
-        <h1>Daftar Order QRIS Manual</h1>
+        <h1>Daftar Order &amp; Pembayaran</h1>
         <p class="sub">
-          Cocokkan mutasi QRIS di HP, lalu klik <strong>Tandai Lunas</strong> agar pembahasan lengkap terbuka untuk siswa.
+          Cocokkan transfer masuk ke <strong>BNI 2081691431 (Ketut Gede Ariyasa)</strong>, lalu klik <strong>Tandai Lunas</strong> agar pembahasan lengkap terbuka untuk siswa.
         </p>
       </div>
     </div>
@@ -324,7 +324,7 @@
       <button type="button" class="filter-btn" data-filter="MENUNGGU_BAYAR">Menunggu Bayar</button>
       <button type="button" class="filter-btn" data-filter="LUNAS">Sudah Lunas</button>
       <button type="button" id="refreshBtn" class="btn-sm">Muat Ulang</button>
-      <button type="button" id="clearAllBtn" class="btn-sm btn-danger">Hapus Semua Data Lokal</button>
+      <button type="button" id="clearAllBtn" class="btn-sm btn-danger">Hapus Data Lokal</button>
     </div>
 
     <div id="ordersContainer"></div>
@@ -333,7 +333,11 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    // Isi URL endpoint serverless/backend saat sudah dideploy; biarkan kosong untuk fallback localStorage
+    const BACKEND_ORDERS_URL = "";
+    const BACKEND_UPDATE_ORDER_URL = "";
     const ORDERS_STORAGE_KEY = "satisfynex_qris_orders";
+
     const ordersContainer = document.getElementById("ordersContainer");
     const refreshBtn = document.getElementById("refreshBtn");
     const clearAllBtn = document.getElementById("clearAllBtn");
@@ -341,14 +345,15 @@
     const toast = document.getElementById("toast");
 
     let currentFilter = "ALL";
+    let ordersCache = [];
 
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
+      setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
-    function readOrders() {
+    function readLocalOrders() {
       try {
         return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
       } catch {
@@ -356,16 +361,72 @@
       }
     }
 
-    function writeOrders(list) {
+    function writeLocalOrders(list) {
       localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
     }
 
+    async function loadOrders() {
+      if (!BACKEND_ORDERS_URL) {
+        ordersCache = readLocalOrders();
+        renderOrders();
+        return;
+      }
+
+      try {
+        const res = await fetch(BACKEND_ORDERS_URL);
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Gagal memuat order dari server.");
+        }
+        ordersCache = Array.isArray(data.orders) ? data.orders : [];
+        renderOrders();
+      } catch (err) {
+        showToast(err.message || "Gagal memuat dari server, memakai data lokal.");
+        ordersCache = readLocalOrders();
+        renderOrders();
+      }
+    }
+
+    async function updateOrderStatus(orderId, paymentStatus, resultText) {
+      if (!BACKEND_UPDATE_ORDER_URL) {
+        const updated = readLocalOrders().map((item) => {
+          if (item.order_id !== orderId) return item;
+          return {
+            ...item,
+            payment_status: paymentStatus,
+            status: paymentStatus === "LUNAS" ? "COMPLETED" : "MENUNGGU_BAYAR",
+            result_text: resultText
+          };
+        });
+        writeLocalOrders(updated);
+        ordersCache = updated;
+        renderOrders();
+        return true;
+      }
+
+      const res = await fetch(BACKEND_UPDATE_ORDER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          order_id: orderId,
+          payment_status: paymentStatus,
+          result_text: resultText
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Gagal memperbarui status order.");
+      }
+
+      await loadOrders();
+      return true;
+    }
+
     function renderOrders() {
-      const all = readOrders();
       const filtered =
         currentFilter === "ALL"
-          ? all
-          : all.filter((o) => (o.payment_status || "MENUNGGU_BAYAR") === currentFilter);
+          ? ordersCache
+          : ordersCache.filter((o) => (o.payment_status || "MENUNGGU_BAYAR") === currentFilter);
 
       ordersContainer.innerHTML = "";
 
@@ -389,7 +450,7 @@
 
         const badge = document.createElement("span");
         badge.className = isPaid ? "badge badge-paid" : "badge badge-pending";
-        badge.textContent = isPaid ? "LUNAS" : "MENUNGGU BAYAR";
+        badge.textContent = isPaid ? "LUNAS" : "MENUNGGU_BAYAR";
 
         top.appendChild(idEl);
         top.appendChild(badge);
@@ -403,8 +464,11 @@
         ]
           .filter(Boolean)
           .join(" • ");
+        const fotoTotal = typeof order.photo_count === "number"
+          ? order.photo_count
+          : (order.images || order.images_json || []).length;
 
-        meta.innerHTML = `<strong>Siswa:</strong> ${siswaNama} &nbsp;|&nbsp; <strong>Kontak:</strong> ${kontak || "-"} &nbsp;|&nbsp; <strong>Foto:</strong> ${(order.images || []).length} lembar`;
+        meta.innerHTML = `<strong>Siswa:</strong> ${siswaNama} &nbsp;|&nbsp; <strong>Kontak:</strong> ${kontak || "-"} &nbsp;|&nbsp; <strong>Foto:</strong> ${fotoTotal} lembar`;
 
         const note = document.createElement("div");
         note.className = "note-box";
@@ -414,8 +478,18 @@
 
         const thumbs = document.createElement("div");
         thumbs.className = "thumbs";
-        (order.images || []).forEach((imgData, idx) => {
-          const src = imgData.dataUrl || (imgData.base64 ? `data:${imgData.mime || "image/jpeg"};base64,${imgData.base64}` : "");
+        const imgs = Array.isArray(order.images)
+          ? order.images
+          : Array.isArray(order.images_json)
+            ? order.images_json
+            : [];
+
+        imgs.forEach((imgData, idx) => {
+          const src =
+            imgData.dataUrl ||
+            (imgData.base64
+              ? `data:${imgData.mime || "image/jpeg"};base64,${imgData.base64}`
+              : "");
           if (!src) return;
           const img = document.createElement("img");
           img.src = src;
@@ -435,19 +509,20 @@
         markPaidBtn.type = "button";
         markPaidBtn.className = "btn-sm btn-paid";
         markPaidBtn.textContent = isPaid ? "Simpan Pembahasan & Tetap Lunas" : "Tandai Lunas";
-        markPaidBtn.addEventListener("click", () => {
-          const list = readOrders().map((item) => {
-            if (item.order_id !== order.order_id) return item;
-            return {
-              ...item,
-              payment_status: "LUNAS",
-              status: "COMPLETED",
-              result_text: answerArea.value.trim() || item.result_text || ""
-            };
-          });
-          writeOrders(list);
-          showToast(`Order ${order.order_id} ditandai LUNAS`);
-          renderOrders();
+        markPaidBtn.addEventListener("click", async () => {
+          markPaidBtn.disabled = true;
+          try {
+            await updateOrderStatus(
+              order.order_id,
+              "LUNAS",
+              answerArea.value.trim() || order.result_text || ""
+            );
+            showToast(`Order ${order.order_id} ditandai LUNAS`);
+          } catch (err) {
+            showToast(err.message || "Gagal memperbarui order");
+          } finally {
+            markPaidBtn.disabled = false;
+          }
         });
 
         const copyContactBtn = document.createElement("button");
@@ -474,12 +549,15 @@
         const deleteBtn = document.createElement("button");
         deleteBtn.type = "button";
         deleteBtn.className = "btn-sm btn-danger";
-        deleteBtn.textContent = "Hapus Order";
+        deleteBtn.textContent = "Hapus Lokal";
         deleteBtn.addEventListener("click", () => {
-          const next = readOrders().filter((item) => item.order_id !== order.order_id);
-          writeOrders(next);
-          showToast(`Order ${order.order_id} dihapus`);
-          renderOrders();
+          const next = readLocalOrders().filter((item) => item.order_id !== order.order_id);
+          writeLocalOrders(next);
+          if (!BACKEND_ORDERS_URL) {
+            ordersCache = next;
+            renderOrders();
+          }
+          showToast(`Order ${order.order_id} dihapus dari lokal`);
         });
 
         actions.appendChild(markPaidBtn);
@@ -506,18 +584,21 @@
       });
     });
 
-    refreshBtn.addEventListener("click", () => {
-      renderOrders();
+    refreshBtn.addEventListener("click", async () => {
+      await loadOrders();
       showToast("Daftar order diperbarui");
     });
 
     clearAllBtn.addEventListener("click", () => {
       localStorage.removeItem(ORDERS_STORAGE_KEY);
-      renderOrders();
-      showToast("Semua data order lokal dihapus");
+      if (!BACKEND_ORDERS_URL) {
+        ordersCache = [];
+        renderOrders();
+      }
+      showToast("Data order lokal dihapus");
     });
 
-    renderOrders();
+    loadOrders();
   </script>
 </body>
 </html>
