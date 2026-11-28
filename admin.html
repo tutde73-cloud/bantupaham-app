@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatisfyNex Admin — Kelola Order, Pembahasan &amp; Artikel</title>
+  <title>SatisfyNex Admin — Order, Pembahasan &amp; Artikel</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="shortcut icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
@@ -24,8 +24,6 @@
       --primary: #4f46e5;
       --primary-dark: #3730a3;
       --primary-soft: #eef2ff;
-      --accent: #141827;
-      --accent-hover: #27303f;
       --success-bg: #ecfdf3;
       --success-line: #a6f4c5;
       --success-text: #067647;
@@ -35,16 +33,11 @@
       --err-bg: #fef2f2;
       --err-line: #fecaca;
       --err-text: #b91c1c;
-      --radius: 18px;
       --radius-lg: 24px;
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
@@ -116,13 +109,6 @@
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
-      transition: all 0.16s ease;
-    }
-
-    .nav-link:hover {
-      border-color: #c7d2fe;
-      color: var(--primary-dark);
-      background: var(--primary-soft);
     }
 
     .nav-link.subtle {
@@ -133,10 +119,47 @@
 
     .container {
       max-width: 940px;
-      margin: 24px auto 64px;
+      margin: 22px auto 64px;
       padding: 0 18px;
       display: grid;
-      gap: 20px;
+      gap: 18px;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .mode-switcher {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab-btn {
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(20, 24, 39, 0.03);
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab-btn.is-active {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
     }
 
     .card {
@@ -155,13 +178,13 @@
     }
 
     .card h1 {
-      font-size: 1.42rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .card h2 {
-      font-size: 1.16rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.015em;
     }
@@ -243,6 +266,7 @@
     .orders-list {
       display: grid;
       gap: 16px;
+      margin-top: 16px;
     }
 
     .order-item {
@@ -398,11 +422,6 @@
       cursor: pointer;
     }
 
-    .btn-zoom:hover,
-    .btn-download:hover {
-      background: #e5e9f0;
-    }
-
     .actions-row {
       display: flex;
       gap: 10px;
@@ -430,10 +449,6 @@
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-    }
-
-    .btn-save:hover {
-      background: var(--surface-soft);
     }
 
     .btn-pending {
@@ -491,11 +506,10 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 32px 18px;
       color: var(--muted);
     }
 
-    /* ==================== SECTION KELOLA ARTIKEL ==================== */
     .article-admin-head {
       display: flex;
       justify-content: space-between;
@@ -638,7 +652,6 @@
       padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
 
     .art-tool-btn:hover {
@@ -670,7 +683,6 @@
       border-radius: 999px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .art-btn--primary {
@@ -731,6 +743,23 @@
       border-radius: 14px;
       background: var(--surface-soft);
       border: 1px solid var(--line);
+    }
+
+    .art-item__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 280px;
+    }
+
+    .art-item__thumb {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      flex-shrink: 0;
     }
 
     .art-item__title {
@@ -851,215 +880,229 @@
       <nav class="nav-links">
         <a class="nav-link subtle" href="index.html">Beranda</a>
         <a class="nav-link subtle" href="journal.html">Jurnal</a>
-        <a class="nav-link subtle" href="#kelola-artikel">Tulis Artikel</a>
         <a class="nav-link" href="app.html">Halaman Siswa</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="card">
-      <h1>Panel Admin Order &amp; Pembahasan</h1>
-      <p class="lead">
-        Data order terhubung langsung ke Supabase. Ketuk gambar bukti transfer atau soal untuk memperbesar, tempel pembahasan, lalu tandai <strong>LUNAS</strong> (<strong>Rp10.000</strong> per mapel, maks. <strong>3 jam</strong> oleh manusia asli, bukan AI).
-      </p>
+    <!-- Pemisah Mode: Order vs Artikel -->
+    <div class="mode-switcher" role="tablist" aria-label="Pilih Bagian Admin">
+      <button type="button" id="tabOrdersBtn" class="mode-tab-btn is-active" role="tab" aria-selected="true">
+        📋 Order &amp; Pembahasan
+      </button>
+      <button type="button" id="tabArticlesBtn" class="mode-tab-btn" role="tab" aria-selected="false">
+        ✍️ Tulis &amp; Kelola Artikel
+      </button>
+    </div>
 
-      <div class="toolbar">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Cari ID order (SN-...), email siswa, mata pelajaran, atau catatan..."
-        />
-        <button type="button" id="refreshBtn" class="btn-save">Muat Ulang Data</button>
-      </div>
+    <!-- ==================== KOLOM / PANEL ORDER & PEMBAHASAN ==================== -->
+    <div id="ordersPanel">
+      <section class="card">
+        <h1>Panel Admin Order &amp; Pembahasan</h1>
+        <p class="lead">
+          Data order terhubung langsung ke Supabase. Ketuk gambar bukti transfer atau soal untuk memperbesar, tempel pembahasan, lalu tandai <strong>LUNAS</strong> (<strong>Rp10.000</strong> per mapel, maks. <strong>3 jam</strong> oleh manusia asli, bukan AI).
+        </p>
 
-      <div class="filter-row">
-        <button type="button" class="chip-btn active" data-filter="ALL">Semua</button>
-        <button type="button" class="chip-btn" data-filter="PENDING">Menunggu Konfirmasi</button>
-        <button type="button" class="chip-btn" data-filter="LUNAS">Lunas</button>
-      </div>
-    </section>
-
-    <section id="ordersContainer" class="orders-list"></section>
-
-    <!-- ==================== SECTION KELOLA ARTIKEL ==================== -->
-    <section id="kelola-artikel" class="card">
-      <div class="article-admin-head">
-        <div>
-          <span class="article-admin-eyebrow">Jurnal &amp; SEO</span>
-          <h2>Tulis &amp; Kelola Artikel</h2>
-          <p class="lead">
-            Tulis artikel dengan auto-convert ke HTML, format tebal (bold), dan upload cover terkompresi ke Supabase Storage.
-          </p>
-        </div>
-        <button type="button" id="btnResetArticleForm" class="art-btn art-btn--ghost">+ Artikel Baru</button>
-      </div>
-
-      <form id="articleForm" class="art-form" novalidate>
-        <input type="hidden" id="artId" value="" />
-
-        <div class="art-grid-2">
-          <div class="art-field">
-            <label for="artTitleInput">Judul Artikel</label>
-            <input
-              type="text"
-              id="artTitleInput"
-              placeholder="Contoh: Rumus Luas dan Keliling Bangun Datar"
-              required
-            />
-          </div>
-
-          <div class="art-field">
-            <label for="artSlugInput">URL Slug (otomatis &amp; bisa diedit)</label>
-            <input
-              type="text"
-              id="artSlugInput"
-              placeholder="rumus-luas-keliling-bangun-datar"
-              required
-            />
-            <small class="art-hint">URL: <code>article.html?slug=<span id="slugPreviewText">...</span></code></small>
-          </div>
+        <div class="toolbar">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Cari ID order (SN-...), email siswa, mata pelajaran, atau catatan..."
+          />
+          <button type="button" id="refreshBtn" class="btn-save">Muat Ulang Data</button>
         </div>
 
-        <div class="art-grid-3">
-          <div class="art-field">
-            <label for="artTopicInput">Topik / Kategori</label>
-            <input
-              type="text"
-              id="artTopicInput"
-              placeholder="Matematika"
-              value="Matematika"
-            />
-          </div>
+        <div class="filter-row">
+          <button type="button" class="chip-btn active" data-filter="ALL">Semua</button>
+          <button type="button" class="chip-btn" data-filter="PENDING">Menunggu Konfirmasi</button>
+          <button type="button" class="chip-btn" data-filter="LUNAS">Lunas</button>
+        </div>
+      </section>
 
-          <div class="art-field">
-            <label for="artReadTimeInput">Estimasi Baca</label>
-            <input
-              type="text"
-              id="artReadTimeInput"
-              placeholder="4 menit baca"
-              value="4 menit baca"
-            />
-          </div>
+      <section id="ordersContainer" class="orders-list"></section>
+    </div>
 
-          <div class="art-field">
-            <label class="art-checkbox">
-              <input type="checkbox" id="artPublishedInput" checked />
-              <span>Publikasikan (tampil di Jurnal)</span>
-            </label>
+    <!-- ==================== KOLOM / PANEL TULIS & KELOLA ARTIKEL ==================== -->
+    <div id="articlesPanel" style="display:none;">
+      <section id="kelola-artikel" class="card">
+        <div class="article-admin-head">
+          <div>
+            <span class="article-admin-eyebrow">Jurnal &amp; SEO</span>
+            <h2>Tulis &amp; Kelola Artikel</h2>
+            <p class="lead">
+              Tulis artikel dengan auto-convert ke HTML, format tebal (bold), dan upload cover terkompresi ke Supabase Storage.
+            </p>
           </div>
+          <button type="button" id="btnResetArticleForm" class="art-btn art-btn--ghost">+ Artikel Baru</button>
         </div>
 
-        <div class="art-field">
-          <label for="artSummaryInput">Ringkasan Singkat (untuk Meta Description &amp; Kartu Jurnal)</label>
-          <textarea
-            id="artSummaryInput"
-            rows="2"
-            style="min-height: 76px;"
-            placeholder="Ringkasan singkat isi artikel agar SEO-friendly..."
-          ></textarea>
-        </div>
+        <form id="articleForm" class="art-form" novalidate>
+          <input type="hidden" id="artId" value="" />
 
-        <div class="art-cover-box">
-          <div class="art-cover-top">
-            <div>
-              <label for="artCoverFile" style="margin-bottom:2px; display:block; font-weight:700;">
-                Gambar Cover Artikel (Auto Compress)
-              </label>
-              <small class="art-hint">
-                Otomatis dikompres sebelum diunggah ke bucket <code>article-covers</code>.
-              </small>
-            </div>
-            <div class="art-compress-opts">
-              <label>
-                Lebar maks:
-                <select id="compressMaxWidth">
-                  <option value="960">960px</option>
-                  <option value="1280" selected>1280px</option>
-                  <option value="1600">1600px</option>
-                </select>
-              </label>
-              <label>
-                Kualitas:
-                <select id="compressQuality">
-                  <option value="0.72">72% (Kecil)</option>
-                  <option value="0.82" selected>82% (Seimbang)</option>
-                  <option value="0.9">90% (Tajam)</option>
-                </select>
-              </label>
-            </div>
-          </div>
-
-          <div class="art-grid-2" style="margin-top:12px; align-items:center;">
-            <div class="art-field" style="margin:0;">
-              <input type="file" id="artCoverFile" accept="image/*" />
-              <small id="compressInfo" class="art-hint">Belum ada file dipilih.</small>
-            </div>
-            <div class="art-field" style="margin:0;">
-              <label for="artCoverUrlInput">Path / URL Cover di Supabase</label>
+          <div class="art-grid-2">
+            <div class="art-field">
+              <label for="artTitleInput">Judul Artikel</label>
               <input
                 type="text"
-                id="artCoverUrlInput"
-                placeholder="article-covers/nama-file.jpg atau URL publik"
+                id="artTitleInput"
+                placeholder="Contoh: Rumus Luas dan Keliling Bangun Datar"
+                required
               />
+            </div>
+
+            <div class="art-field">
+              <label for="artSlugInput">URL Slug (otomatis &amp; bisa diedit)</label>
+              <input
+                type="text"
+                id="artSlugInput"
+                placeholder="rumus-luas-keliling-bangun-datar"
+                required
+              />
+              <small class="art-hint">URL: <code>article.html?slug=<span id="slugPreviewText">...</span></code></small>
             </div>
           </div>
 
-          <div id="artCoverPreviewBox" class="art-cover-preview" style="display:none;">
-            <img id="artCoverPreviewImg" src="" alt="Preview Cover" />
-          </div>
-        </div>
+          <div class="art-grid-3">
+            <div class="art-field">
+              <label for="artTopicInput">Topik / Kategori</label>
+              <input
+                type="text"
+                id="artTopicInput"
+                placeholder="Matematika"
+                value="Matematika"
+              />
+            </div>
 
-        <div class="art-editor-wrap">
-          <div class="art-toolbar" role="toolbar" aria-label="Toolbar Editor Artikel">
-            <button type="button" id="btnBoldSelection" class="art-tool-btn" title="Tebalkan teks terpilih">
-              <strong>B</strong> Bold
-            </button>
-            <button type="button" id="btnAutoConvertHtml" class="art-tool-btn art-tool-btn--accent" title="Ubah teks biasa menjadi tag HTML">
-              ⚡ Auto Convert Text → HTML
-            </button>
-            <button type="button" id="btnInsertSubhead" class="art-tool-btn">
-              H2 Subjudul
-            </button>
-            <button type="button" id="btnInsertList" class="art-tool-btn">
-              • List
-            </button>
-            <button type="button" id="btnTogglePreview" class="art-tool-btn">
-              👁 Preview HTML
-            </button>
+            <div class="art-field">
+              <label for="artReadTimeInput">Estimasi Baca</label>
+              <input
+                type="text"
+                id="artReadTimeInput"
+                placeholder="4 menit baca"
+                value="4 menit baca"
+              />
+            </div>
+
+            <div class="art-field">
+              <label class="art-checkbox">
+                <input type="checkbox" id="artPublishedInput" checked />
+                <span>Publikasikan (tampil di Jurnal)</span>
+              </label>
+            </div>
           </div>
 
-          <div class="art-field" style="margin:0;">
-            <label for="artContentInput">Isi Artikel (Teks Biasa atau HTML)</label>
+          <div class="art-field">
+            <label for="artSummaryInput">Ringkasan Singkat (untuk Meta Description &amp; Kartu Jurnal)</label>
             <textarea
-              id="artContentInput"
-              rows="10"
-              placeholder="Tulis teks biasa di sini lalu klik 'Auto Convert Text → HTML', atau tulis langsung tag HTML seperti <p>...</p> dan <strong>...</strong>."
+              id="artSummaryInput"
+              rows="2"
+              style="min-height: 76px;"
+              placeholder="Ringkasan singkat isi artikel agar SEO-friendly..."
             ></textarea>
           </div>
 
-          <div id="artHtmlPreview" class="art-html-preview" style="display:none;"></div>
+          <div class="art-cover-box">
+            <div class="art-cover-top">
+              <div>
+                <label for="artCoverFile" style="margin-bottom:2px; display:block; font-weight:700;">
+                  Gambar Cover Artikel (Auto Compress)
+                </label>
+                <small class="art-hint">
+                  Otomatis dikompres sebelum diunggah ke bucket <code>article-covers</code>.
+                </small>
+              </div>
+              <div class="art-compress-opts">
+                <label>
+                  Lebar maks:
+                  <select id="compressMaxWidth">
+                    <option value="960">960px</option>
+                    <option value="1280" selected>1280px</option>
+                    <option value="1600">1600px</option>
+                  </select>
+                </label>
+                <label>
+                  Kualitas:
+                  <select id="compressQuality">
+                    <option value="0.72">72% (Kecil)</option>
+                    <option value="0.82" selected>82% (Seimbang)</option>
+                    <option value="0.9">90% (Tajam)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="art-grid-2" style="margin-top:12px; align-items:center;">
+              <div class="art-field" style="margin:0;">
+                <input type="file" id="artCoverFile" accept="image/*" />
+                <small id="compressInfo" class="art-hint">Belum ada file dipilih.</small>
+              </div>
+              <div class="art-field" style="margin:0;">
+                <label for="artCoverUrlInput">Path / URL Cover di Supabase</label>
+                <input
+                  type="text"
+                  id="artCoverUrlInput"
+                  placeholder="article-covers/nama-file.jpg atau URL publik"
+                />
+              </div>
+            </div>
+
+            <div id="artCoverPreviewBox" class="art-cover-preview" style="display:none;">
+              <img id="artCoverPreviewImg" src="" alt="Preview Cover" />
+            </div>
+          </div>
+
+          <div class="art-editor-wrap">
+            <div class="art-toolbar" role="toolbar" aria-label="Toolbar Editor Artikel">
+              <button type="button" id="btnBoldSelection" class="art-tool-btn" title="Tebalkan teks terpilih">
+                <strong>B</strong> Bold
+              </button>
+              <button type="button" id="btnAutoConvertHtml" class="art-tool-btn art-tool-btn--accent" title="Ubah teks biasa menjadi tag HTML">
+                ⚡ Auto Convert Text → HTML
+              </button>
+              <button type="button" id="btnInsertSubhead" class="art-tool-btn">
+                H2 Subjudul
+              </button>
+              <button type="button" id="btnInsertList" class="art-tool-btn">
+                • List
+              </button>
+              <button type="button" id="btnTogglePreview" class="art-tool-btn">
+                👁 Preview HTML
+              </button>
+            </div>
+
+            <div class="art-field" style="margin:0;">
+              <label for="artContentInput">Isi Artikel (Teks Biasa atau HTML)</label>
+              <textarea
+                id="artContentInput"
+                rows="10"
+                placeholder="Tulis teks biasa di sini lalu klik 'Auto Convert Text → HTML', atau tulis langsung tag HTML seperti <p>...</p> dan <strong>...</strong>."
+              ></textarea>
+            </div>
+
+            <div id="artHtmlPreview" class="art-html-preview" style="display:none;"></div>
+          </div>
+
+          <div id="artStatusMsg" class="art-status" role="status" aria-live="polite"></div>
+
+          <div class="actions-row">
+            <button type="submit" id="btnSaveArticle" class="art-btn art-btn--primary">
+              Simpan Artikel ke Supabase
+            </button>
+          </div>
+        </form>
+
+        <hr class="art-divider" />
+
+        <div class="art-list-header">
+          <h3>Artikel yang Sudah Diposting / Tersimpan</h3>
+          <button type="button" id="btnRefreshArticles" class="art-btn art-btn--ghost">Muat Ulang</button>
         </div>
-
-        <div id="artStatusMsg" class="art-status" role="status" aria-live="polite"></div>
-
-        <div class="actions-row">
-          <button type="submit" id="btnSaveArticle" class="art-btn art-btn--primary">
-            Simpan Artikel ke Supabase
-          </button>
+        <div id="adminArticlesList" class="art-list">
+          <div class="art-empty">Memuat artikel...</div>
         </div>
-      </form>
-
-      <hr class="art-divider" />
-
-      <div class="art-list-header">
-        <h3>Daftar Artikel Tersimpan</h3>
-        <button type="button" id="btnRefreshArticles" class="art-btn art-btn--ghost">Muat Ulang</button>
-      </div>
-      <div id="adminArticlesList" class="art-list">
-        <div class="art-empty">Memuat artikel...</div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <div id="imageLightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -1083,6 +1126,34 @@
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // ==================== SWITCH TAB ORDER vs ARTIKEL ====================
+    const tabOrdersBtn = document.getElementById("tabOrdersBtn");
+    const tabArticlesBtn = document.getElementById("tabArticlesBtn");
+    const ordersPanel = document.getElementById("ordersPanel");
+    const articlesPanel = document.getElementById("articlesPanel");
+
+    function switchAdminTab(mode) {
+      const isArticles = mode === "articles";
+      ordersPanel.style.display = isArticles ? "none" : "block";
+      articlesPanel.style.display = isArticles ? "block" : "none";
+
+      tabOrdersBtn.classList.toggle("is-active", !isArticles);
+      tabOrdersBtn.setAttribute("aria-selected", String(!isArticles));
+
+      tabArticlesBtn.classList.toggle("is-active", isArticles);
+      tabArticlesBtn.setAttribute("aria-selected", String(isArticles));
+
+      if (isArticles) {
+        loadArticlesList();
+      } else {
+        fetchOrdersFromSupabase();
+      }
+    }
+
+    tabOrdersBtn.addEventListener("click", () => switchAdminTab("orders"));
+    tabArticlesBtn.addEventListener("click", () => switchAdminTab("articles"));
+
+    // ==================== PANEL ORDER & PEMBAHASAN ====================
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
     const filterButtons = Array.from(document.querySelectorAll(".chip-btn"));
@@ -1479,7 +1550,7 @@
 
     fetchOrdersFromSupabase();
 
-    // ==================== KELOLA ARTIKEL ====================
+    // ==================== PANEL TULIS & KELOLA ARTIKEL ====================
     const artForm = document.getElementById("articleForm");
     const artIdEl = document.getElementById("artId");
     const titleEl = document.getElementById("artTitleInput");
@@ -1529,6 +1600,18 @@
 
     function syncSlugPreview() {
       slugPreviewEl.textContent = toSlug(slugEl.value) || "...";
+    }
+
+    function resolveCoverThumb(rawVal) {
+      if (!rawVal) return "";
+      const val = String(rawVal).trim();
+      if (/^(https?:\/\/|data:image\/)/i.test(val)) return val;
+      const clean = val.replace(/^\/+/, "");
+      const parts = clean.split("/");
+      const bucket = parts[0] === COVER_BUCKET ? parts[0] : COVER_BUCKET;
+      const objPath = parts[0] === COVER_BUCKET ? parts.slice(1).join("/") : clean;
+      const { data } = sb.storage.from(bucket).getPublicUrl(objPath);
+      return (data && data.publicUrl) ? data.publicUrl : "";
     }
 
     titleEl.addEventListener("input", () => {
@@ -1700,9 +1783,9 @@
     compressQualityEl.addEventListener("change", handleCoverCompression);
 
     coverUrlEl.addEventListener("input", () => {
-      const val = coverUrlEl.value.trim();
-      if (/^https?:\/\//i.test(val)) {
-        coverPreviewImg.src = val;
+      const thumb = resolveCoverThumb(coverUrlEl.value);
+      if (thumb) {
+        coverPreviewImg.src = thumb;
         coverPreviewBox.style.display = "block";
       }
     });
@@ -1765,18 +1848,26 @@
 
       const rows = Array.isArray(data) ? data : [];
       if (!rows.length) {
-        artListEl.innerHTML = `<div class="art-empty">Belum ada artikel tersimpan di Supabase.</div>`;
+        artListEl.innerHTML = `<div class="art-empty">Belum ada artikel yang diposting di Supabase.</div>`;
         return;
       }
 
       artListEl.innerHTML = rows.map((row) => {
         const badge = row.is_published ? "PUBLISHED" : "DRAFT";
+        const thumbUrl = resolveCoverThumb(row.cover_image);
+        const thumbHtml = thumbUrl
+          ? `<img class="art-item__thumb" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(row.title)}" loading="lazy" />`
+          : "";
+
         return `
           <div class="art-item">
-            <div>
-              <div class="art-item__title">${escapeHtml(row.title)}</div>
-              <div class="art-item__meta">
-                <strong>${escapeHtml(badge)}</strong> • ${escapeHtml(row.topic || "-")} • <code>article.html?slug=${escapeHtml(row.slug)}</code>
+            <div class="art-item__left">
+              ${thumbHtml}
+              <div>
+                <div class="art-item__title">${escapeHtml(row.title)}</div>
+                <div class="art-item__meta">
+                  <strong>${escapeHtml(badge)}</strong> • ${escapeHtml(row.topic || "-")} • <code>article.html?slug=${escapeHtml(row.slug)}</code>
+                </div>
               </div>
             </div>
             <div class="art-item__actions">
@@ -1804,8 +1895,9 @@
           coverUrlEl.value = found.cover_image || "";
           compressedBlob = null;
           coverFileEl.value = "";
-          if (found.cover_image && /^https?:\/\//i.test(found.cover_image)) {
-            coverPreviewImg.src = found.cover_image;
+          const thumb = resolveCoverThumb(found.cover_image);
+          if (thumb) {
+            coverPreviewImg.src = thumb;
             coverPreviewBox.style.display = "block";
           } else {
             coverPreviewBox.style.display = "none";
@@ -1885,8 +1977,6 @@
         btnSave.disabled = false;
       }
     });
-
-    loadArticlesList();
   </script>
 </body>
 </html>
