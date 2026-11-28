@@ -328,6 +328,7 @@
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
+      cursor: zoom-in;
     }
 
     .media-name {
@@ -338,21 +339,29 @@
       white-space: nowrap;
     }
 
+    .media-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-zoom,
     .btn-download {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 10px;
+      padding: 7px 8px;
       border-radius: 8px;
       border: 1px solid #cfd6e0;
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
     }
 
+    .btn-zoom:hover,
     .btn-download:hover {
       background: #e5e9f0;
     }
@@ -442,6 +451,66 @@
       color: var(--muted);
     }
 
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(17, 24, 39, 0.9);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      gap: 12px;
+    }
+
+    .lightbox-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lightbox-close {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: #111827;
+      flex-shrink: 0;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .lightbox-tip {
+      color: #e5e7eb;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
     .footer {
       max-width: 920px;
       margin: 0 auto 36px;
@@ -479,7 +548,7 @@
     <section class="card">
       <h1>Panel Admin Order &amp; Pembahasan</h1>
       <p class="lead">
-        Unduh foto soal dan bukti transfer <strong>Rp10.000</strong> (BNI <strong>2081691431</strong> a.n. <strong>Ketut Gede Ariyasa</strong>), tempel pembahasan soal, lalu tandai <strong>LUNAS</strong> (maksimal pengerjaan 3 jam oleh manusia asli, bukan AI).
+        Ketuk gambar bukti transfer atau soal untuk memperbesar dan menyimpan ke Foto, tempel pembahasan, lalu tandai <strong>LUNAS</strong> (biaya <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, maksimal pengerjaan <strong>3 jam</strong> oleh manusia asli, bukan AI).
       </p>
 
       <div class="toolbar">
@@ -501,6 +570,15 @@
     <section id="ordersContainer" class="orders-list"></section>
   </main>
 
+  <div id="imageLightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-top">
+      <span id="lightboxCaption" class="lightbox-caption"></span>
+      <button type="button" id="closeLightboxBtn" class="lightbox-close">Tutup</button>
+    </div>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Preview Gambar" />
+    <span class="lightbox-tip">Tekan dan tahan gambar di atas untuk menyimpannya langsung ke Foto di iPad.</span>
+  </div>
+
   <footer class="footer">
     <span>© 2026 SatisfyNex Admin • BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
     <a href="app.html">Buka Halaman Siswa</a>
@@ -513,6 +591,11 @@
     const refreshBtn = document.getElementById("refreshBtn");
     const filterButtons = Array.from(document.querySelectorAll(".chip-btn"));
     const ordersContainer = document.getElementById("ordersContainer");
+
+    const imageLightbox = document.getElementById("imageLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
 
     let activeFilter = "ALL";
     let searchQuery = "";
@@ -559,6 +642,26 @@
       return clean || fallback || "gambar.jpg";
     }
 
+    function openLightbox(src, caption) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || "Gambar";
+      imageLightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      imageLightbox.classList.remove("open");
+      lightboxImg.src = "";
+      lightboxCaption.textContent = "";
+    }
+
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+    imageLightbox.addEventListener("click", (e) => {
+      if (e.target === imageLightbox) {
+        closeLightbox();
+      }
+    });
+
     function renderMediaCards(items, prefixLabel, orderCode) {
       if (!Array.isArray(items) || !items.length) {
         return `<div class="notice warn">Tidak ada file pada bagian ini.</div>`;
@@ -572,18 +675,33 @@
                 file.name,
                 `${orderCode}-${prefixLabel}-${idx + 1}.jpg`
               );
-              const downloadName = `${orderCode}-${safeName}`;
+              const labelName = `${orderCode}-${safeName}`;
               return `
                 <div class="media-card">
-                  <img class="media-preview" src="${escapeHtml(file.dataUrl)}" alt="${escapeHtml(file.name)}" />
+                  <img
+                    class="media-preview zoomable-img"
+                    src="${escapeHtml(file.dataUrl)}"
+                    alt="${escapeHtml(file.name)}"
+                    data-caption="${escapeHtml(labelName)}"
+                  />
                   <div class="media-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
-                  <a
-                    class="btn-download"
-                    href="${escapeHtml(file.dataUrl)}"
-                    download="${escapeHtml(downloadName)}"
-                  >
-                    Download ${prefixLabel} ${idx + 1}
-                  </a>
+                  <div class="media-actions">
+                    <button
+                      type="button"
+                      class="btn-zoom zoomable-img"
+                      data-src="${escapeHtml(file.dataUrl)}"
+                      data-caption="${escapeHtml(labelName)}"
+                    >
+                      Perbesar
+                    </button>
+                    <a
+                      class="btn-download"
+                      href="${escapeHtml(file.dataUrl)}"
+                      download="${escapeHtml(labelName)}"
+                    >
+                      Unduh ${idx + 1}
+                    </a>
+                  </div>
                 </div>
               `;
             })
@@ -724,6 +842,14 @@
     }
 
     function bindOrderEvents() {
+      ordersContainer.querySelectorAll(".zoomable-img").forEach((el) => {
+        el.addEventListener("click", () => {
+          const src = el.getAttribute("data-src") || el.getAttribute("src");
+          const caption = el.getAttribute("data-caption") || el.getAttribute("alt");
+          openLightbox(src, caption);
+        });
+      });
+
       ordersContainer.querySelectorAll("[data-action]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const action = btn.getAttribute("data-action");
