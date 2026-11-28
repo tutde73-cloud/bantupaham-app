@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BantuPaham — Pembahas Langkah &amp; Latihan Soal</title>
+  <title>BantuPaham — Ruang Pemahaman &amp; Latihan Soal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #18202c;
-      --muted: #5a6577;
-      --line: #e2e6ee;
-      --accent: #1652f0;
-      --accent-soft: #eef3ff;
-      --warn-bg: #fff8e7;
-      --warn-line: #f3d286;
-      --ok-bg: #eefaf3;
-      --ok-line: #b7e4c7;
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-soft: #f3f1ec;
+      --ink: #141518;
+      --ink-muted: #62656e;
+      --line: #e6e2da;
+      --line-strong: #cfc9bd;
+      --accent: #181a1f;
+      --accent-hover: #2d313a;
+      --gold: #9a7b3e;
+      --gold-soft: #f6f1e6;
+      --ok-bg: #eef7f1;
+      --ok-text: #1b5e36;
     }
 
     * {
@@ -25,202 +30,419 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(154, 123, 62, 0.06), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(24, 26, 31, 0.04), transparent 35%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .wrap {
-      max-width: 760px;
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(248, 247, 244, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    header {
-      margin-bottom: 18px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      line-height: 1.25;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-
-    .notice {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: #4b3808;
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    select,
-    textarea,
-    input[type="text"] {
-      width: 100%;
-      border: 1px solid #cfd6e4;
-      border-radius: 10px;
-      padding: 11px 12px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
       font-size: 15px;
-      font-family: inherit;
-      color: var(--text);
-      background: #fff;
+      letter-spacing: -0.01em;
     }
 
-    textarea {
-      min-height: 150px;
-      resize: vertical;
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 17px;
+      font-weight: 400;
     }
 
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(154, 123, 62, 0.22);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+
+    .hero h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 18px 45px -24px rgba(20, 21, 24, 0.14);
     }
 
     @media (max-width: 600px) {
-      .row {
+      .panel {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+    }
+
+    .section-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Pilihan Paket Model Kartu */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .tier-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .meta-bar {
+    .tier-card {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: var(--surface);
+      text-align: left;
+      position: relative;
+    }
+
+    .tier-card:hover {
+      border-color: var(--line-strong);
+    }
+
+    .tier-card.active {
+      border-color: var(--accent);
+      background: #fcfbf9;
+      box-shadow: 0 6px 18px -10px rgba(20, 21, 24, 0.22);
+    }
+
+    .tier-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 4px;
     }
 
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 11px;
-      padding: 13px 16px;
-      font-size: 15px;
+    .tier-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .tier-badge {
+      font-size: 11px;
       font-weight: 600;
-      cursor: pointer;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tier-card.active .tier-badge {
       background: var(--accent);
       color: #fff;
     }
 
-    .btn:disabled {
+    .tier-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    select,
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(24, 26, 31, 0.08);
+    }
+
+    textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .editor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.995);
+    }
+
+    .btn-primary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .btn-secondary {
-      background: #eef2f7;
-      color: var(--text);
-      margin-top: 10px;
+    .fine-print {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
     }
 
-    .status {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
+    .status-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
       font-size: 13px;
-      background: #f3f5f9;
-      color: var(--text);
+      background: var(--surface-soft);
+      color: var(--ink);
       display: none;
     }
 
-    .status.show {
+    .status-banner.show {
       display: block;
     }
 
-    .status.ok {
+    .status-banner.ok {
       background: var(--ok-bg);
-      border: 1px solid var(--ok-line);
+      color: var(--ok-text);
     }
 
-    .result-box {
+    .result-panel {
+      margin-top: 22px;
+      display: none;
+    }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .result-head h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 26px;
+      margin: 0;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .result-body {
       white-space: pre-wrap;
-      background: #fafbfe;
+      background: #fcfbf9;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 14px;
-      margin-top: 10px;
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 14.5px;
+      line-height: 1.7;
     }
 
     footer {
-      text-align: center;
+      max-width: 820px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 24px;
+      color: var(--ink-muted);
     }
 
     footer a {
-      color: var(--muted);
-      margin: 0 8px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      margin-left: 14px;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="badge">Alat Bantu Belajar &amp; Pemahaman</div>
-      <h1>Pembahas Langkah &amp; Latihan Soal</h1>
-      <p class="subtitle">
-        Masukkan soal atau topik materi untuk melihat langkah penyelesaian, poin penting, dan latihan serupa.
-      </p>
-    </header>
-
-    <div class="notice">
-      <strong>Catatan:</strong> Layanan ini berfungsi sebagai alat bantu belajar dan pemahaman langkah, bukan pengganti proses belajar atau menyalin jawaban mentah. Hasil AI dapat keliru dan tetap perlu dicocokkan dengan catatan atau instruksi guru/pengajar masing-masing.
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">B</span>
+        <span>BantuPaham</span>
+      </div>
+      <span class="pill">QRIS Otomatis</span>
     </div>
+  </header>
 
-    <form id="toolForm" class="card">
-      <div class="row">
+  <main class="container">
+    <section class="hero">
+      <h1>Urai Langkah &amp; Pahami Konsep Lebih Cepat</h1>
+      <p>
+        Tempelkan soal atau ringkasan materi untuk mendapatkan alur penyelesaian terstruktur, poin inti, serta latihan serupa.
+      </p>
+    </section>
+
+    <form id="toolForm" class="panel">
+      <span class="section-label">1. Pilih Mode Pembahasan</span>
+      <div class="tier-grid" id="tierGrid">
+        <button type="button" class="tier-card active" data-paket="5_soal" data-max="2500">
+          <div class="tier-top">
+            <span class="tier-title">Mode Mendalam</span>
+            <span class="tier-badge">Maks. 5 Soal</span>
+          </div>
+          <p class="tier-desc">Langkah detail per bagian + contoh latihan serupa.</p>
+        </button>
+
+        <button type="button" class="tier-card" data-paket="10_soal" data-max="5000">
+          <div class="tier-top">
+            <span class="tier-title">Mode Bundel Terstruktur</span>
+            <span class="tier-badge">Maks. 10 Soal</span>
+          </div>
+          <p class="tier-desc">Alasan ringkas untuk pilihan ganda &amp; kerangka poin esai.</p>
+        </button>
+      </div>
+
+      <input type="hidden" id="paket" name="paket" value="5_soal" />
+
+      <div class="field-row">
         <div>
-          <label for="jenjang">Jenjang / Konteks</label>
+          <label class="field-label" for="jenjang">2. Tingkat / Konteks</label>
           <select id="jenjang" name="jenjang">
             <option value="SMP/MTs">SMP / MTs</option>
             <option value="SMA/SMK/MA">SMA / SMK / MA</option>
@@ -229,72 +451,68 @@
         </div>
 
         <div>
-          <label for="paket">Paket Proses</label>
-          <select id="paket" name="paket">
-            <option value="5_soal" data-max="2500">Hingga 5 Soal (Langkah + Latihan)</option>
-            <option value="10_soal" data-max="5000">Hingga 10 Soal (Ringkas + Kerangka)</option>
-          </select>
+          <label class="field-label" for="catatan">3. Preferensi Gaya (Opsional)</label>
+          <input
+            id="catatan"
+            name="catatan"
+            type="text"
+            maxlength="140"
+            placeholder="Misal: jelaskan dengan bahasa sederhana atau fokus rumus"
+          />
         </div>
       </div>
 
-      <label for="catatan">Catatan Tambahan (Opsional)</label>
-      <input
-        id="catatan"
-        name="catatan"
-        type="text"
-        maxlength="140"
-        placeholder="Misal: pakai satuan detik, atau fokus ke rumus dasar"
-      />
-
-      <div style="margin-top: 14px;">
-        <label for="soalInput">Teks Soal / Topik Materi</label>
-        <div class="hint">
-          Ketik atau tempel teks soal secara jelas agar mudah dipahami sistem. Hindari menempelkan materi berhak cipta penuh atau data pribadi sensitif.
-        </div>
+      <div>
+        <label class="field-label" for="soalInput">4. Teks Soal atau Topik Materi</label>
         <textarea
           id="soalInput"
           name="soalInput"
-          placeholder="Contoh: Sebuah bus berangkat pukul 06.30 menempuh jarak 180 km dengan kecepatan 60 km/jam dan istirahat 30 menit. Pukul berapa bus tiba?"
+          placeholder="Tempelkan teks soal Anda di sini secara jelas..."
           required
         ></textarea>
       </div>
 
-      <div class="meta-bar">
-        <span id="charCount">0 / 2500 karakter</span>
-        <span>Pembayaran &amp; proses otomatis</span>
+      <div class="editor-footer">
+        <span id="charCount">0 / 2.500 karakter</span>
+        <span>Hindari materi berhak cipta penuh &amp; data pribadi sensitif</span>
       </div>
 
-      <button type="submit" id="submitBtn" class="btn">
-        Lanjutkan ke Pembayaran &amp; Proses
+      <button type="submit" id="submitBtn" class="btn-primary">
+        <span>Lanjutkan Pembayaran QRIS &amp; Proses</span>
+        <span aria-hidden="true">&rarr;</span>
       </button>
 
-      <div id="statusBox" class="status"></div>
+      <div id="statusBox" class="status-banner"></div>
+
+      <p class="fine-print">
+        Dirancang sebagai alat bantu pemahaman mandiri, bukan pengganti proses belajar. Hasil pemrosesan AI dapat keliru dan tetap perlu dicocokkan kembali dengan catatan kelas atau panduan pengajar.
+      </p>
     </form>
 
-    <section id="resultSection" class="card" style="display: none;">
-      <h2 style="margin: 0 0 6px; font-size: 18px;">Hasil Pembahasan &amp; Latihan</h2>
-      <p class="subtitle" style="font-size: 12px;">
-        Selalu periksa kembali langkah dan perhitungan sebelum digunakan.
-      </p>
-      <div id="resultOutput" class="result-box"></div>
-      <button type="button" id="copyBtn" class="btn btn-secondary">Salin Hasil</button>
+    <section id="resultSection" class="panel result-panel">
+      <div class="result-head">
+        <h2>Hasil Pembahasan</h2>
+        <button type="button" id="copyBtn" class="btn-ghost">Salin Teks</button>
+      </div>
+      <div id="resultOutput" class="result-body"></div>
     </section>
+  </main>
 
-    <footer>
-      <span>BantuPaham</span> •
+  <footer>
+    <span>&copy; 2026 BantuPaham</span>
+    <div>
       <a href="#terms" onclick="alert('Syarat & Ketentuan: Alat bantu belajar mandiri. Pengguna bertanggung jawab atas teks yang dikirimkan.'); return false;">Syarat &amp; Ketentuan</a>
-      <a href="#privacy" onclick="alert('Kebijakan Privasi: Data diproses untuk memenuhi permintaan Anda dan tidak dipublikasikan.'); return false;">Kebijakan Privasi</a>
-    </footer>
-  </div>
+      <a href="#privacy" onclick="alert('Kebijakan Privasi: Data hanya diproses untuk memenuhi permintaan Anda dan tidak dipublikasikan.'); return false;">Kebijakan Privasi</a>
+    </div>
+  </footer>
 
   <script>
-    // Ganti URL di bawah ini saat endpoint serverless backend sudah siap.
-    // Jangan pernah menaruh API key AI atau Server Key payment gateway di file HTML ini.
     const BACKEND_CREATE_ORDER_URL = "/api/create-order";
     const BACKEND_STATUS_URL = "/api/order-status";
 
     const form = document.getElementById("toolForm");
-    const paketSelect = document.getElementById("paket");
+    const tierCards = document.querySelectorAll(".tier-card");
+    const paketHidden = document.getElementById("paket");
     const soalInput = document.getElementById("soalInput");
     const catatanInput = document.getElementById("catatan");
     const jenjangSelect = document.getElementById("jenjang");
@@ -305,50 +523,58 @@
     const resultOutput = document.getElementById("resultOutput");
     const copyBtn = document.getElementById("copyBtn");
 
-    function getMaxChars() {
-      const selected = paketSelect.options[paketSelect.selectedIndex];
-      return Number(selected.dataset.max || 2500);
+    let maxChars = 2500;
+
+    function formatAngka(n) {
+      return n.toLocaleString("id-ID");
     }
 
     function updateCounter() {
-      const max = getMaxChars();
-      soalInput.maxLength = max;
-      if (soalInput.value.length > max) {
-        soalInput.value = soalInput.value.slice(0, max);
+      soalInput.maxLength = maxChars;
+      if (soalInput.value.length > maxChars) {
+        soalInput.value = soalInput.value.slice(0, maxChars);
       }
-      charCount.textContent = `${soalInput.value.length} / ${max} karakter`;
+      charCount.textContent = `${formatAngka(soalInput.value.length)} / ${formatAngka(maxChars)} karakter`;
     }
+
+    tierCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        tierCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        paketHidden.value = card.dataset.paket;
+        maxChars = Number(card.dataset.max || 2500);
+        updateCounter();
+      });
+    });
+
+    soalInput.addEventListener("input", updateCounter);
+    updateCounter();
 
     function showStatus(message, isOk = false) {
       statusBox.textContent = message;
-      statusBox.className = isOk ? "status show ok" : "status show";
+      statusBox.className = isOk ? "status-banner show ok" : "status-banner show";
     }
-
-    paketSelect.addEventListener("change", updateCounter);
-    soalInput.addEventListener("input", updateCounter);
-    updateCounter();
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const payload = {
         jenjang: jenjangSelect.value,
-        paket: paketSelect.value,
+        paket: paketHidden.value,
         catatan: catatanInput.value.trim(),
         soal: soalInput.value.trim()
       };
 
       if (!payload.soal) {
-        showStatus("Silakan masukkan teks soal atau topik terlebih dahulu.");
+        showStatus("Silakan masukkan teks soal atau materi terlebih dahulu.");
         return;
       }
 
       submitBtn.disabled = true;
       resultSection.style.display = "none";
-      showStatus("Menyiapkan transaksi QRIS...");
+      showStatus("Menyiapkan tagihan QRIS...");
 
       try {
-        // Langkah 1: Backend membuat tagihan QRIS & menyimpan input sementara
         const res = await fetch(BACKEND_CREATE_ORDER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -356,32 +582,28 @@
         });
 
         if (!res.ok) {
-          throw new Error("Endpoint backend belum aktif atau gagal membuat tagihan.");
+          throw new Error("Endpoint backend belum aktif.");
         }
 
         const data = await res.json();
 
-        // Jika backend mengembalikan URL/QRIS, arahkan atau tampilkan instruksi bayar
         if (data.payment_url) {
-          showStatus("Tagihan siap. Membuka halaman pembayaran...", true);
+          showStatus("Tagihan siap. Membuka halaman pembayaran QRIS...", true);
           window.open(data.payment_url, "_blank", "noopener,noreferrer");
         }
 
-        // Langkah 2: Polling status sampai webhook pembayaran masuk & AI selesai memproses
         if (data.order_id) {
-          showStatus("Menunggu konfirmasi pembayaran QRIS & proses hasil...");
+          showStatus("Menunggu konfirmasi pembayaran QRIS & memproses hasil...");
           const hasil = await tungguHasilOtomatis(data.order_id);
           resultOutput.textContent = hasil;
           resultSection.style.display = "block";
-          showStatus("Selesai. Hasil sudah ditampilkan di bawah.", true);
+          showStatus("Pembahasan siap dibaca di bawah.", true);
         } else {
           showStatus("Order dibuat, tetapi order_id belum dikembalikan oleh backend.");
         }
       } catch (err) {
         showStatus(
-          "Mode tampilan awal: " +
-            err.message +
-            " Hubungkan endpoint /api/create-order & /api/order-status di backend agar alur QRIS + AI berjalan otomatis."
+          "Pratinjau tampilan siap. Sambungkan endpoint /api/create-order & /api/order-status agar alur QRIS + AI berjalan otomatis."
         );
       } finally {
         submitBtn.disabled = false;
@@ -406,7 +628,7 @@
         }
       }
 
-      throw new Error("Waktu tunggu habis. Jika sudah membayar, simpan ID pesanan Anda dan muat ulang.");
+      throw new Error("Waktu tunggu habis. Muat ulang halaman jika pembayaran sudah selesai.");
     }
 
     copyBtn.addEventListener("click", async () => {
@@ -414,10 +636,10 @@
         await navigator.clipboard.writeText(resultOutput.textContent);
         copyBtn.textContent = "Tersalin";
         setTimeout(() => {
-          copyBtn.textContent = "Salin Hasil";
+          copyBtn.textContent = "Salin Teks";
         }, 1500);
       } catch {
-        showStatus("Gagal menyalin otomatis. Anda bisa memilih teks secara manual.");
+        showStatus("Gagal menyalin otomatis. Silakan pilih teks secara manual.");
       }
     });
   </script>
