@@ -540,16 +540,33 @@
       margin-bottom: 12px;
     }
 
-    .qris-img {
-      width: 100%;
-      max-width: 260px;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: #fff;
-      padding: 8px;
-      display: block;
+    .rek-card {
+      max-width: 380px;
       margin: 0 auto 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .rek-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .rek-label {
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+
+    .rek-val {
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .qris-meta {
@@ -633,7 +650,7 @@
       </a>
       <div class="top-right">
         <a href="index.html" class="back-link">&larr; Beranda</a>
-        <span class="pill">QRIS + Gmail/WA</span>
+        <span class="pill">Transfer BNI + Gmail/WA</span>
       </div>
     </div>
   </header>
@@ -777,7 +794,7 @@
       </div>
 
       <button type="submit" id="submitBtn" class="btn-primary">
-        <span>Lihat Cuplikan &amp; Tampilkan QRIS</span>
+        <span>Lihat Cuplikan &amp; Tampilkan Rekening</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
 
@@ -785,9 +802,9 @@
     </form>
 
     <section id="qrisPanel" class="panel qris-panel">
-      <h2 class="panel-title">Cuplikan Hasil &amp; Pembayaran QRIS</h2>
+      <h2 class="panel-title">Cuplikan Hasil &amp; Transfer Rekening</h2>
       <p class="panel-sub">
-        Soal kamu sudah terdeteksi. Setelah bayar QRIS, kamu boleh tutup halaman ini—hasil diproses dan dikirim ke Gmail &amp; WA akunmu, atau klik tombol di bawah untuk cek/buka hasil penuh.
+        Soal kamu sudah terdeteksi. Setelah transfer ke rekening BNI di bawah, kamu boleh tutup halaman ini—hasil diproses dan dikirim ke Gmail &amp; WA akunmu, atau klik tombol di bawah untuk cek/buka hasil penuh.
       </p>
 
       <div class="spill-box">
@@ -797,16 +814,31 @@
         </div>
         <p id="spillPreviewText" class="spill-preview"></p>
         <div class="spill-fade">
-          Sisa langkah penyelesaian, rumus/poin penting, dan pembahasan lengkap akan terbuka penuh setelah pembayaran QRIS dikonfirmasi lunas (atau dikirim ke Gmail &amp; WA terdaftar).
+          Sisa langkah penyelesaian, rumus/poin penting, dan pembahasan lengkap akan terbuka penuh setelah pembayaran dikonfirmasi lunas (atau dikirim ke Gmail &amp; WA terdaftar).
         </div>
       </div>
 
       <div class="qris-box">
         <span id="qrisOrderBadge" class="qris-code-badge">Kode Order: -</span>
-        <img id="qrisImage" src="qris-bayar.png" alt="Kode QRIS Pembayaran SatisfyNex" class="qris-img" />
-        <p id="qrisSummary" class="qris-meta">
-          Siapkan gambar QRIS (misalnya file <code>qris-bayar.png</code> di folder yang sama di GitHub).
-        </p>
+        <div class="rek-card">
+          <div class="rek-row">
+            <span class="rek-label">Bank</span>
+            <span class="rek-val">BNI</span>
+          </div>
+          <div class="rek-row">
+            <span class="rek-label">No. Rekening</span>
+            <span class="rek-val">2081691431</span>
+          </div>
+          <div class="rek-row">
+            <span class="rek-label">Atas Nama</span>
+            <span class="rek-val">Ketut Gede Ariyasa</span>
+          </div>
+          <div class="rek-row">
+            <span class="rek-label">Berita Transfer</span>
+            <span class="rek-val" id="rekBeritaText">-</span>
+          </div>
+        </div>
+        <p id="qrisSummary" class="qris-meta"></p>
       </div>
 
       <div class="qris-actions">
@@ -834,12 +866,16 @@
   </footer>
 
   <script>
-    // Isi URL endpoint serverless/backend saat sudah dideploy; biarkan kosong untuk alur QRIS manual + admin.html
+    // Isi URL endpoint serverless/backend saat sudah dideploy; biarkan kosong untuk alur transfer manual + admin.html
     const BACKEND_LOGIN_URL = "";
     const BACKEND_REGISTER_URL = "";
     const BACKEND_CREATE_ORDER_URL = "";
     const BACKEND_STATUS_URL = "";
-    const DEFAULT_QRIS_IMAGE = "qris-bayar.png";
+    const REKENING_INFO = {
+      bank: "BNI",
+      nomor: "2081691431",
+      atas_nama: "Ketut Gede Ariyasa"
+    };
     const SESSION_STORAGE_KEY = "satisfynex_user_session";
     const LOCAL_USERS_KEY = "satisfynex_local_users";
     const ORDERS_STORAGE_KEY = "satisfynex_qris_orders";
@@ -878,7 +914,7 @@
     const qrisPanel = document.getElementById("qrisPanel");
     const spillPreviewText = document.getElementById("spillPreviewText");
     const qrisOrderBadge = document.getElementById("qrisOrderBadge");
-    const qrisImage = document.getElementById("qrisImage");
+    const rekBeritaText = document.getElementById("rekBeritaText");
     const qrisSummary = document.getElementById("qrisSummary");
     const paidConfirmBtn = document.getElementById("paidConfirmBtn");
     const backFormBtn = document.getElementById("backFormBtn");
@@ -1191,10 +1227,10 @@
       return `Mapel ${mapel} (${jenjang}) dari ${infoSumber} sudah masuk antrean analisis.${cuplikanCatatan}\nLangkah 1: Identifikasi data/diketahui & konsep utama soal...`;
     }
 
-    function tampilkanPanelQris(orderId, qrSrc, spillText) {
+    function tampilkanPanelPembayaran(orderId, spillText) {
       currentOrderId = orderId;
       qrisOrderBadge.textContent = `Kode Order: ${orderId}`;
-      qrisImage.src = qrSrc || DEFAULT_QRIS_IMAGE;
+      rekBeritaText.textContent = orderId;
       spillPreviewText.textContent = spillText;
 
       const tujuan = [];
@@ -1203,8 +1239,8 @@
 
       qrisSummary.textContent =
         tujuan.length > 0
-          ? `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke ${tujuan.join(" & ")}.`
-          : `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke Gmail & WA terdaftar.`;
+          ? `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}) • Transfer ke ${REKENING_INFO.bank} ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}. Jika proses lama, hasil dikirim ke ${tujuan.join(" & ")}.`
+          : `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}) • Transfer ke ${REKENING_INFO.bank} ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}. Jika proses lama, hasil dikirim ke Gmail & WA terdaftar.`;
 
       qrisStatus.className = "status-banner";
       qrisPanel.style.display = "block";
@@ -1248,6 +1284,7 @@
           mapel: mapelSelect.value,
           jenjang: jenjangSelect.value,
           single_subject_confirmed: true,
+          payment_method: `${REKENING_INFO.bank} ${REKENING_INFO.nomor} (${REKENING_INFO.atas_nama})`,
           catatan,
           preview_text: spillText,
           result_text: "",
@@ -1259,16 +1296,15 @@
             dataUrl: p.dataUrl
           }))
         });
-        showStatus("Order tersimpan. Cuplikan & kode QRIS siap di bawah ini.", true);
-        tampilkanPanelQris(orderId, DEFAULT_QRIS_IMAGE, spillText);
+        showStatus("Order tersimpan. Cuplikan & detail rekening BNI siap di bawah ini.", true);
+        tampilkanPanelPembayaran(orderId, spillText);
         return;
       }
 
       submitBtn.disabled = true;
       resultSection.style.display = "none";
-      showStatus("Memproses soal & menyiapkan kode QRIS...");
+      showStatus("Memproses soal & menyiapkan detail rekening...");
 
-      let qrSrc = DEFAULT_QRIS_IMAGE;
       let finalOrderId = orderId;
 
       try {
@@ -1283,6 +1319,7 @@
             mapel: mapelSelect.value,
             jenjang: jenjangSelect.value,
             single_subject_confirmed: true,
+            payment_method: `${REKENING_INFO.bank} ${REKENING_INFO.nomor} (${REKENING_INFO.atas_nama})`,
             catatan,
             images: selectedPhotos.map((p) => ({
               name: p.name,
@@ -1296,14 +1333,13 @@
           throw new Error(data.error || "Gagal membuat order.");
         }
         if (data.order_id) finalOrderId = data.order_id;
-        if (data.qris_image_url) qrSrc = data.qris_image_url;
         if (data.preview_text) spillText = data.preview_text;
-        showStatus("Cuplikan & kode QRIS siap di bawah ini.", true);
+        showStatus("Cuplikan & detail rekening BNI siap di bawah ini.", true);
       } catch (err) {
-        showStatus(`${err.message || "Gagal membuat order."} Cuplikan & QRIS tetap ditampilkan.`, false);
+        showStatus(`${err.message || "Gagal membuat order."} Cuplikan & rekening tetap ditampilkan.`, false);
       } finally {
         submitBtn.disabled = false;
-        tampilkanPanelQris(finalOrderId, qrSrc, spillText);
+        tampilkanPanelPembayaran(finalOrderId, spillText);
       }
     });
 
@@ -1327,7 +1363,7 @@
         } else {
           resultSection.style.display = "none";
           showQrisStatus(
-            `Order ${currentOrderId} masih MENUNGGU_BAYAR. Setelah bayar QRIS, kamu boleh tutup halaman ini (hasil dikirim ke Gmail & WA bila proses lama), atau tunggu status diubah jadi LUNAS lalu klik tombol ini lagi.`,
+            `Order ${currentOrderId} masih MENUNGGU_BAYAR. Setelah transfer ke BNI ${REKENING_INFO.nomor} a.n. ${REKENING_INFO.atas_nama}, kamu boleh tutup halaman ini (hasil dikirim ke Gmail & WA bila proses lama), atau tunggu status diubah jadi LUNAS lalu klik tombol ini lagi.`,
             false
           );
         }
