@@ -55,6 +55,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .site-brand {
@@ -82,18 +83,24 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .site-nav a {
+    .site-nav a,
+    .btn-logout {
       text-decoration: none;
       color: var(--muted);
       font-size: 0.88rem;
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
     }
 
-    .site-nav a:hover {
+    .site-nav a:hover,
+    .btn-logout:hover {
       color: var(--primary);
       background: var(--primary-soft);
     }
@@ -126,14 +133,43 @@
       font-size: 0.92rem;
     }
 
-    .notice {
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab--active {
+      background: var(--primary-soft);
+      border-color: #a5b4fc;
+      color: var(--primary-dark);
+    }
+
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       padding: 12px 14px;
       border-radius: 12px;
-      background: var(--primary-soft);
-      border: 1px solid #c7d2fe;
-      color: var(--text);
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
       font-size: 0.88rem;
-      margin-bottom: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
 
     .form-grid {
@@ -160,6 +196,8 @@
       margin-bottom: 6px;
     }
 
+    input[type="email"],
+    input[type="password"],
     select,
     textarea {
       width: 100%;
@@ -172,6 +210,7 @@
       background: #fff;
     }
 
+    input:focus,
     select:focus,
     textarea:focus {
       outline: none;
@@ -310,8 +349,9 @@
       cursor: pointer;
     }
 
-    .btn-submit:hover {
-      filter: brightness(1.05);
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .feedback {
@@ -350,13 +390,13 @@
       font-size: 1.12rem;
     }
 
-    .btn-clear {
+    .btn-refresh {
       border: 1px solid #cbd5e1;
       background: #fff;
-      color: var(--muted);
+      color: var(--text);
       border-radius: 9px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -443,6 +483,7 @@
       color: var(--muted);
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -454,17 +495,42 @@
       <nav class="site-nav">
         <a href="index.html">← Beranda</a>
         <a href="admin.html">Admin</a>
+        <button type="button" id="logoutBtn" class="btn-logout" style="display:none;">Keluar</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="card">
+    <section id="authSection" class="card">
+      <h1 class="page-title">Masuk Akun Siswa</h1>
+      <p class="page-sub">Login terlebih dahulu agar riwayat PR dan pembahasan kamu tersimpan di Supabase.</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab auth-tab--active">Masuk</button>
+        <button type="button" id="tabRegister" class="auth-tab">Daftar Akun</button>
+      </div>
+
+      <form id="authForm" class="form-grid" novalidate>
+        <div>
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required placeholder="nama@email.com" />
+        </div>
+        <div>
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" required minlength="6" placeholder="Minimal 6 karakter" />
+        </div>
+        <div id="authFeedback" class="feedback"></div>
+        <button type="submit" id="authSubmitBtn" class="btn-submit">Masuk</button>
+      </form>
+    </section>
+
+    <section id="appSection" class="card" style="display:none;">
       <h1 class="page-title">Kirim Soal</h1>
       <p class="page-sub">Rp10.000 per order (1 mata pelajaran) • Maks. 3 jam, dikerjakan manusia asli (bukan AI).</p>
 
-      <div class="notice">
-        Lengkapi mata pelajaran, foto soal, dan bukti transfer <strong>Rp10.000</strong> sebelum menekan tombol kirim. Hasil terbuka di bawah setelah status <strong>LUNAS</strong>.
+      <div id="userBar" class="user-bar">
+        <span id="userEmailLabel">Akun aktif</span>
+        <span>Data tersimpan di Supabase</span>
       </div>
 
       <form id="orderForm" class="form-grid" novalidate>
@@ -545,14 +611,14 @@
         </div>
 
         <div id="formFeedback" class="feedback"></div>
-        <button type="submit" class="btn-submit">Kirim Order</button>
+        <button type="submit" id="submitOrderBtn" class="btn-submit">Kirim Order</button>
       </form>
     </section>
 
-    <section class="card">
+    <section id="ordersSection" class="card" style="display:none;">
       <div class="orders-header">
-        <h2 class="orders-title">Daftar Order di Perangkat Ini</h2>
-        <button type="button" id="clearOrdersBtn" class="btn-clear">Hapus Riwayat</button>
+        <h2 class="orders-title">Riwayat PR &amp; Pembahasan Saya</h2>
+        <button type="button" id="refreshOrdersBtn" class="btn-refresh">Muat Ulang</button>
       </div>
       <div id="ordersList" class="order-list"></div>
     </section>
@@ -564,9 +630,27 @@
   </footer>
 
   <script>
-    const ORDERS_KEY = "satisfynex_orders_v1";
+    const SUPABASE_URL = "https://inwrtwwdqsilohdgipng.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlud3J0d3dkcXNpbG9oZGdpcG5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDI5NzAsImV4cCI6MjExMTQxODk3MH0.oAz_9lf2_c4ueEMn4U-KWKVqyt1TI55lQm1lrD8gUwg";
+
     const MAX_SOAL_FILES = 5;
     const MAX_FILE_BYTES = 3 * 1024 * 1024;
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const ordersSection = document.getElementById("ordersSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const userEmailLabel = document.getElementById("userEmailLabel");
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const authForm = document.getElementById("authForm");
+    const authEmail = document.getElementById("authEmail");
+    const authPassword = document.getElementById("authPassword");
+    const authFeedback = document.getElementById("authFeedback");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
 
     const orderForm = document.getElementById("orderForm");
     const mapelSelect = document.getElementById("mapelSelect");
@@ -578,21 +662,81 @@
     const buktiFileInput = document.getElementById("buktiFile");
     const buktiThumb = document.getElementById("buktiThumb");
     const formFeedback = document.getElementById("formFeedback");
+    const submitOrderBtn = document.getElementById("submitOrderBtn");
     const ordersList = document.getElementById("ordersList");
-    const clearOrdersBtn = document.getElementById("clearOrdersBtn");
+    const refreshOrdersBtn = document.getElementById("refreshOrdersBtn");
 
+    let authMode = "login";
+    let currentUser = null;
     let soalImages = [];
     let buktiImage = null;
 
-    function showFeedback(message, type) {
-      formFeedback.textContent = message;
-      formFeedback.className = "feedback " + (type === "ok" ? "feedback--ok" : "feedback--error");
+    function setFeedback(el, message, type) {
+      if (!message) {
+        el.textContent = "";
+        el.className = "feedback";
+        return;
+      }
+      el.textContent = message;
+      el.className = "feedback " + (type === "ok" ? "feedback--ok" : "feedback--error");
     }
 
-    function clearFeedback() {
-      formFeedback.textContent = "";
-      formFeedback.className = "feedback";
+    function switchAuthMode(mode) {
+      authMode = mode;
+      setFeedback(authFeedback, "");
+      if (mode === "login") {
+        tabLogin.classList.add("auth-tab--active");
+        tabRegister.classList.remove("auth-tab--active");
+        authSubmitBtn.textContent = "Masuk";
+      } else {
+        tabRegister.classList.add("auth-tab--active");
+        tabLogin.classList.remove("auth-tab--active");
+        authSubmitBtn.textContent = "Daftar Akun";
+      }
     }
+
+    tabLogin.addEventListener("click", () => switchAuthMode("login"));
+    tabRegister.addEventListener("click", () => switchAuthMode("register"));
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setFeedback(authFeedback, "");
+
+      const email = authEmail.value.trim();
+      const password = authPassword.value;
+
+      if (!email || !password || password.length < 6) {
+        setFeedback(authFeedback, "Isi email valid dan password minimal 6 karakter.", "err");
+        return;
+      }
+
+      authSubmitBtn.disabled = true;
+      try {
+        if (authMode === "login") {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+        } else {
+          const { data, error } = await sb.auth.signUp({ email, password });
+          if (error) throw error;
+          if (!data.session) {
+            setFeedback(
+              authFeedback,
+              "Pendaftaran berhasil. Cek email kamu jika verifikasi email aktif, lalu masuk.",
+              "ok"
+            );
+            switchAuthMode("login");
+          }
+        }
+      } catch (err) {
+        setFeedback(authFeedback, err.message || "Gagal autentikasi.", "err");
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await sb.auth.signOut();
+    });
 
     function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
@@ -625,7 +769,6 @@
         btn.type = "button";
         btn.className = "remove-thumb";
         btn.textContent = "×";
-        btn.title = "Hapus foto";
         btn.addEventListener("click", () => {
           soalImages.splice(idx, 1);
           renderSoalThumbs();
@@ -652,7 +795,6 @@
       btn.type = "button";
       btn.className = "remove-thumb";
       btn.textContent = "×";
-      btn.title = "Hapus bukti transfer";
       btn.addEventListener("click", () => {
         buktiImage = null;
         buktiFileInput.value = "";
@@ -665,31 +807,30 @@
     }
 
     soalFilesInput.addEventListener("change", async (e) => {
-      clearFeedback();
+      setFeedback(formFeedback, "");
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
 
       if (soalImages.length + files.length > MAX_SOAL_FILES) {
-        showFeedback(`Maksimal ${MAX_SOAL_FILES} foto soal per order.`, "err");
+        setFeedback(formFeedback, `Maksimal ${MAX_SOAL_FILES} foto soal per order.`, "err");
         soalFilesInput.value = "";
         return;
       }
 
       try {
         for (const file of files) {
-          const parsed = await readFileAsDataUrl(file);
-          soalImages.push(parsed);
+          soalImages.push(await readFileAsDataUrl(file));
         }
         renderSoalThumbs();
       } catch (err) {
-        showFeedback(err.message, "err");
+        setFeedback(formFeedback, err.message, "err");
       } finally {
         soalFilesInput.value = "";
       }
     });
 
     buktiFileInput.addEventListener("change", async (e) => {
-      clearFeedback();
+      setFeedback(formFeedback, "");
       const file = (e.target.files || [])[0];
       if (!file) return;
 
@@ -697,7 +838,7 @@
         buktiImage = await readFileAsDataUrl(file);
         renderBuktiThumb();
       } catch (err) {
-        showFeedback(err.message, "err");
+        setFeedback(formFeedback, err.message, "err");
         buktiFileInput.value = "";
       }
     });
@@ -705,20 +846,6 @@
     catatanInput.addEventListener("input", () => {
       catatanCount.textContent = `${catatanInput.value.length.toLocaleString("id-ID")} / 2.000`;
     });
-
-    function loadOrders() {
-      try {
-        const raw = localStorage.getItem(ORDERS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveOrders(list) {
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
-    }
 
     function formatTime(iso) {
       try {
@@ -733,14 +860,31 @@
       }
     }
 
-    function renderOrders() {
-      const orders = loadOrders();
+    async function fetchAndRenderOrders() {
+      if (!currentUser) return;
+      ordersList.innerHTML = `<div class="locked-box">Memuat data order dari Supabase...</div>`;
+
+      const { data, error } = await sb
+        .from("orders")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
       ordersList.innerHTML = "";
 
+      if (error) {
+        const errBox = document.createElement("div");
+        errBox.className = "locked-box";
+        errBox.textContent = `Gagal memuat order: ${error.message}`;
+        ordersList.appendChild(errBox);
+        return;
+      }
+
+      const orders = Array.isArray(data) ? data : [];
       if (!orders.length) {
         const empty = document.createElement("div");
         empty.className = "locked-box";
-        empty.textContent = "Belum ada order tersimpan di browser perangkat ini.";
+        empty.textContent = "Belum ada order PR yang tersimpan untuk akun ini.";
         ordersList.appendChild(empty);
         return;
       }
@@ -767,8 +911,8 @@
 
         const meta = document.createElement("div");
         meta.className = "order-meta";
-        const countFoto = Array.isArray(order.soalImages) ? order.soalImages.length : 0;
-        meta.textContent = `ID: ${order.id} • ${countFoto} foto soal • ${formatTime(order.createdAt)}`;
+        const countFoto = Array.isArray(order.soal_images) ? order.soal_images.length : 0;
+        meta.textContent = `ID: ${order.id} • ${countFoto} foto soal • ${formatTime(order.created_at)}`;
         item.appendChild(meta);
 
         if (order.catatan) {
@@ -787,7 +931,7 @@
           const locked = document.createElement("div");
           locked.className = "locked-box";
           locked.textContent = isPaid
-            ? "Status LUNAS. Pembahasan sedang disiapkan di panel admin."
+            ? "Status LUNAS. Pembahasan sedang disiapkan."
             : "Pembahasan terkunci hingga status diubah menjadi LUNAS.";
           item.appendChild(locked);
         }
@@ -796,62 +940,94 @@
       });
     }
 
-    orderForm.addEventListener("submit", (e) => {
+    orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      clearFeedback();
+      setFeedback(formFeedback, "");
+
+      if (!currentUser) {
+        setFeedback(formFeedback, "Silakan login terlebih dahulu.", "err");
+        return;
+      }
 
       const mapel = mapelSelect.value.trim();
       if (!mapel) {
-        showFeedback("Pilih 1 mata pelajaran terlebih dahulu.", "err");
+        setFeedback(formFeedback, "Pilih 1 mata pelajaran terlebih dahulu.", "err");
         mapelSelect.focus();
         return;
       }
 
       if (!soalImages.length) {
-        showFeedback("Unggah minimal 1 foto soal.", "err");
+        setFeedback(formFeedback, "Unggah minimal 1 foto soal.", "err");
         return;
       }
 
       if (!buktiImage) {
-        showFeedback("Unggah foto bukti transfer Rp10.000 terlebih dahulu.", "err");
+        setFeedback(formFeedback, "Unggah foto bukti transfer Rp10.000 terlebih dahulu.", "err");
         return;
       }
 
       const newOrder = {
         id: "SN-" + Date.now().toString(36).toUpperCase(),
+        user_id: currentUser.id,
+        user_email: currentUser.email || "",
         mapel,
         jenjang: jenjangSelect.value,
         catatan: catatanInput.value.trim(),
-        soalImages: soalImages.slice(),
-        buktiImage,
+        soal_images: soalImages.slice(),
+        bukti_image: buktiImage,
         amount: 10000,
         status: "MENUNGGU",
-        solution: "",
-        createdAt: new Date().toISOString()
+        solution: ""
       };
 
-      const orders = loadOrders();
-      orders.unshift(newOrder);
-      saveOrders(orders);
+      submitOrderBtn.disabled = true;
+      try {
+        const { error } = await sb.from("orders").insert(newOrder);
+        if (error) throw error;
 
-      orderForm.reset();
-      soalImages = [];
-      buktiImage = null;
-      catatanCount.textContent = "0 / 2.000";
-      renderSoalThumbs();
-      renderBuktiThumb();
-      renderOrders();
-
-      showFeedback(`Order ${newOrder.id} (${newOrder.mapel}) berhasil disimpan.`, "ok");
+        orderForm.reset();
+        soalImages = [];
+        buktiImage = null;
+        catatanCount.textContent = "0 / 2.000";
+        renderSoalThumbs();
+        renderBuktiThumb();
+        setFeedback(formFeedback, `Order ${newOrder.id} (${newOrder.mapel}) tersimpan di Supabase.`, "ok");
+        await fetchAndRenderOrders();
+      } catch (err) {
+        setFeedback(formFeedback, `Gagal menyimpan order: ${err.message}`, "err");
+      } finally {
+        submitOrderBtn.disabled = false;
+      }
     });
 
-    clearOrdersBtn.addEventListener("click", () => {
-      if (!confirm("Hapus semua riwayat order di perangkat ini?")) return;
-      localStorage.removeItem(ORDERS_KEY);
-      renderOrders();
+    refreshOrdersBtn.addEventListener("click", fetchAndRenderOrders);
+
+    function syncAuthUI(user) {
+      currentUser = user;
+      if (user) {
+        authSection.style.display = "none";
+        appSection.style.display = "block";
+        ordersSection.style.display = "block";
+        logoutBtn.style.display = "inline-block";
+        userEmailLabel.textContent = `Masuk sebagai: ${user.email}`;
+        fetchAndRenderOrders();
+      } else {
+        authSection.style.display = "block";
+        appSection.style.display = "none";
+        ordersSection.style.display = "none";
+        logoutBtn.style.display = "none";
+        userEmailLabel.textContent = "";
+      }
+    }
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      syncAuthUI(session ? session.user : null);
     });
 
-    renderOrders();
+    (async () => {
+      const { data } = await sb.auth.getSession();
+      syncAuthUI(data && data.session ? data.session.user : null);
+    })();
   </script>
 </body>
 </html>
