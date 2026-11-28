@@ -54,8 +54,6 @@
       --primary: #4f46e5;
       --primary-dark: #3730a3;
       --primary-soft: #eef2ff;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
       --radius-lg: 26px;
       --radius-md: 20px;
       --radius-sm: 14px;
@@ -218,7 +216,7 @@
     .article-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     @media (max-width: 720px) {
@@ -230,7 +228,7 @@
     .article-card {
       border: 1px solid #eaedf5;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 18px;
       background: var(--surface-soft);
       display: grid;
       align-content: space-between;
@@ -242,6 +240,17 @@
       transform: translateY(-2px);
       border-color: #c7d2fe;
       background: #ffffff;
+    }
+
+    .article-cover {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: #ffffff;
+      margin-bottom: 12px;
     }
 
     .article-top {
@@ -311,6 +320,17 @@
       gap: 4px;
     }
 
+    .status-box {
+      grid-column: 1 / -1;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px dashed #d5dbe8;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     .cta-strip {
       display: flex;
       justify-content: space-between;
@@ -357,6 +377,7 @@
       color: var(--muted);
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -383,13 +404,13 @@
 
       <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter topik artikel">
         <button type="button" class="filter-btn is-active" data-topic="Semua">Semua</button>
-        <button type="button" class="filter-btn" data-topic="Matematika">Matematika</button>
-        <button type="button" class="filter-btn" data-topic="Tips Belajar">Tips Belajar</button>
       </div>
     </section>
 
     <section class="card">
-      <div id="articleGrid" class="article-grid"></div>
+      <div id="articleGrid" class="article-grid">
+        <div class="status-box">Memuat daftar artikel dari Supabase...</div>
+      </div>
     </section>
 
     <section class="card cta-strip">
@@ -407,66 +428,117 @@
   </footer>
 
   <script>
-    const ARTICLES = [
-      {
-        slug: "rumus-luas-keliling-bangun-datar",
-        topic: "Matematika",
-        readTime: "4 menit baca",
-        title: "Rumus Luas dan Keliling Bangun Datar + Contoh Soal",
-        summary: "Ringkasan rumus persegi, persegi panjang, segitiga, dan lingkaran lengkap dengan cara membaca soal cerita.",
-        updatedAt: "2026-11-28"
-      },
-      {
-        slug: "rumus-volume-bangun-ruang-pr-sekolah",
-        topic: "Matematika",
-        readTime: "5 menit baca",
-        title: "Panduan Rumus Volume Bangun Ruang untuk PR Sekolah",
-        summary: "Cara menghitung volume kubus, balok, prisma, tabung, dan kerucut tanpa tertukar satuan pangkat tiga.",
-        updatedAt: "2026-11-28"
-      },
-      {
-        slug: "cara-mengatasi-pr-menumpuk-tanpa-panik",
-        topic: "Tips Belajar",
-        readTime: "3 menit baca",
-        title: "Cara Mengatasi PR Menumpuk di Malam Hari Tanpa Panik",
-        summary: "Langkah praktis memilah urutan tugas, mengenali bagian soal yang macet, dan meminta bantuan tepat sasaran.",
-        updatedAt: "2026-11-28"
-      }
-    ];
+    const SUPABASE_URL = "https://inwrtwwdqsilohdgipng.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlud3J0d3dkcXNpbG9oZGdpcG5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDI5NzAsImV4cCI6MjExMTQxODk3MH0.oAz_9lf2_c4ueEMn4U-KWKVqyt1TI55lQm1lrD8gUwg";
+    const DEFAULT_COVER_BUCKET = "article-covers";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const articleGrid = document.getElementById("articleGrid");
     const filterBar = document.getElementById("filterBar");
+
+    let allArticles = [];
     let activeTopic = "Semua";
+
+    function resolveImageUrl(rawVal) {
+      if (!rawVal) return "";
+      if (typeof rawVal === "object" && rawVal.dataUrl) {
+        return String(rawVal.dataUrl);
+      }
+      const val = String(rawVal).trim();
+      if (!val) return "";
+      if (/^(https?:\/\/|data:image\/)/i.test(val)) {
+        return val;
+      }
+      const cleanPath = val.replace(/^\/+/, "");
+      const parts = cleanPath.split("/");
+      let bucket = DEFAULT_COVER_BUCKET;
+      let objectPath = cleanPath;
+
+      if (parts.length > 1 && parts[0] === DEFAULT_COVER_BUCKET) {
+        bucket = parts[0];
+        objectPath = parts.slice(1).join("/");
+      }
+
+      const { data } = sb.storage.from(bucket).getPublicUrl(objectPath);
+      return (data && data.publicUrl) ? data.publicUrl : "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function stripTags(html) {
+      const div = document.createElement("div");
+      div.innerHTML = html || "";
+      return (div.textContent || "").trim();
+    }
 
     function getArticleUrl(slug) {
       return `article.html?slug=${encodeURIComponent(slug)}`;
     }
 
+    function renderTopicFilters() {
+      const topics = ["Semua"];
+      allArticles.forEach((art) => {
+        const t = (art.topic || "").trim();
+        if (t && !topics.includes(t)) {
+          topics.push(t);
+        }
+      });
+
+      filterBar.innerHTML = topics.map((topic) => {
+        const activeClass = topic === activeTopic ? " is-active" : "";
+        return `<button type="button" class="filter-btn${activeClass}" data-topic="${escapeHtml(topic)}">${escapeHtml(topic)}</button>`;
+      }).join("");
+    }
+
     function renderArticles() {
       const filtered = activeTopic === "Semua"
-        ? ARTICLES
-        : ARTICLES.filter((item) => item.topic === activeTopic);
+        ? allArticles
+        : allArticles.filter((item) => (item.topic || "").trim() === activeTopic);
 
       articleGrid.innerHTML = "";
+
+      if (!filtered.length) {
+        articleGrid.innerHTML = `<div class="status-box">Belum ada artikel yang dipublikasikan untuk kategori ini.</div>`;
+        return;
+      }
+
       filtered.forEach((art) => {
         const card = document.createElement("article");
         card.className = "article-card";
 
         const url = getArticleUrl(art.slug);
+        const rawCover = art.cover_image || art.cover_url || art.image_url || art.thumbnail || "";
+        const coverUrl = resolveImageUrl(rawCover);
+        const titleText = art.title || "Artikel Belajar";
+        const summaryText = stripTags(art.summary || "");
+        const topicText = art.topic || "Panduan";
+        const readTimeText = art.read_time || "";
+
+        const coverHtml = coverUrl
+          ? `<a href="${url}"><img class="article-cover" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(titleText)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></a>`
+          : "";
 
         card.innerHTML = `
           <div>
+            ${coverHtml}
             <div class="article-top">
-              <span class="topic-tag">${art.topic}</span>
-              <span>${art.readTime}</span>
+              <span class="topic-tag">${escapeHtml(topicText)}</span>
+              <span>${escapeHtml(readTimeText)}</span>
             </div>
             <h2 class="article-title">
-              <a href="${url}">${art.title}</a>
+              <a href="${url}">${escapeHtml(titleText)}</a>
             </h2>
-            <p class="article-summary">${art.summary}</p>
+            <p class="article-summary">${escapeHtml(summaryText)}</p>
           </div>
           <div style="display:grid; gap:8px;">
-            <span class="article-slug">/article.html?slug=${art.slug}</span>
+            <span class="article-slug">/article.html?slug=${escapeHtml(art.slug)}</span>
             <a class="read-link" href="${url}">Baca panduan →</a>
           </div>
         `;
@@ -479,13 +551,30 @@
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
       activeTopic = btn.dataset.topic;
-      filterBar.querySelectorAll(".filter-btn").forEach((el) => {
-        el.classList.toggle("is-active", el === btn);
-      });
+      renderTopicFilters();
       renderArticles();
     });
 
-    renderArticles();
+    (async function loadJournalFromSupabase() {
+      try {
+        const { data, error } = await sb
+          .from("articles")
+          .select("*")
+          .eq("is_published", true)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          articleGrid.innerHTML = `<div class="status-box">Gagal memuat artikel: ${escapeHtml(error.message)}</div>`;
+          return;
+        }
+
+        allArticles = Array.isArray(data) ? data : [];
+        renderTopicFilters();
+        renderArticles();
+      } catch (err) {
+        articleGrid.innerHTML = `<div class="status-box">${escapeHtml(err.message || "Terjadi kesalahan saat memuat jurnal.")}</div>`;
+      }
+    })();
   </script>
 </body>
 </html>
