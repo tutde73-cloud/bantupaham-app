@@ -834,6 +834,7 @@
   </footer>
 
   <script>
+    // Isi URL endpoint serverless/backend saat sudah dideploy; biarkan kosong untuk alur QRIS manual + admin.html
     const BACKEND_LOGIN_URL = "";
     const BACKEND_REGISTER_URL = "";
     const BACKEND_CREATE_ORDER_URL = "";
@@ -1010,7 +1011,7 @@
           writeLocalUsers(filtered);
           const sessionUser = { nama, no_hp: noHp, gmail, username };
           sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionUser));
-          showAuthStatus("Akun tersimpan di mode uji coba browser.", true);
+          showAuthStatus("Akun tersimpan di browser.", true);
           applyLoggedInState(sessionUser);
           return;
         } else {
@@ -1023,7 +1024,7 @@
             ? { nama: found.nama, no_hp: found.no_hp, gmail: found.gmail, username: found.username }
             : { nama: username, no_hp: "", gmail: "", username };
           sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionUser));
-          showAuthStatus("Berhasil masuk (mode uji coba browser).", true);
+          showAuthStatus("Berhasil masuk.", true);
           applyLoggedInState(sessionUser);
           return;
         }
@@ -1265,7 +1266,7 @@
 
       submitBtn.disabled = true;
       resultSection.style.display = "none";
-      showStatus("Menyiapkan cuplikan & kode QRIS...");
+      showStatus("Memproses soal & menyiapkan kode QRIS...");
 
       let qrSrc = DEFAULT_QRIS_IMAGE;
       let finalOrderId = orderId;
@@ -1319,14 +1320,14 @@
         if (localOrder && localOrder.payment_status === "LUNAS") {
           resultOutput.textContent =
             localOrder.result_text ||
-            `Order ${currentOrderId} sudah ditandai LUNAS di panel admin. Silakan isi/tempel pembahasan lengkap di admin.html atau cek Gmail & WA terdaftar.`;
+            `Order ${currentOrderId} sudah ditandai LUNAS. Hasil lengkap tersedia di panel admin atau dikirim ke Gmail & WA terdaftar.`;
           resultSection.style.display = "block";
           showQrisStatus("Pembayaran sudah LUNAS — hasil dibuka di bawah.", true);
           resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } else {
           resultSection.style.display = "none";
           showQrisStatus(
-            `Order ${currentOrderId} masih MENUNGGU_BAYAR. Setelah bayar QRIS, kamu boleh tutup halaman ini (hasil dikirim ke Gmail & WA bila proses lama), atau tunggu status diubah jadi LUNAS di admin.html lalu klik tombol ini lagi.`,
+            `Order ${currentOrderId} masih MENUNGGU_BAYAR. Setelah bayar QRIS, kamu boleh tutup halaman ini (hasil dikirim ke Gmail & WA bila proses lama), atau tunggu status diubah jadi LUNAS lalu klik tombol ini lagi.`,
             false
           );
         }
