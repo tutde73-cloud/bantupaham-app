@@ -116,9 +116,6 @@
       --line: #e2e6ec;
       --accent: #111827;
       --accent-hover: #27303f;
-      --success-bg: #ecfdf3;
-      --success-line: #a6f4c5;
-      --success-text: #067647;
       --radius: 16px;
     }
 
@@ -215,20 +212,6 @@
       color: var(--text);
     }
 
-    .site-nav__cta {
-      text-decoration: none;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 9px 15px;
-      border-radius: 999px;
-    }
-
-    .site-nav__cta:hover {
-      background: var(--accent-hover);
-    }
-
     .container {
       max-width: 980px;
       margin: 24px auto 48px;
@@ -263,23 +246,11 @@
     }
 
     .hero h1 {
-      margin: 0 auto 12px;
+      margin: 0 auto 22px;
       max-width: 760px;
       font-size: clamp(1.65rem, 3.6vw, 2.35rem);
       line-height: 1.22;
       letter-spacing: -0.02em;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      font-weight: 600;
-    }
-
-    .hero-sub {
-      margin: 0 auto 22px;
-      max-width: 700px;
-      color: var(--muted);
-      font-size: 0.98rem;
     }
 
     .hero-actions {
@@ -302,6 +273,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      z-index: 2;
     }
 
     .btn-primary:hover {
@@ -321,74 +294,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      z-index: 2;
     }
 
     .btn-outline:hover {
       background: var(--surface-soft);
-    }
-
-    .google-box {
-      margin: 22px auto 0;
-      max-width: 560px;
-      padding: 16px;
-      border-radius: 14px;
-      background: #fafbfc;
-      border: 1px solid var(--line);
-      text-align: left;
-      display: grid;
-      gap: 10px;
-    }
-
-    .google-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .google-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .google-hint {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .google-slot-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      min-height: 40px;
-    }
-
-    .google-user-badge {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--success-bg);
-      border: 1px solid var(--success-line);
-      color: var(--success-text);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .btn-logout-google {
-      border: 1px solid #a6f4c5;
-      background: #fff;
-      color: var(--success-text);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .stats-grid {
@@ -573,13 +484,11 @@
       color: var(--muted);
     }
   </style>
-  <!-- Ganti YOUR_GOOGLE_CLIENT_ID dengan Client ID Google Cloud kamu bila ingin mengaktifkan tombol resmi Google -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-brand" href="https://satisfynex.com/index.html" aria-label="Beranda SatisfyNex">
+      <a class="site-brand" href="index.html" aria-label="Beranda SatisfyNex">
         <span class="site-brand__mark" aria-hidden="true">S</span>
         <span class="site-brand__text">
           <span class="site-brand__name">SatisfyNex</span>
@@ -588,10 +497,9 @@
       </a>
 
       <nav class="site-nav" aria-label="Navigasi Utama">
-        <a class="site-nav__link" href="https://satisfynex.com/index.html#keunggulan">Keunggulan</a>
-        <a class="site-nav__link" href="https://satisfynex.com/index.html#tanya-jawab">Tanya Jawab</a>
-        <a class="site-nav__link" href="https://satisfynex.com/admin.html">Admin</a>
-        <a class="site-nav__cta" href="https://satisfynex.com/app.html">Kirim Soal (Rp10.000) →</a>
+        <a class="site-nav__link" href="#keunggulan">Keunggulan</a>
+        <a class="site-nav__link" href="#tanya-jawab">Tanya Jawab</a>
+        <a class="site-nav__link" href="admin.html">Admin</a>
       </nav>
     </div>
   </header>
@@ -599,36 +507,11 @@
   <main class="container">
     <section class="card hero">
       <div class="pill">SatisfyNex • Pembahasan PR &amp; Tugas SMP/SMA</div>
-      <h1>Pembahasan PR &amp; Tugas Sekolah SMP/SMA — <em>Runtut, Jelas, dan Terbuka di Web.</em></h1>
-      <p class="hero-sub">
-        Biaya <strong>Rp10.000 per order (1 mata pelajaran)</strong>. Maksimal pengerjaan <strong>3 jam</strong> karena setiap tugas dikerjakan oleh <strong>manusia asli, bukan AI</strong>, dan hasilnya dibuka langsung di halaman web setelah pembayaran dikonfirmasi <strong>LUNAS</strong>.
-      </p>
+      <h1>Pembahasan PR &amp; Tugas Sekolah SMP/SMA</h1>
 
       <div class="hero-actions">
-        <a class="btn-primary" href="https://satisfynex.com/app.html">Buka Halaman Kirim Soal →</a>
+        <a class="btn-primary" href="app.html">Buka Halaman Kirim Soal →</a>
         <a class="btn-outline" href="#tanya-jawab">Lihat Biaya &amp; Aturan</a>
-      </div>
-
-      <div class="google-box">
-        <div class="google-top">
-          <span class="google-title">Login with Google (Simpan Profil Siswa di Perangkat)</span>
-          <span class="google-hint">Opsional</span>
-        </div>
-
-        <div id="googleSignedInBox" class="google-user-badge">
-          <span id="googleUserText">Masuk sebagai siswa</span>
-          <button type="button" id="logoutGoogleBtn" class="btn-logout-google">Keluar</button>
-        </div>
-
-        <div id="googleSlotWrap" class="google-slot-wrap">
-          <div id="googleBtnContainer"></div>
-          <button type="button" id="manualGoogleProfileBtn" class="btn-outline" style="padding:8px 14px; font-size:0.86rem;">
-            Isi Profil Google Cepat
-          </button>
-        </div>
-        <span class="google-hint">
-          Catatan: profil Google disimpan di browser perangkat ini saja; pengiriman soal dan bukti transfer tetap diproses lewat <strong>app.html</strong> dan <strong>admin.html</strong>.
-        </span>
       </div>
 
       <div class="stats-grid">
@@ -708,7 +591,7 @@
     <div class="site-footer__inner">
       <div class="site-footer__top">
         <div class="site-footer__brand-col">
-          <a class="site-brand" href="https://satisfynex.com/index.html">
+          <a class="site-brand" href="index.html">
             <span class="site-brand__mark" aria-hidden="true">S</span>
             <span class="site-brand__name">SatisfyNex</span>
           </a>
@@ -720,9 +603,9 @@
         <div class="site-footer__col">
           <div class="site-footer__heading">Halaman</div>
           <ul class="site-footer__list">
-            <li><a href="https://satisfynex.com/index.html">Beranda</a></li>
-            <li><a href="https://satisfynex.com/app.html">Kirim Soal &amp; Bukti Transfer</a></li>
-            <li><a href="https://satisfynex.com/admin.html">Panel Admin</a></li>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="app.html">Kirim Soal &amp; Bukti Transfer</a></li>
+            <li><a href="admin.html">Panel Admin</a></li>
           </ul>
         </div>
 
@@ -742,117 +625,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    const GOOGLE_PROFILE_KEY = "satisfynex_google_profile_v1";
-    const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID";
-
-    const googleSignedInBox = document.getElementById("googleSignedInBox");
-    const googleUserText = document.getElementById("googleUserText");
-    const logoutGoogleBtn = document.getElementById("logoutGoogleBtn");
-    const manualGoogleProfileBtn = document.getElementById("manualGoogleProfileBtn");
-    const googleBtnContainer = document.getElementById("googleBtnContainer");
-
-    function parseJwtPayload(token) {
-      try {
-        const parts = String(token || "").split(".");
-        if (parts.length !== 3) return null;
-        const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-        const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
-        const jsonStr = decodeURIComponent(
-          atob(padded)
-            .split("")
-            .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
-            .join("")
-        );
-        return JSON.parse(jsonStr);
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function loadGoogleProfile() {
-      try {
-        const raw = localStorage.getItem(GOOGLE_PROFILE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function saveGoogleProfile(profile) {
-      localStorage.setItem(GOOGLE_PROFILE_KEY, JSON.stringify(profile));
-      renderGoogleProfile();
-    }
-
-    function clearGoogleProfile() {
-      localStorage.removeItem(GOOGLE_PROFILE_KEY);
-      renderGoogleProfile();
-    }
-
-    function renderGoogleProfile() {
-      const profile = loadGoogleProfile();
-      if (profile && (profile.name || profile.email)) {
-        const label = profile.email ? `${profile.name || "Siswa"} (${profile.email})` : profile.name;
-        googleUserText.textContent = `Login Google aktif: ${label}`;
-        googleSignedInBox.style.display = "flex";
-      } else {
-        googleUserText.textContent = "";
-        googleSignedInBox.style.display = "none";
-      }
-    }
-
-    window.handleGoogleCredentialResponse = function (response) {
-      const payload = parseJwtPayload(response && response.credential);
-      if (!payload) return;
-      saveGoogleProfile({
-        name: payload.name || "Siswa",
-        email: payload.email || "",
-        picture: payload.picture || "",
-        provider: "google",
-        updated_at: new Date().toISOString()
-      });
-    };
-
-    function initGoogleIdentityIfConfigured() {
-      if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === "YOUR_GOOGLE_CLIENT_ID") return;
-      if (!window.google || !window.google.accounts || !window.google.accounts.id) return;
-
-      try {
-        window.google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: window.handleGoogleCredentialResponse
-        });
-        window.google.accounts.id.renderButton(googleBtnContainer, {
-          theme: "outline",
-          size: "medium",
-          text: "signin_with",
-          shape: "pill"
-        });
-      } catch (_) {
-        // Abaikan jika SDK belum siap
-      }
-    }
-
-    manualGoogleProfileBtn.addEventListener("click", () => {
-      const nameInput = window.prompt("Masukkan nama akun Google siswa:");
-      if (!nameInput || !nameInput.trim()) return;
-      const emailInput = window.prompt("Masukkan email Google siswa (opsional):") || "";
-      saveGoogleProfile({
-        name: nameInput.trim(),
-        email: emailInput.trim(),
-        provider: "google-manual",
-        updated_at: new Date().toISOString()
-      });
-    });
-
-    logoutGoogleBtn.addEventListener("click", clearGoogleProfile);
-
-    renderGoogleProfile();
-    window.addEventListener("load", () => {
-      initGoogleIdentityIfConfigured();
-      setTimeout(initGoogleIdentityIfConfigured, 800);
-    });
-  </script>
 </body>
 </html>
