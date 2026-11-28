@@ -39,10 +39,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Navbar */
     .topbar {
       border-bottom: 1px solid var(--line);
-      background: rgba(248, 247, 244, 0.9);
+      background: rgba(248, 247, 244, 0.92);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
@@ -50,9 +49,9 @@
     }
 
     .topbar-inner {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 13px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -60,7 +59,7 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
@@ -114,6 +113,7 @@
       font-weight: 600;
       padding: 9px 15px;
       border-radius: 10px;
+      white-space: nowrap;
     }
 
     .btn-nav:hover {
@@ -126,23 +126,18 @@
       }
     }
 
-    /* Hero dengan Gambar Background Elegan */
     .hero-wrap {
-      position: relative;
-      overflow: hidden;
       border-bottom: 1px solid var(--line);
       background:
-        linear-gradient(180deg, rgba(248, 247, 244, 0.92) 0%, rgba(248, 247, 244, 0.96) 100%),
-        url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1400&q=75") center/cover no-repeat;
+        linear-gradient(180deg, rgba(248, 247, 244, 0.92) 0%, rgba(248, 247, 244, 0.97) 100%),
+        url("https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1400&q=75") center/cover no-repeat;
     }
 
     .hero-inner {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 64px 20px 56px;
+      padding: 60px 20px 52px;
       text-align: center;
-      position: relative;
-      z-index: 2;
     }
 
     .pill {
@@ -160,12 +155,11 @@
     .hero h1 {
       font-family: "Instrument Serif", Georgia, serif;
       font-weight: 400;
-      font-size: clamp(36px, 6vw, 54px);
-      line-height: 1.08;
+      font-size: clamp(36px, 6vw, 52px);
+      line-height: 1.1;
       letter-spacing: -0.015em;
-      margin: 0 auto 16px;
-      max-width: 720px;
-      color: var(--ink);
+      margin: 0 auto 14px;
+      max-width: 700px;
     }
 
     .hero h1 em {
@@ -174,9 +168,9 @@
     }
 
     .hero p {
-      margin: 0 auto 26px;
-      max-width: 610px;
-      font-size: 15.5px;
+      margin: 0 auto 24px;
+      max-width: 600px;
+      font-size: 15px;
       color: var(--ink-muted);
     }
 
@@ -185,7 +179,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     .btn-primary {
@@ -211,7 +205,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--line-strong);
       color: var(--ink);
       font-size: 14.5px;
@@ -235,7 +229,7 @@
     }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 16px;
@@ -245,7 +239,6 @@
       font-family: "Instrument Serif", Georgia, serif;
       font-size: 28px;
       line-height: 1.1;
-      color: var(--ink);
     }
 
     .stat-label {
@@ -254,57 +247,58 @@
       margin-top: 2px;
     }
 
-    /* Konten Utama */
     .container {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 48px 20px 68px;
+      padding: 46px 20px 64px;
     }
 
     .section-head {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .section-kicker {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--gold);
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .section-title {
       font-family: "Instrument Serif", Georgia, serif;
       font-weight: 400;
-      font-size: clamp(28px, 4.5vw, 38px);
+      font-size: clamp(28px, 4.5vw, 36px);
       line-height: 1.15;
-      margin: 0 0 8px;
+      margin: 0 0 6px;
     }
 
     .section-desc {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--ink-muted);
-      max-width: 640px;
+      max-width: 620px;
     }
 
-    /* Keunggulan & QnA */
-    .features-grid {
+    .features-grid,
+    .testi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 48px;
+      margin-bottom: 46px;
     }
 
     @media (max-width: 760px) {
-      .features-grid {
+      .features-grid,
+      .testi-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .card {
+    .card,
+    .testi-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -327,7 +321,7 @@
     .qna-list {
       display: grid;
       gap: 12px;
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
 
     .qna-item {
@@ -339,36 +333,17 @@
 
     .qna-q {
       font-weight: 700;
-      font-size: 15px;
-      color: var(--ink);
+      font-size: 14.5px;
       margin: 0 0 6px;
     }
 
     .qna-a {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.8px;
       color: var(--ink-muted);
     }
 
-    /* Testimoni Siswa SMP & SMA */
-    .testi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 44px;
-    }
-
-    @media (max-width: 760px) {
-      .testi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .testi-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -378,7 +353,6 @@
     .testi-quote {
       margin: 0;
       font-size: 13.8px;
-      color: var(--ink);
     }
 
     .testi-user {
@@ -389,20 +363,26 @@
       border-top: 1px solid var(--line);
     }
 
-    .avatar {
-      width: 44px;
-      height: 44px;
+    .avatar-badge {
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
-      object-fit: cover;
-      border: 1.5px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13.5px;
       flex-shrink: 0;
-      background: var(--surface-soft);
+      border: 1.5px solid var(--line-strong);
     }
+
+    .avatar-a { background: #efe6d5; color: #5c4318; }
+    .avatar-b { background: #e4ebf5; color: #203a5e; }
+    .avatar-c { background: #e5f0ea; color: #1c4e35; }
 
     .testi-name {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--ink);
       line-height: 1.25;
     }
 
@@ -411,12 +391,11 @@
       color: var(--ink-muted);
     }
 
-    /* Banner Ajakan Masuk ke Halaman Kedua */
     .cta-box {
       background: var(--accent);
       color: #fff;
       border-radius: 22px;
-      padding: 30px 24px;
+      padding: 28px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -454,7 +433,7 @@
     }
 
     footer {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 24px 20px 44px;
       border-top: 1px solid var(--line);
@@ -492,7 +471,7 @@
         <a href="#testimoni">Testimoni Siswa</a>
       </nav>
       <a href="app.html" class="btn-nav">
-        <span>Mulai &amp; Upload Soal</span>
+        <span>Masuk &amp; Upload</span>
         <span aria-hidden="true">&rarr;</span>
       </a>
     </div>
@@ -503,7 +482,7 @@
       <span class="pill">SatisfyNex &bull; Alat Bantu Pemahaman &amp; Langkah Soal</span>
       <h1>Tidak Paham Pelajaran di Sekolah? <em>Tenang,</em> Kita Urai Pelan-Pelan.</h1>
       <p>
-        Dikasih PR atau latihan soal tapi bingung mulai dari mana? Unggah foto soalnya di SatisfyNex untuk melihat uraian langkah penyelesaian, poin penting, dan latihan serupa secara otomatis.
+        Dikasih PR atau latihan soal tapi bingung mulai dari mana? Unggah foto soalnya di SatisfyNex untuk mendapatkan uraian langkah penyelesaian, poin penting, dan latihan serupa secara otomatis.
       </p>
 
       <div class="hero-cta">
@@ -534,75 +513,71 @@
   <main class="container">
     <section id="keunggulan">
       <div class="section-head">
-        <span class="section-kicker">Kenapa SatisfyNex?</span>
+        <span class="section-kicker">Keunggulan</span>
         <h2 class="section-title">Dibuat Supaya Kamu Benar-Benar Mengerti</h2>
         <p class="section-desc">
-          Bukan sekadar melempar satu baris jawaban tanpa arah—fokusnya membantu membaca alur soal, rumus, dan langkah kerjanya.
+          Fokus membantu membaca alur soal, rumus, dan langkah kerjanya agar lebih mudah dipahami.
         </p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <h3>Tinggal Upload Foto Soal</h3>
-          <p>Tidak perlu mengetik ulang soal panjang satu per satu. Cukup foto soalnya dengan jelas, pilih mata pelajaran, lalu proses.</p>
+          <p>Tidak perlu mengetik ulang soal panjang satu per satu. Foto soal dengan jelas, pilih mapel, lalu proses.</p>
         </div>
         <div class="card">
           <h3>Langkah Runtut &amp; Jelas</h3>
-          <p>Setiap pembahasan disusun bertahap agar kamu tahu alasan di balik tiap langkah dan tidak bingung saat ditanya ulang.</p>
+          <p>Pembahasan disusun bertahap agar kamu memahami alur kerja tiap bagian soal dengan lebih tenang.</p>
         </div>
         <div class="card">
           <h3>Aman Lewat Gmail &amp; WA</h3>
-          <p>Kalau soal yang diproses memakan waktu lebih lama, hasilnya bisa langsung dikirim ke alamat Gmail dan nomor WhatsApp akunmu.</p>
+          <p>Kalau pemrosesan memakan waktu lebih lama, hasilnya diteruskan ke alamat Gmail dan nomor WhatsApp akunmu.</p>
         </div>
       </div>
     </section>
 
     <section id="qna">
       <div class="section-head">
-        <span class="section-kicker">Pertanyaan Umum (Q&amp;A)</span>
-        <h2 class="section-title">Masih Ragu? Ini Jawaban Singkatnya</h2>
+        <span class="section-kicker">Tanya Jawab (Q&amp;A)</span>
+        <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
       </div>
 
       <div class="qna-list">
         <div class="qna-item">
           <p class="qna-q">Q: Tidak ngerti pelajaran di sekolah, dikasih PR tapi tidak bisa buat—web ini bisa bantu?</p>
-          <p class="qna-a">A: Bisa. Web ini membantu menguraikan langkah penyelesaian dari soal yang kamu unggah, menjelaskan bagian yang sering bikin macet, dan memberi gambaran cara kerjanya supaya kamu bisa menyelesaikannya dengan lebih paham.</p>
+          <p class="qna-a">A: Bisa. Web ini membantu menguraikan langkah penyelesaian dari soal yang kamu unggah dan menjelaskan bagian yang sering bikin macet agar kamu bisa menyelesaikannya dengan lebih paham.</p>
         </div>
         <div class="qna-item">
-          <p class="qna-q">Q: Apakah ini dikerjakan manusia atau AI?</p>
-          <p class="qna-a">A: Pembahasan disusun secara otomatis oleh sistem AI berdasarkan foto dan catatan yang kamu kirim—bukan diketik manual oleh manusia satu per satu. Karena itu, tetap periksa ulang dan sesuaikan dengan catatan guru di kelas.</p>
+          <p class="qna-q">Q: Apakah pembahasan ini dikerjakan manusia atau AI?</p>
+          <p class="qna-a">A: Pembahasan disusun otomatis oleh sistem AI berdasarkan foto dan catatan yang kamu kirim—bukan diketik manual oleh manusia. Tetap periksa ulang dan cocokkan dengan catatan guru di kelas.</p>
         </div>
         <div class="qna-item">
-          <p class="qna-q">Q: Kalau prosesnya lama atau soalnya lumayan banyak, bagaimana dapat hasilnya?</p>
-          <p class="qna-a">A: Saat masuk atau daftar akun, kamu mengisi Nama, No. HP/WhatsApp, Alamat Gmail, Username, dan Password. Jika pemrosesan membutuhkan waktu lebih lama, hasil akan diteruskan ke Gmail dan WhatsApp terdaftar.</p>
+          <p class="qna-q">Q: Kalau prosesnya lama, bagaimana hasilnya diterima?</p>
+          <p class="qna-a">A: Saat masuk atau daftar akun, kamu mengisi Nama, No. HP/WhatsApp, Alamat Gmail, Username, dan Password. Jika pemrosesan berjalan lebih lama, hasil dikirim ke Gmail dan WhatsApp terdaftar.</p>
         </div>
         <div class="qna-item">
-          <p class="qna-q">Q: Apakah web ini untuk menyalin jawaban mentah saat ujian/PR?</p>
-          <p class="qna-a">A: Bukan. SatisfyNex dirancang sebagai alat bantu belajar dan pemahaman langkah agar kamu tetap mengikuti aturan sekolah serta punya pemahaman sendiri.</p>
+          <p class="qna-q">Q: Apakah web ini untuk menyalin jawaban mentah saat PR/ujian?</p>
+          <p class="qna-a">A: Bukan. SatisfyNex dirancang sebagai alat bantu belajar dan pemahaman langkah agar kamu tetap mengikuti aturan sekolah.</p>
         </div>
       </div>
     </section>
 
     <section id="testimoni">
       <div class="section-head">
-        <span class="section-kicker">Cerita Pengguna</span>
-        <h2 class="section-title">Ribuan Orang Telah Terbantu Memahami Soal</h2>
+        <span class="section-kicker">Testimoni Pelajar Indonesia</span>
+        <h2 class="section-title">Ribuan Pelajar Telah Terbantu Memahami Soal</h2>
         <p class="section-desc">
-          Pengalaman siswa SMP, SMA, dan pembelajar mandiri saat mengurai langkah soal dan mengejar tenggat belajar.
+          Pengalaman siswa SMP dan SMA di Indonesia saat mengurai langkah soal dan mengatur waktu belajar.
         </p>
       </div>
 
       <div class="testi-grid">
         <article class="testi-card">
           <p class="testi-quote">
-            &ldquo;Waktu PR Matematika dan Fisika numpuk habis latihan ekskul, aku tinggal upload fotonya. Langkahnya runtut jadi gampang diikuti.&rdquo;
+            &ldquo;Waktu PR Matematika dan IPA numpuk habis pulang latihan, tinggal upload fotonya. Langkahnya runtut jadi gampang diikuti.&rdquo;
           </p>
           <div class="testi-user">
-            <img
-              class="avatar"
-              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=75"
-              alt="Foto Nabila, siswi SMP"
-            />
+            <span class="avatar-badge avatar-a" aria-hidden="true">NP</span>
             <div>
               <div class="testi-name">Nabila Putri</div>
               <div class="testi-role">Siswi Kelas 8 SMP &bull; Denpasar</div>
@@ -612,14 +587,10 @@
 
         <article class="testi-card">
           <p class="testi-quote">
-            &ldquo;Awalnya bingung di bagian rumus kimia dan hitungan soal cerita. Setelah lihat urainya per langkah, akhirnya nyambung cara pakainya.&rdquo;
+            &ldquo;Awalnya bingung di bagian rumus Fisika dan Kimia. Setelah lihat urainya per langkah, akhirnya paham cara menyusunnya.&rdquo;
           </p>
           <div class="testi-user">
-            <img
-              class="avatar"
-              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=75"
-              alt="Foto Dimas, siswa SMA"
-            />
+            <span class="avatar-badge avatar-b" aria-hidden="true">DP</span>
             <div>
               <div class="testi-name">Dimas Pratama</div>
               <div class="testi-role">Siswa Kelas 11 SMA &bull; Bandung</div>
@@ -629,14 +600,10 @@
 
         <article class="testi-card">
           <p class="testi-quote">
-            &ldquo;Enaknya bisa login pakai Gmail dan nomor WA. Pas soal yang dikirim lumayan banyak, hasilnya tetap aman masuk tanpa harus nungguin terus.&rdquo;
+            &ldquo;Enaknya bisa login pakai Gmail dan nomor WA. Pas soal yang dikirim lumayan banyak, hasilnya tetap masuk tanpa harus nungguin terus.&rdquo;
           </p>
           <div class="testi-user">
-            <img
-              class="avatar"
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=75"
-              alt="Foto Kezia, siswi SMA"
-            />
+            <span class="avatar-badge avatar-c" aria-hidden="true">KM</span>
             <div>
               <div class="testi-name">Kezia Maharani</div>
               <div class="testi-role">Siswi Kelas 12 SMA &bull; Surabaya</div>
@@ -650,7 +617,7 @@
       <div>
         <h2>Siap Mengurai Soalmu Hari Ini?</h2>
         <p>
-          Masuk ke akun SatisfyNex di halaman berikutnya untuk mengunggah foto soal, memilih mata pelajaran, dan memproses pembayaran QRIS.
+          Masuk ke akun SatisfyNex di halaman berikutnya untuk mengunggah foto soal, memilih mata pelajaran, dan melanjutkan proses.
         </p>
       </div>
       <a href="app.html" class="btn-light">
