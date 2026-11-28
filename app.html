@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatisfyNex — Pembahasan PR & Tugas Sekolah</title>
+  <title>Kirim Soal — SatisfyNex</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #eef2f7;
       --surface: #ffffff;
-      --surface-soft: #f1f3f6;
-      --text: #111827;
-      --muted: #5b6472;
-      --line: #e2e6ec;
-      --accent: #111827;
-      --accent-hover: #27303f;
-      --success-bg: #ecfdf3;
-      --success-line: #a6f4c5;
-      --success-text: #067647;
-      --warn-bg: #fffbeb;
-      --warn-line: #fde68a;
-      --warn-text: #92400e;
-      --err-bg: #fef2f2;
-      --err-line: #fecaca;
-      --err-text: #b91c1c;
-      --radius: 14px;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #526071;
+      --line: #dbe2ec;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
     }
 
     * {
@@ -33,80 +31,76 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top left, rgba(79, 70, 229, 0.08), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
     }
 
-    .topbar {
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
-    .topbar-inner {
+    .site-header__inner {
       max-width: 820px;
       margin: 0 auto;
-      padding: 14px 18px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
+    .site-brand {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-weight: 800;
+      font-size: 1rem;
     }
 
-    .brand-badge {
-      width: 30px;
-      height: 30px;
+    .site-brand__mark {
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
-      background: var(--accent);
+      background: var(--primary);
       color: #fff;
       display: grid;
       place-items: center;
       font-size: 0.9rem;
-      font-weight: 700;
     }
 
-    .nav-links {
+    .site-nav {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .nav-link {
+    .site-nav a {
       text-decoration: none;
-      color: var(--text);
+      color: var(--muted);
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      padding: 6px 10px;
+      border-radius: 8px;
     }
 
-    .nav-link.subtle {
-      color: var(--muted);
-      border-color: transparent;
-      background: transparent;
+    .site-nav a:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .container {
       max-width: 820px;
-      margin: 24px auto 64px;
+      margin: 22px auto 48px;
       padding: 0 18px;
       display: grid;
       gap: 18px;
@@ -117,47 +111,34 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
     }
 
-    .card h1,
-    .card h2,
-    .card h3 {
-      margin: 0 0 8px;
-      line-height: 1.3;
-    }
-
-    .card h1 {
+    .page-title {
+      margin: 0 0 6px;
       font-size: 1.45rem;
+      line-height: 1.25;
     }
 
-    .card h2 {
-      font-size: 1.2rem;
-    }
-
-    .lead {
-      margin: 0;
+    .page-sub {
+      margin: 0 0 16px;
       color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .info-banner {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
       font-size: 0.92rem;
     }
 
-    .info-banner strong {
+    .notice {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
       color: var(--text);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
     }
 
     .form-grid {
       display: grid;
-      gap: 18px;
-      margin-top: 18px;
+      gap: 16px;
     }
 
     .two-col {
@@ -172,184 +153,135 @@
       }
     }
 
-    label.field-label {
+    label {
       display: block;
       font-weight: 700;
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       margin-bottom: 6px;
     }
 
-    .helper {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
     select,
-    textarea,
-    input[type="text"] {
+    textarea {
       width: 100%;
-      border: 1px solid #cfd6e0;
+      border: 1px solid #cbd5e1;
       border-radius: 11px;
-      padding: 11px 13px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
       font-family: inherit;
+      font-size: 0.92rem;
       color: var(--text);
       background: #fff;
     }
 
     select:focus,
-    textarea:focus,
-    input[type="text"]:focus {
-      outline: 2px solid #111827;
-      outline-offset: 1px;
-      border-color: #111827;
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
     }
 
     textarea {
-      min-height: 96px;
+      min-height: 86px;
       resize: vertical;
     }
 
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
     .upload-box {
-      border: 1.5px dashed #bcc5d3;
+      border: 1.5px dashed #cbd5e1;
       border-radius: 12px;
       padding: 16px;
-      background: #fafbfc;
       text-align: center;
+      background: var(--surface-soft);
     }
 
-    .file-input-hidden {
-      display: none;
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid #cfd6e0;
+    .upload-btn {
+      display: inline-block;
       background: #fff;
       color: var(--text);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-soft);
-    }
-
-    .file-list {
-      margin-top: 12px;
-      display: grid;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .file-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
-      background: #fff;
-      border: 1px solid var(--line);
+      padding: 9px 14px;
       font-size: 0.88rem;
-    }
-
-    .file-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .file-thumb {
-      width: 42px;
-      height: 42px;
-      object-fit: cover;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-      flex-shrink: 0;
-    }
-
-    .file-name {
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .file-size {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .btn-remove {
-      border: 1px solid #fecaca;
-      background: #fff5f5;
-      color: #b91c1c;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 11px;
-      background: var(--surface-soft);
-      font-size: 0.89rem;
+    .upload-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    .checkbox-row input {
-      margin-top: 3px;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.84rem;
+    .file-note {
+      font-size: 0.8rem;
       color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .thumb-list {
+      display: flex;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .thumb-item {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-thumb {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 0.75rem;
+      cursor: pointer;
+      line-height: 1;
     }
 
     .payment-box {
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      background: #fafbfc;
-    }
-
-    .payment-rows {
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
       display: grid;
       gap: 8px;
-      margin-top: 8px;
-      font-size: 0.92rem;
     }
 
     .payment-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
       padding-bottom: 6px;
-      border-bottom: 1px dashed #e5e9f0;
+      border-bottom: 1px solid #e5eaf0;
     }
 
     .payment-row:last-child {
@@ -361,374 +293,422 @@
       color: var(--muted);
     }
 
-    .payment-value {
+    .payment-val {
       font-weight: 700;
       text-align: right;
     }
 
-    .btn-primary-single {
+    .btn-submit {
       width: 100%;
-      padding: 14px 18px;
       border: none;
       border-radius: 12px;
-      background: var(--accent);
+      padding: 13px 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-primary-single:hover:not(:disabled) {
-      background: var(--accent-hover);
+    .btn-submit:hover {
+      filter: brightness(1.05);
     }
 
-    .btn-primary-single:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .notice {
-      margin-top: 12px;
+    .feedback {
+      display: none;
       padding: 12px 14px;
       border-radius: 11px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    .notice.warn {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-      color: var(--warn-text);
+    .feedback--error {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
     }
 
-    .notice.ok {
-      background: var(--success-bg);
-      border: 1px solid var(--success-line);
-      color: var(--success-text);
+    .feedback--ok {
+      display: block;
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
     }
 
-    .notice.err {
-      background: var(--err-bg);
-      border: 1px solid var(--err-line);
-      color: var(--err-text);
+    .orders-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .status-card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
+    .orders-title {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .btn-clear {
+      border: 1px solid #cbd5e1;
       background: #fff;
-      display: grid;
-      gap: 12px;
-    }
-
-    .status-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .order-code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-    }
-
-    .badge-pending {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border: 1px solid var(--warn-line);
-    }
-
-    .badge-paid {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid var(--success-line);
-    }
-
-    .result-section {
-      margin-top: 14px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      gap: 12px;
-    }
-
-    .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-copy {
-      padding: 7px 13px;
+      color: var(--muted);
       border-radius: 9px;
-      border: 1px solid #cfd6e0;
-      background: #fff;
-      color: var(--text);
-      font-size: 0.85rem;
+      padding: 6px 11px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .result-body {
-      white-space: pre-wrap;
-      background: #fafbfc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 0.94rem;
-      line-height: 1.65;
-      color: var(--text);
+    .order-list {
+      display: grid;
+      gap: 12px;
     }
 
-    .footer {
+    .order-item {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      display: grid;
+      gap: 8px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-mapel {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .badge--pending {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge--paid {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .order-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .locked-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .solution-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #a7f3d0;
+      font-size: 0.88rem;
+      white-space: pre-line;
+    }
+
+    .site-footer {
       max-width: 820px;
-      margin: 0 auto 36px;
+      margin: 0 auto 32px;
       padding: 0 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-    }
-
-    .footer a {
-      color: var(--muted);
-      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-badge">S</span>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand__mark">S</span>
         <span>SatisfyNex</span>
       </a>
-      <nav class="nav-links">
-        <a class="nav-link subtle" href="index.html">← Beranda</a>
-        <a class="nav-link" href="admin.html">Admin</a>
+      <nav class="site-nav">
+        <a href="index.html">← Beranda</a>
+        <a href="admin.html">Admin</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="card">
-      <h1>Kirim Soal &amp; Pembayaran (Rp10.000)</h1>
-      <p class="lead">
-        Biaya <strong>Rp10.000 per order (1 mata pelajaran)</strong>. Maksimal pengerjaan <strong>3 jam</strong> karena setiap tugas dikerjakan oleh <strong>manusia asli, bukan AI</strong>.
-      </p>
+      <h1 class="page-title">Kirim Soal</h1>
+      <p class="page-sub">Rp10.000 per order (1 mata pelajaran) • Maks. 3 jam, dikerjakan manusia asli (bukan AI).</p>
 
-      <div class="info-banner">
-        <strong>Aturan Penting:</strong> 1 order hanya untuk <strong>1 mata pelajaran</strong>. Upload foto soal dan <strong>foto bukti transfer Rp10.000</strong> terlebih dahulu sebelum menekan tombol kirim order di bawah.
+      <div class="notice">
+        Lengkapi mata pelajaran, foto soal, dan bukti transfer <strong>Rp10.000</strong> sebelum menekan tombol kirim. Hasil terbuka di bawah setelah status <strong>LUNAS</strong>.
       </div>
 
       <form id="orderForm" class="form-grid" novalidate>
         <div class="two-col">
           <div>
-            <label class="field-label" for="subjectSelect">1. Mata Pelajaran (1 Order = 1 Mapel)</label>
-            <select id="subjectSelect" required>
-              <option value="">-- Pilih Mata Pelajaran --</option>
+            <label for="mapelSelect">1. Mata Pelajaran</label>
+            <select id="mapelSelect" required>
+              <option value="">-- Pilih 1 Mata Pelajaran --</option>
               <option value="Matematika">Matematika</option>
               <option value="Fisika">Fisika</option>
               <option value="Kimia">Kimia</option>
               <option value="Biologi">Biologi</option>
-              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
               <option value="Bahasa Inggris">Bahasa Inggris</option>
-              <option value="Ekonomi">Ekonomi</option>
-              <option value="Sejarah">Sejarah</option>
-              <option value="Geografi">Geografi</option>
-              <option value="PPKn">PPKn</option>
-              <option value="Informatika">Informatika</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Ekonomi / Akuntansi">Ekonomi / Akuntansi</option>
+              <option value="Informatika / Lainnya">Informatika / Lainnya</option>
             </select>
-            <span class="helper">Jangan mencampur mata pelajaran berbeda dalam 1 order.</span>
           </div>
 
           <div>
-            <label class="field-label" for="levelSelect">2. Tingkat / Jenjang</label>
-            <select id="levelSelect" required>
-              <option value="SMP/MTs">SMP / MTs</option>
-              <option value="SMA/MA/SMK">SMA / MA / SMK</option>
+            <label for="jenjangSelect">2. Jenjang</label>
+            <select id="jenjangSelect">
+              <option value="SMP / MTs">SMP / MTs</option>
+              <option value="SMA / MA / SMK">SMA / MA / SMK</option>
             </select>
-            <span class="helper">Sesuaikan dengan jenjang soal yang kamu kirim.</span>
           </div>
         </div>
 
         <div>
-          <label class="field-label">3. Upload Foto Lembar Soal (Maks. 5 Foto)</label>
+          <label>3. Foto Soal (Maks. 5 Foto)</label>
           <div class="upload-box">
-            <input
-              id="questionInput"
-              class="file-input-hidden"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              multiple
-            />
-            <button type="button" id="pickQuestionBtn" class="btn-secondary">
-              Pilih 1–5 Foto Soal dari Galeri / Kamera
-            </button>
-            <span class="helper">Format JPG, PNG, atau WEBP (maks. 3 MB per foto).</span>
-            <div id="questionFileList" class="file-list"></div>
+            <label for="soalFiles" class="upload-btn">Pilih Foto Soal</label>
+            <input id="soalFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+            <div class="file-note">JPG, PNG, WEBP • Maks. 3 MB per foto</div>
+            <div id="soalThumbs" class="thumb-list"></div>
           </div>
         </div>
 
         <div>
-          <label class="field-label" for="notesInput">4. Catatan Tambahan (Opsional)</label>
+          <label for="catatanInput">4. Catatan (Opsional)</label>
           <textarea
-            id="notesInput"
+            id="catatanInput"
             maxlength="2000"
-            placeholder="Contoh: kerjakan nomor 2 dan 5 saja, atau jelaskan langkah perkalian pecahan..."
+            placeholder="Contoh: kerjakan nomor 2 dan 4 saja..."
           ></textarea>
-          <div class="meta-bar">
-            <span class="helper">Tuliskan nomor soal atau bagian yang perlu fokus dibahas.</span>
-            <span id="notesCounter">0 / 2.000 karakter</span>
+          <div class="meta-row">
+            <span>Nomor soal atau bagian fokus</span>
+            <span id="catatanCount">0 / 2.000</span>
           </div>
         </div>
 
-        <div class="payment-box">
-          <strong>5. Detail Transfer Pembayaran (Rp10.000)</strong>
-          <div class="payment-rows">
+        <div>
+          <label>5. Pembayaran</label>
+          <div class="payment-box">
             <div class="payment-row">
-              <span class="payment-label">Biaya Order</span>
-              <span class="payment-value">Rp10.000 (1 Mata Pelajaran)</span>
+              <span class="payment-label">Nominal</span>
+              <span class="payment-val">Rp10.000</span>
             </div>
             <div class="payment-row">
-              <span class="payment-label">Bank</span>
-              <span class="payment-value">BNI</span>
-            </div>
-            <div class="payment-row">
-              <span class="payment-label">No. Rekening</span>
-              <span class="payment-value">2081691431</span>
+              <span class="payment-label">Bank &amp; No. Rekening</span>
+              <span class="payment-val">BNI • 2081691431</span>
             </div>
             <div class="payment-row">
               <span class="payment-label">Atas Nama</span>
-              <span class="payment-value">Ketut Gede Ariyasa</span>
-            </div>
-            <div class="payment-row">
-              <span class="payment-label">Estimasi Selesai</span>
-              <span class="payment-value">Maksimal 3 jam (manusia asli, bukan AI)</span>
+              <span class="payment-val">Ketut Gede Ariyasa</span>
             </div>
           </div>
         </div>
 
         <div>
-          <label class="field-label">6. Upload Foto Bukti Transfer Rp10.000 (Wajib)</label>
+          <label>6. Bukti Transfer (Wajib)</label>
           <div class="upload-box">
-            <input
-              id="proofInput"
-              class="file-input-hidden"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-            />
-            <button type="button" id="pickProofBtn" class="btn-secondary">
-              Upload Foto Bukti Transfer
-            </button>
-            <span class="helper">Wajib lampirkan 1 foto bukti transfer Rp10.000 sebelum mengirim order.</span>
-            <div id="proofFileList" class="file-list"></div>
+            <label for="buktiFile" class="upload-btn">Pilih Bukti Transfer</label>
+            <input id="buktiFile" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+            <div class="file-note">JPG, PNG, WEBP • Maks. 3 MB</div>
+            <div id="buktiThumb" class="thumb-list"></div>
           </div>
         </div>
 
-        <label class="checkbox-row">
-          <input id="singleSubjectCheck" type="checkbox" required />
-          <span>
-            Saya memastikan foto soal hanya untuk <strong>1 mata pelajaran</strong>, sudah transfer <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, dan memahami maksimal pengerjaan <strong>3 jam</strong> oleh manusia asli (bukan AI).
-          </span>
-        </label>
-
-        <div class="meta-bar">
-          <span id="questionCountLabel">0/5 foto soal dipilih</span>
-          <span id="proofStatusLabel">Bukti transfer: belum diunggah</span>
-        </div>
-
-        <button id="submitOrderBtn" type="submit" class="btn-primary-single">
-          Kirim Order &amp; Bukti Transfer (Rp10.000)
-        </button>
-
-        <div id="formFeedback" class="notice warn" style="display:none;"></div>
+        <div id="formFeedback" class="feedback"></div>
+        <button type="submit" class="btn-submit">Kirim Order</button>
       </form>
     </section>
 
-    <section id="orderStatusSection" class="card" style="display:none;">
-      <h2>Status Order &amp; Hasil</h2>
-      <p class="lead">
-        Simpan kode order kamu. Hasil pembahasan hanya terbuka setelah admin memverifikasi pembayaran dan menandai order <strong>LUNAS</strong>.
-      </p>
-
-      <div id="activeOrderBox" class="status-card" style="margin-top:14px;"></div>
-
-      <div id="resultContainer" class="result-section" style="display:none;">
-        <div class="result-header">
-          <div>
-            <h3 style="margin:0;">Hasil Pembahasan Lengkap</h3>
-            <span class="helper" style="margin:0;">Pembayaran sudah terkonfirmasi LUNAS.</span>
-          </div>
-          <button type="button" id="copyResultBtn" class="btn-copy">Salin Pembahasan</button>
-        </div>
-        <div id="resultBody" class="result-body"></div>
+    <section class="card">
+      <div class="orders-header">
+        <h2 class="orders-title">Daftar Order di Perangkat Ini</h2>
+        <button type="button" id="clearOrdersBtn" class="btn-clear">Hapus Riwayat</button>
       </div>
+      <div id="ordersList" class="order-list"></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <span>© 2026 SatisfyNex • Biaya Rp10.000 / 1 Mapel • Maks. 3 Jam (Manusia Asli, Bukan AI)</span>
-    <a href="index.html">Kembali ke Beranda</a>
+  <footer class="site-footer">
+    <span>© 2026 SatisfyNex</span>
+    <span>BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
   </footer>
 
   <script>
-    const STORAGE_KEY = "satisfynex_orders_v1";
-    const MAX_QUESTION_FILES = 5;
+    const ORDERS_KEY = "satisfynex_orders_v1";
+    const MAX_SOAL_FILES = 5;
     const MAX_FILE_BYTES = 3 * 1024 * 1024;
-    const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
     const orderForm = document.getElementById("orderForm");
-    const subjectSelect = document.getElementById("subjectSelect");
-    const levelSelect = document.getElementById("levelSelect");
-    const questionInput = document.getElementById("questionInput");
-    const pickQuestionBtn = document.getElementById("pickQuestionBtn");
-    const questionFileList = document.getElementById("questionFileList");
-    const notesInput = document.getElementById("notesInput");
-    const notesCounter = document.getElementById("notesCounter");
-    const proofInput = document.getElementById("proofInput");
-    const pickProofBtn = document.getElementById("pickProofBtn");
-    const proofFileList = document.getElementById("proofFileList");
-    const singleSubjectCheck = document.getElementById("singleSubjectCheck");
-    const questionCountLabel = document.getElementById("questionCountLabel");
-    const proofStatusLabel = document.getElementById("proofStatusLabel");
-    const submitOrderBtn = document.getElementById("submitOrderBtn");
+    const mapelSelect = document.getElementById("mapelSelect");
+    const jenjangSelect = document.getElementById("jenjangSelect");
+    const soalFilesInput = document.getElementById("soalFiles");
+    const soalThumbs = document.getElementById("soalThumbs");
+    const catatanInput = document.getElementById("catatanInput");
+    const catatanCount = document.getElementById("catatanCount");
+    const buktiFileInput = document.getElementById("buktiFile");
+    const buktiThumb = document.getElementById("buktiThumb");
     const formFeedback = document.getElementById("formFeedback");
+    const ordersList = document.getElementById("ordersList");
+    const clearOrdersBtn = document.getElementById("clearOrdersBtn");
 
-    const orderStatusSection = document.getElementById("orderStatusSection");
-    const activeOrderBox = document.getElementById("activeOrderBox");
-    const resultContainer = document.getElementById("resultContainer");
-    const resultBody = document.getElementById("resultBody");
-    const copyResultBtn = document.getElementById("copyResultBtn");
+    let soalImages = [];
+    let buktiImage = null;
 
-    let questionFiles = [];
-    let proofFile = null;
-    let currentOrderCode = null;
+    function showFeedback(message, type) {
+      formFeedback.textContent = message;
+      formFeedback.className = "feedback " + (type === "ok" ? "feedback--ok" : "feedback--error");
+    }
+
+    function clearFeedback() {
+      formFeedback.textContent = "";
+      formFeedback.className = "feedback";
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith("image/")) {
+          reject(new Error("File harus berupa gambar (JPG, PNG, atau WEBP)."));
+          return;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          reject(new Error(`Ukuran "${file.name}" melebihi 3 MB.`));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: file.name, dataUrl: reader.result });
+        reader.onerror = () => reject(new Error("Gagal membaca file gambar."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderSoalThumbs() {
+      soalThumbs.innerHTML = "";
+      soalImages.forEach((item, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "thumb-item";
+
+        const img = document.createElement("img");
+        img.src = item.dataUrl;
+        img.alt = item.name;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "remove-thumb";
+        btn.textContent = "×";
+        btn.title = "Hapus foto";
+        btn.addEventListener("click", () => {
+          soalImages.splice(idx, 1);
+          renderSoalThumbs();
+        });
+
+        wrap.appendChild(img);
+        wrap.appendChild(btn);
+        soalThumbs.appendChild(wrap);
+      });
+    }
+
+    function renderBuktiThumb() {
+      buktiThumb.innerHTML = "";
+      if (!buktiImage) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "thumb-item";
+
+      const img = document.createElement("img");
+      img.src = buktiImage.dataUrl;
+      img.alt = buktiImage.name;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "remove-thumb";
+      btn.textContent = "×";
+      btn.title = "Hapus bukti transfer";
+      btn.addEventListener("click", () => {
+        buktiImage = null;
+        buktiFileInput.value = "";
+        renderBuktiThumb();
+      });
+
+      wrap.appendChild(img);
+      wrap.appendChild(btn);
+      buktiThumb.appendChild(wrap);
+    }
+
+    soalFilesInput.addEventListener("change", async (e) => {
+      clearFeedback();
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      if (soalImages.length + files.length > MAX_SOAL_FILES) {
+        showFeedback(`Maksimal ${MAX_SOAL_FILES} foto soal per order.`, "err");
+        soalFilesInput.value = "";
+        return;
+      }
+
+      try {
+        for (const file of files) {
+          const parsed = await readFileAsDataUrl(file);
+          soalImages.push(parsed);
+        }
+        renderSoalThumbs();
+      } catch (err) {
+        showFeedback(err.message, "err");
+      } finally {
+        soalFilesInput.value = "";
+      }
+    });
+
+    buktiFileInput.addEventListener("change", async (e) => {
+      clearFeedback();
+      const file = (e.target.files || [])[0];
+      if (!file) return;
+
+      try {
+        buktiImage = await readFileAsDataUrl(file);
+        renderBuktiThumb();
+      } catch (err) {
+        showFeedback(err.message, "err");
+        buktiFileInput.value = "";
+      }
+    });
+
+    catatanInput.addEventListener("input", () => {
+      catatanCount.textContent = `${catatanInput.value.length.toLocaleString("id-ID")} / 2.000`;
+    });
 
     function loadOrders() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(ORDERS_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
       } catch (_) {
@@ -736,323 +716,142 @@
       }
     }
 
-    function saveOrders(orders) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    function saveOrders(list) {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
     }
 
-    function formatBytes(bytes) {
-      if (bytes < 1024) return bytes + " B";
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function showFeedback(message, type = "warn") {
-      formFeedback.textContent = message;
-      formFeedback.className = `notice ${type}`;
-      formFeedback.style.display = "block";
-    }
-
-    function hideFeedback() {
-      formFeedback.style.display = "none";
-      formFeedback.textContent = "";
-    }
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(new Error("Gagal membaca file gambar."));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function prepareImageEntry(file) {
-      if (!ALLOWED_TYPES.includes(file.type)) {
-        throw new Error(`File "${file.name}" harus berformat JPG, PNG, atau WEBP.`);
-      }
-      if (file.size > MAX_FILE_BYTES) {
-        throw new Error(`Ukuran file "${file.name}" melebihi batas 3 MB.`);
-      }
-      const dataUrl = await readFileAsDataUrl(file);
-      return {
-        name: file.name,
-        size: file.size,
-        type: file.type,
-        dataUrl
-      };
-    }
-
-    function renderQuestionFiles() {
-      questionCountLabel.textContent = `${questionFiles.length}/${MAX_QUESTION_FILES} foto soal dipilih`;
-      if (!questionFiles.length) {
-        questionFileList.innerHTML = "";
-        return;
-      }
-      questionFileList.innerHTML = questionFiles
-        .map(
-          (item, idx) => `
-          <div class="file-item">
-            <div class="file-meta">
-              <img class="file-thumb" src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" />
-              <div>
-                <div class="file-name">${idx + 1}. ${escapeHtml(item.name)}</div>
-                <div class="file-size">${formatBytes(item.size)}</div>
-              </div>
-            </div>
-            <button type="button" class="btn-remove" data-remove-question="${idx}">Hapus</button>
-          </div>
-        `
-        )
-        .join("");
-
-      questionFileList.querySelectorAll("[data-remove-question]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-remove-question"));
-          questionFiles.splice(idx, 1);
-          renderQuestionFiles();
-        });
-      });
-    }
-
-    function renderProofFile() {
-      if (!proofFile) {
-        proofStatusLabel.textContent = "Bukti transfer: belum diunggah";
-        proofFileList.innerHTML = "";
-        return;
-      }
-      proofStatusLabel.textContent = `Bukti transfer: ${proofFile.name}`;
-      proofFileList.innerHTML = `
-        <div class="file-item">
-          <div class="file-meta">
-            <img class="file-thumb" src="${escapeHtml(proofFile.dataUrl)}" alt="${escapeHtml(proofFile.name)}" />
-            <div>
-              <div class="file-name">${escapeHtml(proofFile.name)}</div>
-              <div class="file-size">${formatBytes(proofFile.size)}</div>
-            </div>
-          </div>
-          <button type="button" class="btn-remove" id="removeProofBtn">Hapus</button>
-        </div>
-      `;
-
-      const removeBtn = document.getElementById("removeProofBtn");
-      if (removeBtn) {
-        removeBtn.addEventListener("click", () => {
-          proofFile = null;
-          proofInput.value = "";
-          renderProofFile();
-        });
-      }
-    }
-
-    pickQuestionBtn.addEventListener("click", () => questionInput.click());
-    pickProofBtn.addEventListener("click", () => proofInput.click());
-
-    notesInput.addEventListener("input", () => {
-      notesCounter.textContent = `${notesInput.value.length.toLocaleString("id-ID")} / 2.000 karakter`;
-    });
-
-    questionInput.addEventListener("change", async (e) => {
-      hideFeedback();
-      const selected = Array.from(e.target.files || []);
-      questionInput.value = "";
-      if (!selected.length) return;
-
-      if (questionFiles.length + selected.length > MAX_QUESTION_FILES) {
-        showFeedback(`Maksimal ${MAX_QUESTION_FILES} foto lembar soal per order.`, "warn");
-        return;
-      }
-
+    function formatTime(iso) {
       try {
-        for (const file of selected) {
-          const entry = await prepareImageEntry(file);
-          questionFiles.push(entry);
-        }
-        renderQuestionFiles();
-      } catch (err) {
-        showFeedback(err.message || "Gagal memuat foto soal.", "err");
+        return new Date(iso).toLocaleString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return "";
       }
-    });
-
-    proofInput.addEventListener("change", async (e) => {
-      hideFeedback();
-      const file = (e.target.files || [])[0];
-      proofInput.value = "";
-      if (!file) return;
-
-      try {
-        proofFile = await prepareImageEntry(file);
-        renderProofFile();
-      } catch (err) {
-        showFeedback(err.message || "Gagal memuat foto bukti transfer.", "err");
-      }
-    });
-
-    function generateOrderCode() {
-      const randomDigits = Math.floor(100 + Math.random() * 900);
-      return `SN-${Date.now()}-${randomDigits}`;
     }
 
-    function renderOrderStatus(orderCode) {
+    function renderOrders() {
       const orders = loadOrders();
-      const order = orders.find((item) => item.order_code === orderCode);
-      if (!order) {
-        orderStatusSection.style.display = "none";
-        resultContainer.style.display = "none";
+      ordersList.innerHTML = "";
+
+      if (!orders.length) {
+        const empty = document.createElement("div");
+        empty.className = "locked-box";
+        empty.textContent = "Belum ada order tersimpan di browser perangkat ini.";
+        ordersList.appendChild(empty);
         return;
       }
 
-      currentOrderCode = order.order_code;
-      orderStatusSection.style.display = "block";
+      orders.forEach((order) => {
+        const item = document.createElement("article");
+        item.className = "order-item";
 
-      const isPaid = String(order.status || "").toUpperCase() === "LUNAS";
-      const badgeHtml = isPaid
-        ? `<span class="badge-paid">LUNAS</span>`
-        : `<span class="badge-pending">MENUNGGU KONFIRMASI ADMIN</span>`;
+        const top = document.createElement("div");
+        top.className = "order-top";
 
-      activeOrderBox.innerHTML = `
-        <div class="status-top">
-          <span class="order-code-pill">Kode Order: ${escapeHtml(order.order_code)}</span>
-          ${badgeHtml}
-        </div>
-        <div class="payment-rows">
-          <div class="payment-row">
-            <span class="payment-label">Mata Pelajaran</span>
-            <span class="payment-value">${escapeHtml(order.subject)} (${escapeHtml(order.level)})</span>
-          </div>
-          <div class="payment-row">
-            <span class="payment-label">Biaya &amp; Rekening</span>
-            <span class="payment-value">Rp10.000 • BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
-          </div>
-          <div class="payment-row">
-            <span class="payment-label">Berita Transfer</span>
-            <span class="payment-value">${escapeHtml(order.order_code)}</span>
-          </div>
-          <div class="payment-row">
-            <span class="payment-label">Estimasi Pengerjaan</span>
-            <span class="payment-value">Maksimal 3 jam (manusia asli, bukan AI)</span>
-          </div>
-        </div>
-        ${
-          isPaid
-            ? `<div class="notice ok" style="margin-top:4px;">Pembayaran telah dikonfirmasi LUNAS. Pembahasan lengkap tersedia di bawah ini.</div>`
-            : `<div class="notice warn" style="margin-top:4px;">Bukti transfer sudah diterima. Bagian hasil belum muncul selama status belum ditandai LUNAS oleh admin (maksimal pengerjaan 3 jam oleh manusia asli, bukan AI).</div>`
+        const title = document.createElement("span");
+        title.className = "order-mapel";
+        title.textContent = `${order.mapel} (${order.jenjang})`;
+
+        const badge = document.createElement("span");
+        const isPaid = order.status === "LUNAS";
+        badge.className = "badge " + (isPaid ? "badge--paid" : "badge--pending");
+        badge.textContent = isPaid ? "LUNAS" : "MENUNGGU VERIFIKASI";
+
+        top.appendChild(title);
+        top.appendChild(badge);
+        item.appendChild(top);
+
+        const meta = document.createElement("div");
+        meta.className = "order-meta";
+        const countFoto = Array.isArray(order.soalImages) ? order.soalImages.length : 0;
+        meta.textContent = `ID: ${order.id} • ${countFoto} foto soal • ${formatTime(order.createdAt)}`;
+        item.appendChild(meta);
+
+        if (order.catatan) {
+          const note = document.createElement("div");
+          note.className = "order-meta";
+          note.textContent = `Catatan: ${order.catatan}`;
+          item.appendChild(note);
         }
-      `;
 
-      // Bagian hasil hanya muncul setelah order berstatus LUNAS
-      if (isPaid) {
-        const solutionText =
-          order.result_text && order.result_text.trim()
-            ? order.result_text.trim()
-            : `Order ${order.order_code} (${order.subject} - ${order.level}) sudah berstatus LUNAS, namun teks pembahasan belum diisi di halaman admin.`;
-        resultBody.textContent = solutionText;
-        resultContainer.style.display = "grid";
-      } else {
-        resultBody.textContent = "";
-        resultContainer.style.display = "none";
-      }
+        if (isPaid && order.solution && order.solution.trim()) {
+          const sol = document.createElement("div");
+          sol.className = "solution-box";
+          sol.textContent = order.solution.trim();
+          item.appendChild(sol);
+        } else {
+          const locked = document.createElement("div");
+          locked.className = "locked-box";
+          locked.textContent = isPaid
+            ? "Status LUNAS. Pembahasan sedang disiapkan di panel admin."
+            : "Pembahasan terkunci hingga status diubah menjadi LUNAS.";
+          item.appendChild(locked);
+        }
+
+        ordersList.appendChild(item);
+      });
     }
 
     orderForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      hideFeedback();
+      clearFeedback();
 
-      const subject = subjectSelect.value.trim();
-      const level = levelSelect.value.trim();
-      const notes = notesInput.value.trim();
-
-      if (!subject) {
-        showFeedback("Silakan pilih 1 mata pelajaran terlebih dahulu.", "warn");
-        return;
-      }
-      if (!questionFiles.length) {
-        showFeedback("Silakan upload minimal 1 foto lembar soal.", "warn");
-        return;
-      }
-      if (!proofFile) {
-        showFeedback("Silakan upload foto bukti transfer Rp10.000 sebelum mengirim order.", "warn");
-        return;
-      }
-      if (!singleSubjectCheck.checked) {
-        showFeedback("Centang pernyataan 1 mata pelajaran, transfer Rp10.000, dan estimasi maksimal 3 jam terlebih dahulu.", "warn");
+      const mapel = mapelSelect.value.trim();
+      if (!mapel) {
+        showFeedback("Pilih 1 mata pelajaran terlebih dahulu.", "err");
+        mapelSelect.focus();
         return;
       }
 
-      submitOrderBtn.disabled = true;
-
-      try {
-        const orderCode = generateOrderCode();
-        const newOrder = {
-          order_code: orderCode,
-          subject,
-          level,
-          price: 10000,
-          notes,
-          question_images: questionFiles,
-          proof_image: proofFile,
-          status: "PENDING",
-          result_text: "",
-          created_at: new Date().toISOString()
-        };
-
-        const orders = loadOrders();
-        orders.unshift(newOrder);
-        saveOrders(orders);
-
-        showFeedback(
-          `Order ${orderCode} berhasil dikirim beserta bukti transfer Rp10.000. Maksimal pengerjaan 3 jam (manusia asli, bukan AI). Tombol/bagian hasil akan muncul setelah status LUNAS.`,
-          "ok"
-        );
-
-        renderOrderStatus(orderCode);
-        orderStatusSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      } catch (err) {
-        showFeedback(
-          "Gagal menyimpan order (kemungkinan ukuran foto terlalu besar untuk penyimpanan browser). Coba kurangi jumlah atau ukuran foto.",
-          "err"
-        );
-      } finally {
-        submitOrderBtn.disabled = false;
+      if (!soalImages.length) {
+        showFeedback("Unggah minimal 1 foto soal.", "err");
+        return;
       }
+
+      if (!buktiImage) {
+        showFeedback("Unggah foto bukti transfer Rp10.000 terlebih dahulu.", "err");
+        return;
+      }
+
+      const newOrder = {
+        id: "SN-" + Date.now().toString(36).toUpperCase(),
+        mapel,
+        jenjang: jenjangSelect.value,
+        catatan: catatanInput.value.trim(),
+        soalImages: soalImages.slice(),
+        buktiImage,
+        amount: 10000,
+        status: "MENUNGGU",
+        solution: "",
+        createdAt: new Date().toISOString()
+      };
+
+      const orders = loadOrders();
+      orders.unshift(newOrder);
+      saveOrders(orders);
+
+      orderForm.reset();
+      soalImages = [];
+      buktiImage = null;
+      catatanCount.textContent = "0 / 2.000";
+      renderSoalThumbs();
+      renderBuktiThumb();
+      renderOrders();
+
+      showFeedback(`Order ${newOrder.id} (${newOrder.mapel}) berhasil disimpan.`, "ok");
     });
 
-    copyResultBtn.addEventListener("click", async () => {
-      const text = resultBody.textContent || "";
-      if (!text.trim()) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        copyResultBtn.textContent = "Tersalin";
-        setTimeout(() => {
-          copyResultBtn.textContent = "Salin Pembahasan";
-        }, 1800);
-      } catch (_) {
-        showFeedback("Gagal menyalin otomatis. Silakan blok dan salin teks pembahasan secara manual.", "warn");
-      }
+    clearOrdersBtn.addEventListener("click", () => {
+      if (!confirm("Hapus semua riwayat order di perangkat ini?")) return;
+      localStorage.removeItem(ORDERS_KEY);
+      renderOrders();
     });
 
-    window.addEventListener("storage", (event) => {
-      if (event.key === STORAGE_KEY && currentOrderCode) {
-        renderOrderStatus(currentOrderCode);
-      }
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    const codeFromUrl = params.get("order");
-    const existingOrders = loadOrders();
-    if (codeFromUrl) {
-      renderOrderStatus(codeFromUrl);
-    } else if (existingOrders.length > 0) {
-      renderOrderStatus(existingOrders[0].order_code);
-    }
+    renderOrders();
   </script>
 </body>
 </html>
