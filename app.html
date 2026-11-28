@@ -442,6 +442,62 @@
       color: var(--ok-text);
     }
 
+    .qris-panel {
+      display: none;
+    }
+
+    .qris-box {
+      background: #fcfbf9;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .qris-code-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(154, 123, 62, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .qris-img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .qris-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .qris-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .qris-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .result-panel {
       display: none;
     }
@@ -513,7 +569,7 @@
     <section class="hero">
       <h1>Masuk Akun &amp; Upload Foto Soal</h1>
       <p>
-        Login terlebih dahulu untuk menyimpan data Gmail &amp; WhatsApp, lalu unggah foto soal dan lanjutkan pembayaran QRIS.
+        Login terlebih dahulu untuk menyimpan data Gmail &amp; WhatsApp, lalu unggah foto soal dan selesaikan pembayaran QRIS di halaman ini.
       </p>
     </section>
 
@@ -650,12 +706,36 @@
       </div>
 
       <button type="submit" id="submitBtn" class="btn-primary">
-        <span>Buat Tagihan QRIS &amp; Proses Soal</span>
+        <span>Tampilkan QRIS &amp; Buat Order</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
 
       <div id="statusBox" class="status-banner"></div>
     </form>
+
+    <section id="qrisPanel" class="panel qris-panel">
+      <h2 class="panel-title">Pembayaran QRIS</h2>
+      <p class="panel-sub">
+        Scan kode QRIS di bawah ini menggunakan aplikasi bank atau e-wallet kamu. Jika pemrosesan berjalan lama, hasil dikirim ke Gmail &amp; WhatsApp akunmu.
+      </p>
+
+      <div class="qris-box">
+        <span id="qrisOrderBadge" class="qris-code-badge">Kode Order: -</span>
+        <img id="qrisImage" src="qris-bayar.png" alt="Kode QRIS Pembayaran SatisfyNex" class="qris-img" />
+        <p id="qrisSummary" class="qris-meta">
+          Siapkan gambar QRIS (misalnya file <code>qris-bayar.png</code> di folder yang sama di GitHub).
+        </p>
+      </div>
+
+      <div class="qris-actions">
+        <button type="button" id="paidConfirmBtn" class="btn-primary">
+          <span>Saya Sudah Bayar — Cek Status</span>
+        </button>
+        <button type="button" id="backFormBtn" class="btn-ghost">Ubah Soal</button>
+      </div>
+
+      <div id="qrisStatus" class="status-banner"></div>
+    </section>
 
     <section id="resultSection" class="panel result-panel">
       <div class="result-head">
@@ -672,11 +752,13 @@
   </footer>
 
   <script>
-    const BACKEND_LOGIN_URL = "/api/auth/login";
-    const BACKEND_REGISTER_URL = "/api/auth/register";
-    const BACKEND_CREATE_ORDER_URL = "/api/create-order";
-    const BACKEND_STATUS_URL = "/api/order-status";
+    const BACKEND_LOGIN_URL = "";
+    const BACKEND_REGISTER_URL = "";
+    const BACKEND_CREATE_ORDER_URL = "";
+    const BACKEND_STATUS_URL = "";
+    const DEFAULT_QRIS_IMAGE = "qris-bayar.png";
     const SESSION_STORAGE_KEY = "satisfynex_user_session";
+    const LOCAL_USERS_KEY = "satisfynex_local_users";
     const MAX_FILE_BYTES = 3 * 1024 * 1024;
 
     const authPanel = document.getElementById("authPanel");
@@ -709,6 +791,15 @@
     const charCount = document.getElementById("charCount");
     const submitBtn = document.getElementById("submitBtn");
     const statusBox = document.getElementById("statusBox");
+
+    const qrisPanel = document.getElementById("qrisPanel");
+    const qrisOrderBadge = document.getElementById("qrisOrderBadge");
+    const qrisImage = document.getElementById("qrisImage");
+    const qrisSummary = document.getElementById("qrisSummary");
+    const paidConfirmBtn = document.getElementById("paidConfirmBtn");
+    const backFormBtn = document.getElementById("backFormBtn");
+    const qrisStatus = document.getElementById("qrisStatus");
+
     const resultSection = document.getElementById("resultSection");
     const resultOutput = document.getElementById("resultOutput");
     const copyBtn = document.getElementById("copyBtn");
@@ -717,6 +808,19 @@
     let activeUser = null;
     let selectedBase64 = null;
     let selectedMime = null;
+    let currentOrderId = null;
+
+    function readLocalUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function writeLocalUsers(users) {
+      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+    }
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -755,8 +859,10 @@
 
     function applyLoggedOutState() {
       activeUser = null;
+      currentOrderId = null;
       sessionStorage.removeItem(SESSION_STORAGE_KEY);
       toolForm.style.display = "none";
+      qrisPanel.style.display = "none";
       resultSection.style.display = "none";
       authPanel.style.display = "block";
       authPassword.value = "";
@@ -778,11 +884,11 @@
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const username = authUser.value.trim();
+      const username = authUser.value.trim().toLowerCase();
       const password = authPassword.value;
       const nama = regNama.value.trim();
       const noHp = regHp.value.trim();
-      const gmail = regEmail.value.trim();
+      const gmail = regEmail.value.trim().toLowerCase();
 
       if (!username || !password) {
         showAuthStatus("Username dan password wajib diisi.");
@@ -794,34 +900,59 @@
         return;
       }
 
+      const targetUrl = authMode === "register" ? BACKEND_REGISTER_URL : BACKEND_LOGIN_URL;
+      if (!targetUrl) {
+        const users = readLocalUsers();
+        if (authMode === "register") {
+          const newUser = { nama, no_hp: noHp, gmail, username, password };
+          const filtered = users.filter((u) => u.username !== username);
+          filtered.push(newUser);
+          writeLocalUsers(filtered);
+          const sessionUser = { nama, no_hp: noHp, gmail, username };
+          sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionUser));
+          showAuthStatus("Akun tersimpan di mode uji coba browser.", true);
+          applyLoggedInState(sessionUser);
+          return;
+        } else {
+          const found = users.find((u) => u.username === username);
+          if (found && found.password !== password) {
+            showAuthStatus("Password tidak sesuai dengan akun yang tersimpan di browser ini.");
+            return;
+          }
+          const sessionUser = found
+            ? { nama: found.nama, no_hp: found.no_hp, gmail: found.gmail, username: found.username }
+            : { nama: username, no_hp: "", gmail: "", username };
+          sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionUser));
+          showAuthStatus("Berhasil masuk (mode uji coba browser).", true);
+          applyLoggedInState(sessionUser);
+          return;
+        }
+      }
+
       authSubmitBtn.disabled = true;
       showAuthStatus(authMode === "register" ? "Mendaftarkan akun..." : "Memeriksa akun...");
 
-      const endpoint = authMode === "register" ? BACKEND_REGISTER_URL : BACKEND_LOGIN_URL;
       const payload =
         authMode === "register"
           ? { nama, no_hp: noHp, gmail, username, password }
           : { username, password };
 
       try {
-        const res = await fetch(endpoint, {
+        const res = await fetch(targetUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-
         const data = await res.json();
         if (!res.ok) {
           throw new Error(data.error || "Gagal memproses autentikasi.");
         }
-
         const userSession = data.user || {
           nama: nama || username,
           no_hp: noHp || "",
           gmail: gmail || "",
           username
         };
-
         sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(userSession));
         showAuthStatus("Berhasil masuk.", true);
         applyLoggedInState(userSession);
@@ -840,6 +971,11 @@
     function showStatus(message, isOk = false) {
       statusBox.textContent = message;
       statusBox.className = isOk ? "status-banner show ok" : "status-banner show";
+    }
+
+    function showQrisStatus(message, isOk = false) {
+      qrisStatus.textContent = message;
+      qrisStatus.className = isOk ? "status-banner show ok" : "status-banner show";
     }
 
     function resetFoto() {
@@ -887,6 +1023,25 @@
       charCount.textContent = `${catatanInput.value.length.toLocaleString("id-ID")} / 2.000 karakter catatan`;
     });
 
+    function tampilkanPanelQris(orderId, qrSrc) {
+      currentOrderId = orderId;
+      qrisOrderBadge.textContent = `Kode Order: ${orderId}`;
+      qrisImage.src = qrSrc || DEFAULT_QRIS_IMAGE;
+
+      const tujuan = [];
+      if (activeUser && activeUser.gmail) tujuan.push(activeUser.gmail);
+      if (activeUser && activeUser.no_hp) tujuan.push(activeUser.no_hp);
+
+      qrisSummary.textContent =
+        tujuan.length > 0
+          ? `Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke ${tujuan.join(" & ")}.`
+          : `Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke Gmail & WA terdaftar.`;
+
+      qrisStatus.className = "status-banner";
+      qrisPanel.style.display = "block";
+      qrisPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
     toolForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
@@ -901,9 +1056,20 @@
         return;
       }
 
+      const orderId = `SN-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+
+      if (!BACKEND_CREATE_ORDER_URL) {
+        showStatus("Kode QRIS ditampilkan untuk uji coba.", true);
+        tampilkanPanelQris(orderId, DEFAULT_QRIS_IMAGE);
+        return;
+      }
+
       submitBtn.disabled = true;
       resultSection.style.display = "none";
-      showStatus("Membuat order & menyiapkan pembayaran QRIS...");
+      showStatus("Menyiapkan order & menampilkan kode QRIS...");
+
+      let qrSrc = DEFAULT_QRIS_IMAGE;
+      let finalOrderId = orderId;
 
       try {
         const res = await fetch(BACKEND_CREATE_ORDER_URL, {
@@ -921,53 +1087,59 @@
             image_mime: selectedMime
           })
         });
-
         const data = await res.json();
         if (!res.ok) {
           throw new Error(data.error || "Gagal membuat order.");
         }
-
-        if (data.payment_url) {
-          showStatus("Tagihan siap. Membuka halaman QRIS...", true);
-          window.open(data.payment_url, "_blank", "noopener,noreferrer");
-        }
-
-        if (data.order_id) {
-          showStatus(
-            `Order ${data.order_id} aktif. Menunggu pembayaran QRIS & hasil AI. Jika proses lama, hasil dikirim ke Gmail & WA.`,
-            true
-          );
-          const hasil = await tungguHasil(data.order_id);
-          resultOutput.textContent = hasil;
-          resultSection.style.display = "block";
-          showStatus("Pembahasan siap dibaca di bawah.", true);
-        }
+        if (data.order_id) finalOrderId = data.order_id;
+        if (data.qris_image_url) qrSrc = data.qris_image_url;
+        showStatus("Kode QRIS siap di bawah ini.", true);
       } catch (err) {
-        showStatus(err.message || "Terjadi kesalahan saat memproses order.");
+        showStatus(`${err.message || "Gagal membuat order."} QRIS tetap ditampilkan.`, false);
       } finally {
         submitBtn.disabled = false;
+        tampilkanPanelQris(finalOrderId, qrSrc);
       }
     });
 
-    async function tungguHasil(orderId) {
-      for (let i = 0; i < 45; i++) {
-        await new Promise((r) => setTimeout(r, 2000));
-        const r = await fetch(`${BACKEND_STATUS_URL}?order_id=${encodeURIComponent(orderId)}`);
-        if (!r.ok) continue;
+    backFormBtn.addEventListener("click", () => {
+      qrisPanel.style.display = "none";
+      toolForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
 
-        const d = await r.json();
-        if (d.status === "COMPLETED" && d.result_text) {
-          return d.result_text;
-        }
-        if (d.status === "FAILED") {
-          throw new Error(d.error_message || "Pemrosesan gagal.");
-        }
+    paidConfirmBtn.addEventListener("click", async () => {
+      if (!currentOrderId) return;
+
+      if (!BACKEND_STATUS_URL) {
+        showQrisStatus(
+          `Order ${currentOrderId} dicatat di browser. Endpoint otomatis belum dihubungkan; jika proses lama, hasil dikirim ke Gmail & WA akunmu.`,
+          true
+        );
+        return;
       }
 
-      throw new Error(
-        "Waktu tunggu layar habis. Jika proses masih berjalan, hasil akan dikirim ke Gmail dan WhatsApp akun Anda."
-      );
-    }
+      paidConfirmBtn.disabled = true;
+      showQrisStatus("Memeriksa status pembayaran & hasil pembahasan...", true);
+
+      try {
+        const res = await fetch(`${BACKEND_STATUS_URL}?order_id=${encodeURIComponent(currentOrderId)}`);
+        const data = await res.json();
+        if (res.ok && data.status === "COMPLETED" && data.result_text) {
+          resultOutput.textContent = data.result_text;
+          resultSection.style.display = "block";
+          showQrisStatus("Pembahasan siap dibaca di bawah.", true);
+        } else {
+          showQrisStatus(
+            "Pembayaran atau pembahasan masih diproses. Jika proses lama, hasil dikirim ke Gmail & WA.",
+            true
+          );
+        }
+      } catch {
+        showQrisStatus("Belum bisa memeriksa status otomatis saat ini.", false);
+      } finally {
+        paidConfirmBtn.disabled = false;
+      }
+    });
 
     copyBtn.addEventListener("click", async () => {
       try {
@@ -977,7 +1149,7 @@
           copyBtn.textContent = "Salin Teks";
         }, 1500);
       } catch {
-        showStatus("Gagal menyalin otomatis.");
+        showQrisStatus("Gagal menyalin otomatis.");
       }
     });
   </script>
