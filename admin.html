@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatisfyNex Admin — Kelola Order QRIS Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-soft: #f3f1ec;
+      --ink: #141518;
+      --ink-muted: #5f636c;
+      --line: #e6e2da;
+      --line-strong: #cfc9bd;
+      --accent: #181a1f;
+      --accent-hover: #2d313a;
+      --gold: #9a7b3e;
+      --gold-soft: #f6f1e6;
+      --ok-bg: #eef7f1;
+      --ok-text: #1b5e36;
+      --warn-bg: #fdf5e6;
+      --warn-text: #8a5a00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(154, 123, 62, 0.06), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(24, 26, 31, 0.04), transparent 35%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .top-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+
+    .top-links a:hover {
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 4.5vw, 40px);
+      line-height: 1.1;
+      margin: 0 0 6px;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn,
+    .btn-sm {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-paid {
+      background: var(--ok-text);
+      color: #fff;
+      border-color: var(--ok-text);
+    }
+
+    .btn-danger {
+      color: #9b1c1c;
+      border-color: #e5b8b8;
+      background: #fffafa;
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 36px -24px rgba(20, 21, 24, 0.14);
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .order-id {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-paid {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .order-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .order-meta strong {
+      color: var(--ink);
+    }
+
+    .note-box {
+      background: #fcfbf9;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .thumbs img {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .answer-field {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      margin-bottom: 12px;
+      resize: vertical;
+    }
+
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 20;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">SatisfyNex Admin</span>
+      </a>
+      <div class="top-links">
+        <a href="index.html">Beranda</a>
+        <a href="app.html">Halaman Siswa</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="head-row">
+      <div>
+        <h1>Daftar Order QRIS Manual</h1>
+        <p class="sub">
+          Cocokkan mutasi QRIS di HP, lalu klik <strong>Tandai Lunas</strong> agar pembahasan lengkap terbuka untuk siswa.
+        </p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="filter-btn active" data-filter="ALL">Semua</button>
+      <button type="button" class="filter-btn" data-filter="MENUNGGU_BAYAR">Menunggu Bayar</button>
+      <button type="button" class="filter-btn" data-filter="LUNAS">Sudah Lunas</button>
+      <button type="button" id="refreshBtn" class="btn-sm">Muat Ulang</button>
+      <button type="button" id="clearAllBtn" class="btn-sm btn-danger">Hapus Semua Data Lokal</button>
+    </div>
+
+    <div id="ordersContainer"></div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ORDERS_STORAGE_KEY = "satisfynex_qris_orders";
+    const ordersContainer = document.getElementById("ordersContainer");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+    const toast = document.getElementById("toast");
+
+    let currentFilter = "ALL";
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function readOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function writeOrders(list) {
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderOrders() {
+      const all = readOrders();
+      const filtered =
+        currentFilter === "ALL"
+          ? all
+          : all.filter((o) => (o.payment_status || "MENUNGGU_BAYAR") === currentFilter);
+
+      ordersContainer.innerHTML = "";
+
+      if (!filtered.length) {
+        ordersContainer.innerHTML =
+          '<div class="empty-box">Belum ada data order pada filter ini. Order baru dari <code>app.html</code> akan tampil di sini.</div>';
+        return;
+      }
+
+      filtered.forEach((order) => {
+        const isPaid = order.payment_status === "LUNAS";
+        const card = document.createElement("article");
+        card.className = "order-card";
+
+        const top = document.createElement("div");
+        top.className = "order-top";
+
+        const idEl = document.createElement("div");
+        idEl.className = "order-id";
+        idEl.textContent = `${order.order_id} • ${order.mapel} (${order.jenjang})`;
+
+        const badge = document.createElement("span");
+        badge.className = isPaid ? "badge badge-paid" : "badge badge-pending";
+        badge.textContent = isPaid ? "LUNAS" : "MENUNGGU BAYAR";
+
+        top.appendChild(idEl);
+        top.appendChild(badge);
+
+        const meta = document.createElement("div");
+        meta.className = "order-meta";
+        const siswaNama = order.nama ? `${order.nama} (@${order.username})` : `@${order.username || "-"}`;
+        const kontak = [
+          order.gmail ? `Gmail: ${order.gmail}` : "",
+          order.no_hp ? `WA: ${order.no_hp}` : ""
+        ]
+          .filter(Boolean)
+          .join(" • ");
+
+        meta.innerHTML = `<strong>Siswa:</strong> ${siswaNama} &nbsp;|&nbsp; <strong>Kontak:</strong> ${kontak || "-"} &nbsp;|&nbsp; <strong>Foto:</strong> ${(order.images || []).length} lembar`;
+
+        const note = document.createElement("div");
+        note.className = "note-box";
+        note.textContent = order.catatan
+          ? `Catatan siswa:\n${order.catatan}`
+          : "Catatan siswa: (tidak ada catatan tambahan)";
+
+        const thumbs = document.createElement("div");
+        thumbs.className = "thumbs";
+        (order.images || []).forEach((imgData, idx) => {
+          const src = imgData.dataUrl || (imgData.base64 ? `data:${imgData.mime || "image/jpeg"};base64,${imgData.base64}` : "");
+          if (!src) return;
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = `${order.order_id} foto ${idx + 1}`;
+          thumbs.appendChild(img);
+        });
+
+        const answerArea = document.createElement("textarea");
+        answerArea.className = "answer-field";
+        answerArea.placeholder = "Tulis / tempel hasil pembahasan lengkap di sini sebelum ditandai lunas...";
+        answerArea.value = order.result_text || "";
+
+        const actions = document.createElement("div");
+        actions.className = "order-actions";
+
+        const markPaidBtn = document.createElement("button");
+        markPaidBtn.type = "button";
+        markPaidBtn.className = "btn-sm btn-paid";
+        markPaidBtn.textContent = isPaid ? "Simpan Pembahasan & Tetap Lunas" : "Tandai Lunas";
+        markPaidBtn.addEventListener("click", () => {
+          const list = readOrders().map((item) => {
+            if (item.order_id !== order.order_id) return item;
+            return {
+              ...item,
+              payment_status: "LUNAS",
+              status: "COMPLETED",
+              result_text: answerArea.value.trim() || item.result_text || ""
+            };
+          });
+          writeOrders(list);
+          showToast(`Order ${order.order_id} ditandai LUNAS`);
+          renderOrders();
+        });
+
+        const copyContactBtn = document.createElement("button");
+        copyContactBtn.type = "button";
+        copyContactBtn.className = "btn-sm";
+        copyContactBtn.textContent = "Salin Info Kirim Gmail/WA";
+        copyContactBtn.addEventListener("click", async () => {
+          const teks = [
+            `Kode Order: ${order.order_id}`,
+            `Siswa: ${siswaNama}`,
+            `Gmail: ${order.gmail || "-"}`,
+            `WhatsApp: ${order.no_hp || "-"}`,
+            `Mapel: ${order.mapel} (${order.jenjang})`,
+            `Pembahasan:\n${answerArea.value.trim() || "(Belum diisi)"}`
+          ].join("\n");
+          try {
+            await navigator.clipboard.writeText(teks);
+            showToast("Info order & pembahasan tersalin");
+          } catch {
+            showToast("Gagal menyalin teks");
+          }
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "btn-sm btn-danger";
+        deleteBtn.textContent = "Hapus Order";
+        deleteBtn.addEventListener("click", () => {
+          const next = readOrders().filter((item) => item.order_id !== order.order_id);
+          writeOrders(next);
+          showToast(`Order ${order.order_id} dihapus`);
+          renderOrders();
+        });
+
+        actions.appendChild(markPaidBtn);
+        actions.appendChild(copyContactBtn);
+        actions.appendChild(deleteBtn);
+
+        card.appendChild(top);
+        card.appendChild(meta);
+        card.appendChild(note);
+        if (thumbs.children.length) card.appendChild(thumbs);
+        card.appendChild(answerArea);
+        card.appendChild(actions);
+
+        ordersContainer.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderOrders();
+      });
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      renderOrders();
+      showToast("Daftar order diperbarui");
+    });
+
+    clearAllBtn.addEventListener("click", () => {
+      localStorage.removeItem(ORDERS_STORAGE_KEY);
+      renderOrders();
+      showToast("Semua data order lokal dihapus");
+    });
+
+    renderOrders();
+  </script>
+</body>
+</html>
