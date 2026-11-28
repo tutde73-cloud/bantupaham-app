@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatisfyNex Admin — Kelola Order &amp; Transfer BNI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>SatisfyNex Admin — Kelola Order &amp; Pembahasan</title>
   <style>
     :root {
-      --bg: #f8f7f4;
+      --bg: #f6f7f9;
       --surface: #ffffff;
-      --surface-soft: #f3f1ec;
-      --ink: #141518;
-      --ink-muted: #5f636c;
-      --line: #e6e2da;
-      --line-strong: #cfc9bd;
-      --accent: #181a1f;
-      --accent-hover: #2d313a;
-      --gold: #9a7b3e;
-      --gold-soft: #f6f1e6;
-      --ok-bg: #eef7f1;
-      --ok-text: #1b5e36;
-      --warn-bg: #fdf5e6;
-      --warn-text: #8a5a00;
+      --surface-soft: #f1f3f6;
+      --text: #111827;
+      --muted: #5b6472;
+      --line: #e2e6ec;
+      --accent: #111827;
+      --accent-hover: #27303f;
+      --success-bg: #ecfdf3;
+      --success-line: #a6f4c5;
+      --success-text: #067647;
+      --warn-bg: #fffbeb;
+      --warn-line: #fde68a;
+      --warn-text: #92400e;
+      --err-bg: #fef2f2;
+      --err-line: #fecaca;
+      --err-text: #b91c1c;
+      --radius: 14px;
     }
 
     * {
@@ -32,573 +32,776 @@
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(154, 123, 62, 0.06), transparent 38%),
-        radial-gradient(circle at 85% 10%, rgba(24, 26, 31, 0.04), transparent 35%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
 
     .topbar {
-      border-bottom: 1px solid var(--line);
-      background: rgba(248, 247, 244, 0.92);
-      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
       max-width: 920px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .brand-link {
-      display: inline-flex;
+    .brand {
+      display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
     }
 
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       background: var(--accent);
       color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 18px;
-    }
-
-    .brand-name {
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
       font-weight: 700;
-      font-size: 15px;
     }
 
-    .top-links {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .top-links a {
+    .nav-link {
       text-decoration: none;
-      color: var(--ink-muted);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
     }
 
-    .top-links a:hover {
-      color: var(--ink);
+    .nav-link.subtle {
+      color: var(--muted);
+      border-color: transparent;
+      background: transparent;
     }
 
     .container {
       max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
+      margin: 24px auto 64px;
+      padding: 0 18px;
+      display: grid;
+      gap: 18px;
     }
 
-    .head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 20px;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
     }
 
-    h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(30px, 4.5vw, 40px);
-      line-height: 1.1;
+    .card h1,
+    .card h2,
+    .card h3 {
       margin: 0 0 6px;
+      line-height: 1.3;
     }
 
-    .sub {
+    .card h1 {
+      font-size: 1.4rem;
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+    }
+
+    .lead {
       margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-muted);
+      color: var(--muted);
+      font-size: 0.93rem;
     }
 
     .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
       align-items: center;
-      margin-bottom: 18px;
     }
 
-    .filter-btn,
-    .btn-sm {
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
+    @media (max-width: 640px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="search"],
+    textarea {
+      width: 100%;
+      border: 1px solid #cfd6e0;
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
       font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input[type="search"]:focus,
+    textarea:focus {
+      outline: 2px solid #111827;
+      outline-offset: 1px;
+      border-color: #111827;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .filter-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .filter-btn.active {
+    .chip-btn.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
 
-    .btn-paid {
-      background: var(--ok-text);
-      color: #fff;
-      border-color: var(--ok-text);
+    .orders-list {
+      display: grid;
+      gap: 16px;
     }
 
-    .btn-danger {
-      color: #9b1c1c;
-      border-color: #e5b8b8;
-      background: #fffafa;
-    }
-
-    .order-card {
+    .order-item {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 14px 36px -24px rgba(20, 21, 24, 0.14);
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
     }
 
-    .order-top {
+    .order-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .order-id {
+    .order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 0.95rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
     }
 
-    .badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .order-time {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .badge-pending {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
       background: var(--warn-bg);
       color: var(--warn-text);
+      border: 1px solid var(--warn-line);
     }
 
     .badge-paid {
-      background: var(--ok-bg);
-      color: var(--ok-text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-line);
     }
 
-    .order-meta {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
-    .order-meta strong {
-      color: var(--ink);
-    }
-
-    .note-box {
-      background: #fcfbf9;
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      font-size: 0.9rem;
+      background: #fafbfc;
       border: 1px solid var(--line);
       border-radius: 12px;
+      padding: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: block;
+    }
+
+    .meta-val {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .notes-box {
+      background: #fafbfc;
+      border: 1px solid var(--line);
+      border-radius: 11px;
       padding: 12px 14px;
-      font-size: 13.5px;
-      margin-bottom: 12px;
+      font-size: 0.9rem;
       white-space: pre-wrap;
     }
 
-    .thumbs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+    .media-section h3 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
     }
 
-    .thumbs img {
-      width: 76px;
-      height: 76px;
-      object-fit: cover;
-      border-radius: 10px;
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .media-card {
       border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px;
       background: #fff;
-    }
-
-    .answer-field {
-      width: 100%;
-      min-height: 92px;
-      border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      font-family: inherit;
-      margin-bottom: 12px;
-      resize: vertical;
-    }
-
-    .order-actions {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
       gap: 8px;
     }
 
-    .empty-box {
-      background: var(--surface);
+    .media-preview {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 8px;
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--ink-muted);
-      font-size: 14px;
+      background: var(--surface-soft);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
+    .media-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #cfd6e0;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-download:hover {
+      background: #e5e9f0;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-paid {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
       background: var(--accent);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      display: none;
-      z-index: 20;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    .toast.show {
-      display: block;
+    .btn-paid:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-save {
+      padding: 11px 15px;
+      border-radius: 10px;
+      border: 1px solid #cfd6e0;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-save:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-pending {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-delete {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--err-line);
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .notice {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .notice.ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-line);
+      color: var(--success-text);
+    }
+
+    .notice.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+
+    .footer {
+      max-width: 920px;
+      margin: 0 auto 36px;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand-link">
-        <span class="brand-mark">S</span>
-        <span class="brand-name">SatisfyNex Admin</span>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">S</span>
+        <span>SatisfyNex Admin</span>
       </a>
-      <div class="top-links">
-        <a href="index.html">Beranda</a>
-        <a href="app.html">Halaman Siswa</a>
-      </div>
+      <nav class="nav-links">
+        <a class="nav-link subtle" href="index.html">Beranda</a>
+        <a class="nav-link" href="app.html">Halaman Siswa</a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="head-row">
-      <div>
-        <h1>Daftar Order &amp; Pembayaran</h1>
-        <p class="sub">
-          Cocokkan transfer masuk ke <strong>BNI 2081691431 (Ketut Gede Ariyasa)</strong>, lalu klik <strong>Tandai Lunas</strong> agar pembahasan lengkap terbuka untuk siswa.
-        </p>
+    <section class="card">
+      <h1>Panel Admin Order &amp; Pembahasan</h1>
+      <p class="lead">
+        Unduh foto soal dan bukti transfer <strong>Rp10.000</strong> (BNI <strong>2081691431</strong> a.n. <strong>Ketut Gede Ariyasa</strong>), tempel pembahasan soal, lalu tandai <strong>LUNAS</strong> (maksimal pengerjaan 3 jam oleh manusia asli, bukan AI).
+      </p>
+
+      <div class="toolbar">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Cari kode order (SN-...), mata pelajaran, atau catatan..."
+        />
+        <button type="button" id="refreshBtn" class="btn-save">Muat Ulang Data</button>
       </div>
-    </div>
 
-    <div class="toolbar">
-      <button type="button" class="filter-btn active" data-filter="ALL">Semua</button>
-      <button type="button" class="filter-btn" data-filter="MENUNGGU_BAYAR">Menunggu Bayar</button>
-      <button type="button" class="filter-btn" data-filter="LUNAS">Sudah Lunas</button>
-      <button type="button" id="refreshBtn" class="btn-sm">Muat Ulang</button>
-      <button type="button" id="clearAllBtn" class="btn-sm btn-danger">Hapus Data Lokal</button>
-    </div>
+      <div class="filter-row">
+        <button type="button" class="chip-btn active" data-filter="ALL">Semua</button>
+        <button type="button" class="chip-btn" data-filter="PENDING">Menunggu Konfirmasi</button>
+        <button type="button" class="chip-btn" data-filter="LUNAS">Lunas</button>
+      </div>
+    </section>
 
-    <div id="ordersContainer"></div>
+    <section id="ordersContainer" class="orders-list"></section>
   </main>
 
-  <div id="toast" class="toast"></div>
+  <footer class="footer">
+    <span>© 2026 SatisfyNex Admin • BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
+    <a href="app.html">Buka Halaman Siswa</a>
+  </footer>
 
   <script>
-    // Isi URL endpoint serverless/backend saat sudah dideploy; biarkan kosong untuk fallback localStorage
-    const BACKEND_ORDERS_URL = "";
-    const BACKEND_UPDATE_ORDER_URL = "";
-    const ORDERS_STORAGE_KEY = "satisfynex_qris_orders";
+    const STORAGE_KEY = "satisfynex_orders_v1";
 
-    const ordersContainer = document.getElementById("ordersContainer");
+    const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
-    const clearAllBtn = document.getElementById("clearAllBtn");
-    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-    const toast = document.getElementById("toast");
+    const filterButtons = Array.from(document.querySelectorAll(".chip-btn"));
+    const ordersContainer = document.getElementById("ordersContainer");
 
-    let currentFilter = "ALL";
-    let ordersCache = [];
+    let activeFilter = "ALL";
+    let searchQuery = "";
+    const feedbackByOrder = {};
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-
-    function readLocalOrders() {
+    function loadOrders() {
       try {
-        return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
-      } catch {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
         return [];
       }
     }
 
-    function writeLocalOrders(list) {
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+    function saveOrders(orders) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
     }
 
-    async function loadOrders() {
-      if (!BACKEND_ORDERS_URL) {
-        ordersCache = readLocalOrders();
-        renderOrders();
-        return;
-      }
-
-      try {
-        const res = await fetch(BACKEND_ORDERS_URL);
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || "Gagal memuat order dari server.");
-        }
-        ordersCache = Array.isArray(data.orders) ? data.orders : [];
-        renderOrders();
-      } catch (err) {
-        showToast(err.message || "Gagal memuat dari server, memakai data lokal.");
-        ordersCache = readLocalOrders();
-        renderOrders();
-      }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    async function updateOrderStatus(orderId, paymentStatus, resultText) {
-      if (!BACKEND_UPDATE_ORDER_URL) {
-        const updated = readLocalOrders().map((item) => {
-          if (item.order_id !== orderId) return item;
-          return {
-            ...item,
-            payment_status: paymentStatus,
-            status: paymentStatus === "LUNAS" ? "COMPLETED" : "MENUNGGU_BAYAR",
-            result_text: resultText
-          };
-        });
-        writeLocalOrders(updated);
-        ordersCache = updated;
-        renderOrders();
-        return true;
-      }
-
-      const res = await fetch(BACKEND_UPDATE_ORDER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          order_id: orderId,
-          payment_status: paymentStatus,
-          result_text: resultText
-        })
+    function formatDate(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Gagal memperbarui status order.");
+    }
+
+    function sanitizeFilename(name, fallback) {
+      const clean = String(name || fallback || "gambar.jpg").replace(/[^a-zA-Z0-9._-]/g, "_");
+      return clean || fallback || "gambar.jpg";
+    }
+
+    function renderMediaCards(items, prefixLabel, orderCode) {
+      if (!Array.isArray(items) || !items.length) {
+        return `<div class="notice warn">Tidak ada file pada bagian ini.</div>`;
       }
 
-      await loadOrders();
-      return true;
+      return `
+        <div class="media-grid">
+          ${items
+            .map((file, idx) => {
+              const safeName = sanitizeFilename(
+                file.name,
+                `${orderCode}-${prefixLabel}-${idx + 1}.jpg`
+              );
+              const downloadName = `${orderCode}-${safeName}`;
+              return `
+                <div class="media-card">
+                  <img class="media-preview" src="${escapeHtml(file.dataUrl)}" alt="${escapeHtml(file.name)}" />
+                  <div class="media-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                  <a
+                    class="btn-download"
+                    href="${escapeHtml(file.dataUrl)}"
+                    download="${escapeHtml(downloadName)}"
+                  >
+                    Download ${prefixLabel} ${idx + 1}
+                  </a>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
     }
 
     function renderOrders() {
-      const filtered =
-        currentFilter === "ALL"
-          ? ordersCache
-          : ordersCache.filter((o) => (o.payment_status || "MENUNGGU_BAYAR") === currentFilter);
+      const orders = loadOrders();
+      const q = searchQuery.trim().toLowerCase();
 
-      ordersContainer.innerHTML = "";
+      const filtered = orders.filter((order) => {
+        const statusUpper = String(order.status || "PENDING").toUpperCase();
+        if (activeFilter !== "ALL" && statusUpper !== activeFilter) {
+          return false;
+        }
+        if (!q) return true;
+        const hay = [
+          order.order_code,
+          order.subject,
+          order.level,
+          order.notes,
+          statusUpper
+        ]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
 
       if (!filtered.length) {
-        ordersContainer.innerHTML =
-          '<div class="empty-box">Belum ada data order pada filter ini. Order baru dari <code>app.html</code> akan tampil di sini.</div>';
+        ordersContainer.innerHTML = `
+          <div class="card empty-state">
+            <h2>Belum Ada Order yang Cocok</h2>
+            <p class="lead">Order baru yang dikirim siswa lewat <strong>app.html</strong> di perangkat ini akan muncul di sini.</p>
+          </div>
+        `;
         return;
       }
 
-      filtered.forEach((order) => {
-        const isPaid = order.payment_status === "LUNAS";
-        const card = document.createElement("article");
-        card.className = "order-card";
+      ordersContainer.innerHTML = filtered
+        .map((order) => {
+          const code = order.order_code || "";
+          const isPaid = String(order.status || "").toUpperCase() === "LUNAS";
+          const proofList = order.proof_image ? [order.proof_image] : [];
+          const questionList = Array.isArray(order.question_images) ? order.question_images : [];
+          const fb = feedbackByOrder[code];
 
-        const top = document.createElement("div");
-        top.className = "order-top";
+          return `
+            <article class="order-item" data-order-code="${escapeHtml(code)}">
+              <div class="order-head">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <span class="order-code">${escapeHtml(code)}</span>
+                  <span class="${isPaid ? "badge-paid" : "badge-pending"}">
+                    ${isPaid ? "LUNAS" : "MENUNGGU KONFIRMASI"}
+                  </span>
+                </div>
+                <span class="order-time">${escapeHtml(formatDate(order.created_at))}</span>
+              </div>
 
-        const idEl = document.createElement("div");
-        idEl.className = "order-id";
-        idEl.textContent = `${order.order_id} • ${order.mapel} (${order.jenjang})`;
+              <div class="meta-grid">
+                <div>
+                  <span class="meta-label">Mata Pelajaran &amp; Jenjang</span>
+                  <span class="meta-val">${escapeHtml(order.subject)} (${escapeHtml(order.level)})</span>
+                </div>
+                <div>
+                  <span class="meta-label">Biaya &amp; Rekening Tujuan</span>
+                  <span class="meta-val">Rp${Number(order.price || 10000).toLocaleString("id-ID")} • BNI 2081691431 (Ketut Gede Ariyasa)</span>
+                </div>
+              </div>
 
-        const badge = document.createElement("span");
-        badge.className = isPaid ? "badge badge-paid" : "badge badge-pending";
-        badge.textContent = isPaid ? "LUNAS" : "MENUNGGU_BAYAR";
+              <div>
+                <span class="meta-label" style="margin-bottom:6px;">Catatan Siswa</span>
+                <div class="notes-box">${
+                  order.notes && order.notes.trim()
+                    ? escapeHtml(order.notes.trim())
+                    : "Tidak ada catatan tambahan."
+                }</div>
+              </div>
 
-        top.appendChild(idEl);
-        top.appendChild(badge);
+              <div class="media-section">
+                <h3>Bukti Transfer Siswa (1 Foto)</h3>
+                ${renderMediaCards(proofList, "Bukti", code)}
+              </div>
 
-        const meta = document.createElement("div");
-        meta.className = "order-meta";
-        const siswaNama = order.nama ? `${order.nama} (@${order.username})` : `@${order.username || "-"}`;
-        const kontak = [
-          order.gmail ? `Gmail: ${order.gmail}` : "",
-          order.no_hp ? `WA: ${order.no_hp}` : ""
-        ]
-          .filter(Boolean)
-          .join(" • ");
-        const fotoTotal = typeof order.photo_count === "number"
-          ? order.photo_count
-          : (order.images || order.images_json || []).length;
+              <div class="media-section">
+                <h3>Foto Lembar Soal Siswa (${questionList.length} Foto)</h3>
+                ${renderMediaCards(questionList, "Soal", code)}
+              </div>
 
-        meta.innerHTML = `<strong>Siswa:</strong> ${siswaNama} &nbsp;|&nbsp; <strong>Kontak:</strong> ${kontak || "-"} &nbsp;|&nbsp; <strong>Foto:</strong> ${fotoTotal} lembar`;
+              <div>
+                <label class="meta-label" style="font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:6px;" for="res-${escapeHtml(code)}">
+                  Pembahasan Lengkap (Akan Tampil di Web Setelah LUNAS)
+                </label>
+                <textarea
+                  id="res-${escapeHtml(code)}"
+                  placeholder="Tempelkan langkah penyelesaian dan jawaban soal di sini..."
+                >${escapeHtml(order.result_text || "")}</textarea>
+              </div>
 
-        const note = document.createElement("div");
-        note.className = "note-box";
-        note.textContent = order.catatan
-          ? `Catatan siswa:\n${order.catatan}`
-          : "Catatan siswa: (tidak ada catatan tambahan)";
+              <div class="actions-row">
+                <button type="button" class="btn-paid" data-action="mark-paid" data-code="${escapeHtml(code)}">
+                  Simpan &amp; Tandai LUNAS
+                </button>
+                <button type="button" class="btn-save" data-action="save-only" data-code="${escapeHtml(code)}">
+                  Simpan Pembahasan Saja
+                </button>
+                ${
+                  isPaid
+                    ? `<button type="button" class="btn-pending" data-action="mark-pending" data-code="${escapeHtml(code)}">Kembalikan ke Pending</button>`
+                    : ""
+                }
+                <button type="button" class="btn-delete" data-action="delete-order" data-code="${escapeHtml(code)}">
+                  Hapus Order
+                </button>
+              </div>
 
-        const thumbs = document.createElement("div");
-        thumbs.className = "thumbs";
-        const imgs = Array.isArray(order.images)
-          ? order.images
-          : Array.isArray(order.images_json)
-            ? order.images_json
-            : [];
+              ${
+                fb
+                  ? `<div class="notice ${escapeHtml(fb.type)}">${escapeHtml(fb.message)}</div>`
+                  : ""
+              }
+            </article>
+          `;
+        })
+        .join("");
 
-        imgs.forEach((imgData, idx) => {
-          const src =
-            imgData.dataUrl ||
-            (imgData.base64
-              ? `data:${imgData.mime || "image/jpeg"};base64,${imgData.base64}`
-              : "");
-          if (!src) return;
-          const img = document.createElement("img");
-          img.src = src;
-          img.alt = `${order.order_id} foto ${idx + 1}`;
-          thumbs.appendChild(img);
-        });
+      bindOrderEvents();
+    }
 
-        const answerArea = document.createElement("textarea");
-        answerArea.className = "answer-field";
-        answerArea.placeholder = "Tulis / tempel hasil pembahasan lengkap di sini sebelum ditandai lunas...";
-        answerArea.value = order.result_text || "";
+    function updateOrder(orderCode, updater) {
+      const orders = loadOrders();
+      const idx = orders.findIndex((item) => item.order_code === orderCode);
+      if (idx === -1) return false;
+      updater(orders[idx], orders, idx);
+      saveOrders(orders);
+      return true;
+    }
 
-        const actions = document.createElement("div");
-        actions.className = "order-actions";
+    function bindOrderEvents() {
+      ordersContainer.querySelectorAll("[data-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.getAttribute("data-action");
+          const code = btn.getAttribute("data-code");
+          const textarea = document.getElementById(`res-${code}`);
+          const textVal = textarea ? textarea.value : "";
 
-        const markPaidBtn = document.createElement("button");
-        markPaidBtn.type = "button";
-        markPaidBtn.className = "btn-sm btn-paid";
-        markPaidBtn.textContent = isPaid ? "Simpan Pembahasan & Tetap Lunas" : "Tandai Lunas";
-        markPaidBtn.addEventListener("click", async () => {
-          markPaidBtn.disabled = true;
-          try {
-            await updateOrderStatus(
-              order.order_id,
-              "LUNAS",
-              answerArea.value.trim() || order.result_text || ""
-            );
-            showToast(`Order ${order.order_id} ditandai LUNAS`);
-          } catch (err) {
-            showToast(err.message || "Gagal memperbarui order");
-          } finally {
-            markPaidBtn.disabled = false;
-          }
-        });
-
-        const copyContactBtn = document.createElement("button");
-        copyContactBtn.type = "button";
-        copyContactBtn.className = "btn-sm";
-        copyContactBtn.textContent = "Salin Info Kirim Gmail/WA";
-        copyContactBtn.addEventListener("click", async () => {
-          const teks = [
-            `Kode Order: ${order.order_id}`,
-            `Siswa: ${siswaNama}`,
-            `Gmail: ${order.gmail || "-"}`,
-            `WhatsApp: ${order.no_hp || "-"}`,
-            `Mapel: ${order.mapel} (${order.jenjang})`,
-            `Pembahasan:\n${answerArea.value.trim() || "(Belum diisi)"}`
-          ].join("\n");
-          try {
-            await navigator.clipboard.writeText(teks);
-            showToast("Info order & pembahasan tersalin");
-          } catch {
-            showToast("Gagal menyalin teks");
-          }
-        });
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.type = "button";
-        deleteBtn.className = "btn-sm btn-danger";
-        deleteBtn.textContent = "Hapus Lokal";
-        deleteBtn.addEventListener("click", () => {
-          const next = readLocalOrders().filter((item) => item.order_id !== order.order_id);
-          writeLocalOrders(next);
-          if (!BACKEND_ORDERS_URL) {
-            ordersCache = next;
+          if (action === "mark-paid") {
+            const ok = updateOrder(code, (ord) => {
+              ord.result_text = textVal;
+              ord.status = "LUNAS";
+              ord.paid_at = new Date().toISOString();
+            });
+            if (ok) {
+              feedbackByOrder[code] = {
+                type: "ok",
+                message: `Order ${code} disimpan dan ditandai LUNAS. Pembahasan sekarang tampil di halaman siswa.`
+              };
+              renderOrders();
+            }
+          } else if (action === "save-only") {
+            const ok = updateOrder(code, (ord) => {
+              ord.result_text = textVal;
+              ord.updated_at = new Date().toISOString();
+            });
+            if (ok) {
+              feedbackByOrder[code] = {
+                type: "ok",
+                message: `Pembahasan untuk order ${code} tersimpan.`
+              };
+              renderOrders();
+            }
+          } else if (action === "mark-pending") {
+            const ok = updateOrder(code, (ord) => {
+              ord.result_text = textVal;
+              ord.status = "PENDING";
+            });
+            if (ok) {
+              feedbackByOrder[code] = {
+                type: "warn",
+                message: `Status order ${code} dikembalikan ke PENDING.`
+              };
+              renderOrders();
+            }
+          } else if (action === "delete-order") {
+            const orders = loadOrders().filter((item) => item.order_code !== code);
+            saveOrders(orders);
+            delete feedbackByOrder[code];
             renderOrders();
           }
-          showToast(`Order ${order.order_id} dihapus dari lokal`);
         });
-
-        actions.appendChild(markPaidBtn);
-        actions.appendChild(copyContactBtn);
-        actions.appendChild(deleteBtn);
-
-        card.appendChild(top);
-        card.appendChild(meta);
-        card.appendChild(note);
-        if (thumbs.children.length) card.appendChild(thumbs);
-        card.appendChild(answerArea);
-        card.appendChild(actions);
-
-        ordersContainer.appendChild(card);
       });
     }
 
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value || "";
+      renderOrders();
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      renderOrders();
+    });
+
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
+        activeFilter = btn.getAttribute("data-filter") || "ALL";
+        filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
         renderOrders();
       });
     });
 
-    refreshBtn.addEventListener("click", async () => {
-      await loadOrders();
-      showToast("Daftar order diperbarui");
-    });
-
-    clearAllBtn.addEventListener("click", () => {
-      localStorage.removeItem(ORDERS_STORAGE_KEY);
-      if (!BACKEND_ORDERS_URL) {
-        ordersCache = [];
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY) {
         renderOrders();
       }
-      showToast("Data order lokal dihapus");
     });
 
-    loadOrders();
+    renderOrders();
   </script>
 </body>
 </html>
