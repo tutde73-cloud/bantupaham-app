@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatisfyNex — Jasa Pembahasan PR &amp; Tugas Sekolah SMP/SMA (Rp10.000, Maks. 3 Jam)</title>
+  <title>SatisfyNex — Pembahasan PR &amp; Tugas Sekolah SMP/SMA</title>
   <meta
     name="description"
-    content="SatisfyNex membantu pembahasan PR dan tugas sekolah SMP & SMA per 1 mata pelajaran. Biaya Rp10.000, dikerjakan manusia asli (bukan AI) maksimal 3 jam, hasil terbuka di web setelah LUNAS."
+    content="Kirim foto soal PR SMP/SMA per 1 mata pelajaran di SatisfyNex. Biaya Rp10.000, pembahasan manusia asli, hasil terbuka di web setelah LUNAS."
   />
   <meta
     name="keywords"
-    content="SatisfyNex, pembahasan PR sekolah, bantuan tugas SMP SMA, pembahasan soal matematika fisika kimia, jasa pembahasan PR murah, bimbingan belajar online"
+    content="SatisfyNex, pembahasan PR sekolah, bantuan tugas SMP SMA, pembahasan soal matematika fisika kimia, bimbingan belajar online"
   />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="SatisfyNex" />
@@ -23,7 +23,7 @@
   <meta property="og:title" content="SatisfyNex — Pembahasan PR &amp; Tugas Sekolah SMP/SMA" />
   <meta
     property="og:description"
-    content="Biaya Rp10.000 per order (1 mata pelajaran). Maksimal pengerjaan 3 jam oleh manusia asli, bukan AI. Hasil terbuka langsung di web setelah LUNAS."
+    content="Kirim foto soal per 1 mata pelajaran dengan biaya Rp10.000. Hasil tampil langsung di web setelah pembayaran LUNAS."
   />
   <meta property="og:url" content="https://satisfynex.com/" />
 
@@ -32,7 +32,7 @@
   <meta name="twitter:title" content="SatisfyNex — Pembahasan PR &amp; Tugas Sekolah SMP/SMA" />
   <meta
     name="twitter:description"
-    content="Biaya Rp10.000 per order (1 mata pelajaran), maks. 3 jam oleh manusia asli (bukan AI), hasil tampil di web setelah LUNAS."
+    content="Kirim foto soal SMP/SMA per 1 mata pelajaran, biaya Rp10.000, hasil tampil di web setelah LUNAS."
   />
 
   <!-- Structured Data (JSON-LD) untuk SEO -->
@@ -69,7 +69,7 @@
             "@type": "Offer",
             "price": "10000",
             "priceCurrency": "IDR",
-            "description": "Biaya per order untuk 1 mata pelajaran SMP/SMA, maksimal pengerjaan 3 jam oleh manusia asli (bukan AI)."
+            "description": "Biaya per order untuk 1 mata pelajaran SMP/SMA, maksimal 3 jam dikerjakan manusia asli."
           }
         },
         {
@@ -81,15 +81,15 @@
               "name": "Berapa biaya per order di SatisfyNex?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Biayanya Rp10.000 per order untuk 1 mata pelajaran. Jika ada mata pelajaran lain, silakan buat order terpisah."
+                "text": "Biayanya Rp10.000 per order untuk 1 mata pelajaran. Mata pelajaran berbeda dibuatkan order terpisah."
               }
             },
             {
               "@type": "Question",
-              "name": "Transfer ke rekening mana dan berapa lama pengerjaannya?",
+              "name": "Transfer ke rekening mana dan berapa lama prosesnya?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Transfer Rp10.000 ke BNI 2081691431 a.n. Ketut Gede Ariyasa dan unggah bukti transfernya. Maksimal pengerjaan 3 jam karena dikerjakan oleh manusia asli, bukan AI."
+                "text": "Transfer Rp10.000 ke BNI 2081691431 a.n. Ketut Gede Ariyasa lalu unggah bukti transfernya. Estimasi maksimal 3 jam dikerjakan manusia asli (bukan AI)."
               }
             },
             {
@@ -97,7 +97,7 @@
               "name": "Kapan hasil pembahasan bisa dibuka?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Hasil pembahasan hanya muncul di halaman web setelah admin memverifikasi pembayaran dan menandai order menjadi LUNAS."
+                "text": "Pembahasan terbuka langsung di halaman web setelah status order diubah menjadi LUNAS oleh admin."
               }
             }
           ]
@@ -108,15 +108,20 @@
 
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #eef2f7;
       --surface: #ffffff;
-      --surface-soft: #f1f3f6;
-      --text: #111827;
-      --muted: #5b6472;
-      --line: #e2e6ec;
-      --accent: #111827;
-      --accent-hover: #27303f;
-      --radius: 16px;
+      --surface-tint: #f8fafc;
+      --text: #0f172a;
+      --muted: #526071;
+      --line: #dbe2ec;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --radius: 18px;
     }
 
     * {
@@ -130,7 +135,10 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top left, rgba(79, 70, 229, 0.09), transparent 42%),
+        radial-gradient(circle at top right, rgba(5, 150, 105, 0.08), transparent 38%),
+        var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
@@ -139,8 +147,8 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -164,15 +172,15 @@
     }
 
     .site-brand__mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent);
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       flex-shrink: 0;
     }
 
@@ -184,7 +192,7 @@
 
     .site-brand__name {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
     }
 
     .site-brand__tag {
@@ -196,7 +204,7 @@
     .site-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -205,11 +213,13 @@
       color: var(--muted);
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 6px 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
     }
 
     .site-nav__link:hover {
-      color: var(--text);
+      color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .container {
@@ -225,32 +235,39 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 26px;
-      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
     }
 
     .hero {
       text-align: center;
-      padding: 34px 24px;
+      padding: 36px 24px;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
     }
 
     .pill {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.84rem;
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      color: var(--primary-dark);
+      font-size: 0.83rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      margin: 0 auto 22px;
-      max-width: 760px;
-      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      margin: 0 auto 24px;
+      max-width: 740px;
+      font-size: clamp(1.7rem, 3.8vw, 2.4rem);
       line-height: 1.22;
       letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      color: var(--primary);
     }
 
     .hero-actions {
@@ -262,11 +279,11 @@
 
     .btn-primary {
       text-decoration: none;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
-      padding: 12px 22px;
+      padding: 13px 22px;
       border-radius: 12px;
       border: none;
       cursor: pointer;
@@ -275,10 +292,11 @@
       justify-content: center;
       position: relative;
       z-index: 2;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
+      filter: brightness(1.05);
     }
 
     .btn-outline {
@@ -287,9 +305,9 @@
       color: var(--text);
       font-weight: 600;
       font-size: 0.95rem;
-      padding: 12px 18px;
+      padding: 13px 18px;
       border-radius: 12px;
-      border: 1px solid #cfd6e0;
+      border: 1px solid #cbd5e1;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -299,11 +317,12 @@
     }
 
     .btn-outline:hover {
-      background: var(--surface-soft);
+      background: var(--surface-tint);
+      border-color: #94a3b8;
     }
 
     .stats-grid {
-      margin-top: 24px;
+      margin-top: 26px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
@@ -318,9 +337,23 @@
 
     .stat-box {
       padding: 16px 14px;
-      border-radius: 13px;
-      background: #fafbfc;
+      border-radius: 14px;
       border: 1px solid var(--line);
+    }
+
+    .stat-box--indigo {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+    }
+
+    .stat-box--emerald {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+    }
+
+    .stat-box--amber {
+      background: var(--amber-soft);
+      border-color: #fde68a;
     }
 
     .stat-num {
@@ -340,7 +373,7 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--primary);
       margin-bottom: 6px;
     }
 
@@ -370,9 +403,18 @@
 
     .feature-box {
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
       padding: 18px;
-      background: #fff;
+      background: var(--surface-tint);
+    }
+
+    .feature-box:nth-child(2) {
+      border-top-color: var(--emerald);
+    }
+
+    .feature-box:nth-child(3) {
+      border-top-color: var(--amber);
     }
 
     .feature-box h3 {
@@ -393,9 +435,9 @@
 
     .faq-item {
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 15px 16px;
-      background: #fafbfc;
+      background: var(--surface-tint);
     }
 
     .faq-q {
@@ -408,6 +450,50 @@
       margin: 0;
       color: var(--muted);
       font-size: 0.91rem;
+    }
+
+    .testimonial-banner {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      display: grid;
+      gap: 10px;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .quote-author {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .site-footer {
@@ -469,7 +555,7 @@
     }
 
     .site-footer__list a:hover {
-      color: var(--text);
+      color: var(--primary);
     }
 
     .site-footer__bottom {
@@ -497,8 +583,9 @@
       </a>
 
       <nav class="site-nav" aria-label="Navigasi Utama">
-        <a class="site-nav__link" href="#keunggulan">Keunggulan</a>
-        <a class="site-nav__link" href="#tanya-jawab">Tanya Jawab</a>
+        <a class="site-nav__link" href="#keunggulan">Alur</a>
+        <a class="site-nav__link" href="#tanya-jawab">FAQ</a>
+        <a class="site-nav__link" href="#testimoni">Testimoni</a>
         <a class="site-nav__link" href="admin.html">Admin</a>
       </nav>
     </div>
@@ -506,82 +593,103 @@
 
   <main class="container">
     <section class="card hero">
-      <div class="pill">SatisfyNex • Pembahasan PR &amp; Tugas SMP/SMA</div>
-      <h1>Pembahasan PR &amp; Tugas Sekolah SMP/SMA</h1>
+      <div class="pill">SatisfyNex • SMP &amp; SMA</div>
+      <h1>Kirim PR Kamu Sekarang &amp; <span>Pahami Langkahnya</span> Sebelum Besok</h1>
 
       <div class="hero-actions">
-        <a class="btn-primary" href="app.html">Buka Halaman Kirim Soal →</a>
-        <a class="btn-outline" href="#tanya-jawab">Lihat Biaya &amp; Aturan</a>
+        <a class="btn-primary" href="app.html">Kirim Soal Sekarang →</a>
+        <a class="btn-outline" href="#tanya-jawab">Cek Biaya &amp; Aturan</a>
       </div>
 
       <div class="stats-grid">
-        <div class="stat-box">
+        <div class="stat-box stat-box--indigo">
           <div class="stat-num">Rp10.000</div>
-          <div class="stat-desc">Biaya per order untuk 1 mata pelajaran</div>
+          <div class="stat-desc">Per order (1 mata pelajaran)</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box stat-box--emerald">
           <div class="stat-num">Maks. 3 Jam</div>
-          <div class="stat-desc">Dikerjakan oleh manusia asli, bukan AI</div>
+          <div class="stat-desc">Ditulis manusia asli, bukan AI</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">SMP &amp; SMA</div>
-          <div class="stat-desc">Hasil tampil langsung di web setelah LUNAS</div>
+        <div class="stat-box stat-box--amber">
+          <div class="stat-num">Status LUNAS</div>
+          <div class="stat-desc">Jawaban tampil di web setelah verifikasi</div>
         </div>
       </div>
     </section>
 
     <section id="keunggulan" class="card">
-      <div class="section-eyebrow">Keunggulan &amp; Alur Kerja</div>
-      <h2 class="section-title">Jasa Pembahasan PR Sekolah yang Transparan &amp; Terstruktur</h2>
-      <p class="section-lead">
-        Dirancang untuk siswa SMP/MTs dan SMA/MA/SMK agar dapat mengunggah foto soal, melampirkan bukti transfer Rp10.000, dan membaca pembahasan langkah demi langkah langsung di web.
-      </p>
+      <div class="section-eyebrow">Cara Kerja</div>
+      <h2 class="section-title">Dari Foto Soal ke Pembahasan Lengkap</h2>
+      <p class="section-lead">Tiga langkah sederhana agar tugas sekolahmu lebih mudah dipahami.</p>
 
       <div class="three-grid">
         <div class="feature-box">
-          <h3>1. Upload Soal &amp; Bukti Transfer</h3>
+          <h3>1. Kirim Soal &amp; Bukti Bayar</h3>
           <p>
-            Pilih <strong>1 mata pelajaran</strong>, unggah foto soal (maks. 5 foto), transfer <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, lalu lampirkan foto bukti transfer.
+            Unggah foto soal (maks. 5 gambar) untuk satu mapel, lalu transfer ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong> dan lampirkan struknya.
           </p>
         </div>
         <div class="feature-box">
-          <h3>2. Dikerjakan Manusia Asli (Maks. 3 Jam)</h3>
+          <h3>2. Penyusunan Pembahasan</h3>
           <p>
-            Tugas diperiksa dan disusun pembahasannya oleh <strong>manusia asli, bukan AI</strong>, dengan estimasi penyelesaian maksimal <strong>3 jam</strong> setelah order dan bukti transfer masuk.
+            Soal dikerjakan langsung oleh manusia asli sehingga penjelasannya menyesuaikan konteks soal sekolah.
           </p>
         </div>
         <div class="feature-box">
-          <h3>3. Hasil Terbuka di Web Setelah LUNAS</h3>
+          <h3>3. Akses Hasil di Web</h3>
           <p>
-            Selama status belum ditandai <strong>LUNAS</strong> oleh admin, bagian hasil tidak tampil. Begitu berstatus <strong>LUNAS</strong>, pembahasan lengkap langsung bisa dibaca dan disalin di web.
+            Setelah admin menandai order sebagai <strong>LUNAS</strong>, isi pembahasan langsung terbuka dan siap dibaca di halaman web.
           </p>
         </div>
       </div>
     </section>
 
     <section id="tanya-jawab" class="card">
-      <div class="section-eyebrow">Tanya Jawab (FAQ)</div>
-      <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
-      <p class="section-lead">Informasi singkat mengenai tarif, rekening pembayaran, estimasi waktu, dan akses hasil pembahasan.</p>
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Pertanyaan Umum</h2>
+      <p class="section-lead">Jawaban ringkas sebelum kamu mengirim soal.</p>
 
       <div class="faq-list">
         <div class="faq-item">
-          <div class="faq-q">Berapa biaya per order di SatisfyNex?</div>
+          <div class="faq-q">Apakah satu order bisa untuk beberapa mata pelajaran?</div>
           <p class="faq-a">
-            Biayanya <strong>Rp10.000 per order</strong> untuk <strong>1 mata pelajaran</strong>. Jika ada mata pelajaran lain, silakan buat order terpisah.
+            Tidak, satu order berlaku untuk <strong>1 mata pelajaran</strong>. Untuk mapel lain, silakan buat pengiriman terpisah.
           </p>
         </div>
         <div class="faq-item">
-          <div class="faq-q">Transfer ke rekening mana dan berapa lama pengerjaannya?</div>
+          <div class="faq-q">Bagaimana alur pembayaran dan estimasi waktunya?</div>
           <p class="faq-a">
-            Transfer <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong> dan unggah bukti transfernya. Maksimal pengerjaan <strong>3 jam</strong> karena tugas dikerjakan oleh <strong>manusia asli, bukan AI</strong>.
+            Kirim bukti transfer <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>. Pengerjaan paling lama <strong>3 jam</strong> sejak diterima dan diverifikasi.
           </p>
         </div>
         <div class="faq-item">
-          <div class="faq-q">Kapan hasil pembahasan bisa dibuka?</div>
+          <div class="faq-q">Mengapa pembahasan belum muncul saat baru dikirim?</div>
           <p class="faq-a">
-            Hasil pembahasan hanya muncul di halaman web setelah admin memverifikasi pembayaran dan menandai order menjadi <strong>LUNAS</strong>.
+            Hasil baru ditampilkan di web setelah status pembayaran diverifikasi menjadi <strong>LUNAS</strong>.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimoni" class="card">
+      <div class="section-eyebrow">Testimoni Siswa</div>
+      <h2 class="section-title">Dipercaya Pelajar di Berbagai Sekolah</h2>
+      <div class="testimonial-banner">
+        Ribuan siswa telah terbantu memahami tugas mereka di sekolah lewat pembahasan yang runtut dan mudah diikuti.
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="quote-card">
+          <p class="quote-text">“Langkah hitungan Matematika-nya jelas tahap demi tahap, jadi saya ngerti cara ngerjain tipe soal serupa.”</p>
+          <div class="quote-author">Raka — Kelas 8 SMP</div>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">“Sangat membantu pas PR Fisika numpuk malam hari. Penjelasannya gampang dipahami.”</p>
+          <div class="quote-author">Nadia — Kelas 11 SMA</div>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">“Biayanya terjangkau buat kantong pelajar dan pembahasannya enak dibaca langsung di web.”</p>
+          <div class="quote-author">Bagas — Kelas 10 SMK</div>
         </div>
       </div>
     </section>
@@ -596,32 +704,32 @@
             <span class="site-brand__name">SatisfyNex</span>
           </a>
           <p class="site-footer__desc">
-            Layanan pembahasan PR dan tugas sekolah tingkat SMP/MTs &amp; SMA/MA/SMK per 1 mata pelajaran. Biaya <strong>Rp10.000</strong> per order, transfer ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, maksimal pengerjaan <strong>3 jam</strong> oleh <strong>manusia asli (bukan AI)</strong>, dan hasil tampil langsung di web setelah status <strong>LUNAS</strong>.
+            Pembahasan PR &amp; tugas SMP/SMA per 1 mapel. Transfer <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, hasil terbuka di web setelah <strong>LUNAS</strong>.
           </p>
         </div>
 
         <div class="site-footer__col">
-          <div class="site-footer__heading">Halaman</div>
+          <div class="site-footer__heading">Navigasi</div>
           <ul class="site-footer__list">
             <li><a href="index.html">Beranda</a></li>
-            <li><a href="app.html">Kirim Soal &amp; Bukti Transfer</a></li>
+            <li><a href="app.html">Halaman Kirim Soal</a></li>
             <li><a href="admin.html">Panel Admin</a></li>
           </ul>
         </div>
 
         <div class="site-footer__col">
-          <div class="site-footer__heading">Ketentuan Singkat</div>
+          <div class="site-footer__heading">Ringkasan Layanan</div>
           <ul class="site-footer__list">
             <li>1 Order = 1 Mata Pelajaran</li>
-            <li>Tarif: Rp10.000 / Order</li>
-            <li>Maksimal 3 Jam (Manusia Asli, Bukan AI)</li>
+            <li>Biaya Rp10.000 / Order</li>
+            <li>Maksimal 3 Jam (Manusia Asli)</li>
           </ul>
         </div>
       </div>
 
       <div class="site-footer__bottom">
-        <span>© 2026 SatisfyNex (satisfynex.com). Seluruh hak cipta dilindungi.</span>
-        <span>Pembayaran manual BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
+        <span>© 2026 SatisfyNex (satisfynex.com)</span>
+        <span>BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
       </div>
     </div>
   </footer>
