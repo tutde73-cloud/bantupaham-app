@@ -3,23 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatisfyNex — Bantu Pahami Pelajaran &amp; Langkah Soal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>SatisfyNex — Jasa Pembahasan PR &amp; Tugas Sekolah SMP/SMA (Rp10.000, Maks. 3 Jam)</title>
+  <meta
+    name="description"
+    content="SatisfyNex membantu pembahasan PR dan tugas sekolah SMP & SMA per 1 mata pelajaran. Biaya Rp10.000, dikerjakan manusia asli (bukan AI) maksimal 3 jam, hasil terbuka di web setelah LUNAS."
+  />
+  <meta
+    name="keywords"
+    content="SatisfyNex, pembahasan PR sekolah, bantuan tugas SMP SMA, pembahasan soal matematika fisika kimia, jasa pembahasan PR murah, bimbingan belajar online"
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="SatisfyNex" />
+  <link rel="canonical" href="https://satisfynex.com/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="SatisfyNex" />
+  <meta property="og:title" content="SatisfyNex — Pembahasan PR &amp; Tugas Sekolah SMP/SMA" />
+  <meta
+    property="og:description"
+    content="Biaya Rp10.000 per order (1 mata pelajaran). Maksimal pengerjaan 3 jam oleh manusia asli, bukan AI. Hasil terbuka langsung di web setelah LUNAS."
+  />
+  <meta property="og:url" content="https://satisfynex.com/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SatisfyNex — Pembahasan PR &amp; Tugas Sekolah SMP/SMA" />
+  <meta
+    name="twitter:description"
+    content="Biaya Rp10.000 per order (1 mata pelajaran), maks. 3 jam oleh manusia asli (bukan AI), hasil tampil di web setelah LUNAS."
+  />
+
+  <!-- Structured Data (JSON-LD) untuk SEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://satisfynex.com/#website",
+          "url": "https://satisfynex.com/",
+          "name": "SatisfyNex",
+          "inLanguage": "id-ID",
+          "description": "Layanan pembahasan PR dan tugas sekolah tingkat SMP dan SMA per 1 mata pelajaran."
+        },
+        {
+          "@type": "Service",
+          "@id": "https://satisfynex.com/#service",
+          "name": "Pembahasan PR & Tugas Sekolah SatisfyNex",
+          "provider": {
+            "@type": "Organization",
+            "name": "SatisfyNex",
+            "url": "https://satisfynex.com/"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Indonesia"
+          },
+          "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "student"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "10000",
+            "priceCurrency": "IDR",
+            "description": "Biaya per order untuk 1 mata pelajaran SMP/SMA, maksimal pengerjaan 3 jam oleh manusia asli (bukan AI)."
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://satisfynex.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Berapa biaya per order di SatisfyNex?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Biayanya Rp10.000 per order untuk 1 mata pelajaran. Jika ada mata pelajaran lain, silakan buat order terpisah."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Transfer ke rekening mana dan berapa lama pengerjaannya?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Transfer Rp10.000 ke BNI 2081691431 a.n. Ketut Gede Ariyasa dan unggah bukti transfernya. Maksimal pengerjaan 3 jam karena dikerjakan oleh manusia asli, bukan AI."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Kapan hasil pembahasan bisa dibuka?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Hasil pembahasan hanya muncul di halaman web setelah admin memverifikasi pembayaran dan menandai order menjadi LUNAS."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
-      --bg: #f8f7f4;
+      --bg: #f6f7f9;
       --surface: #ffffff;
-      --surface-soft: #f3f1ec;
-      --ink: #141518;
-      --ink-muted: #5f636c;
-      --line: #e6e2da;
-      --line-strong: #cfc9bd;
-      --accent: #181a1f;
-      --accent-hover: #2c3039;
-      --gold: #9a7b3e;
-      --gold-soft: #f6f1e6;
+      --surface-soft: #f1f3f6;
+      --text: #111827;
+      --muted: #5b6472;
+      --line: #e2e6ec;
+      --accent: #111827;
+      --accent-hover: #27303f;
+      --success-bg: #ecfdf3;
+      --success-line: #a6f4c5;
+      --success-text: #067647;
+      --radius: 16px;
     }
 
     * {
@@ -32,608 +132,617 @@
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
     }
 
     .topbar {
-      border-bottom: 1px solid var(--line);
-      background: rgba(248, 247, 244, 0.92);
-      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
-      max-width: 900px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.06rem;
     }
 
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--accent);
       color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 18px;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.01em;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .nav-anchor {
       text-decoration: none;
-      font-size: 13px;
+      color: var(--muted);
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--ink-muted);
+      padding: 6px 8px;
     }
 
-    .nav-links a:hover {
-      color: var(--ink);
+    .nav-anchor:hover {
+      color: var(--text);
     }
 
     .btn-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       text-decoration: none;
-      background: var(--accent);
       color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 15px;
-      border-radius: 10px;
-      white-space: nowrap;
+      background: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
     }
 
     .btn-nav:hover {
       background: var(--accent-hover);
     }
 
-    @media (max-width: 640px) {
-      .nav-links {
-        display: none;
-      }
+    .container {
+      max-width: 980px;
+      margin: 24px auto 64px;
+      padding: 0 18px;
+      display: grid;
+      gap: 20px;
     }
 
-    .hero-wrap {
-      border-bottom: 1px solid var(--line);
-      background:
-        linear-gradient(180deg, rgba(248, 247, 244, 0.92) 0%, rgba(248, 247, 244, 0.97) 100%),
-        url("https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1400&q=75") center/cover no-repeat;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03);
     }
 
-    .hero-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 60px 20px 52px;
+    .hero {
       text-align: center;
+      padding: 34px 24px;
     }
 
     .pill {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(154, 123, 62, 0.25);
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(36px, 6vw, 52px);
-      line-height: 1.1;
-      letter-spacing: -0.015em;
-      margin: 0 auto 14px;
-      max-width: 700px;
+      margin: 0 auto 12px;
+      max-width: 760px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
     }
 
     .hero h1 em {
       font-style: italic;
-      color: var(--gold);
+      font-weight: 600;
     }
 
-    .hero p {
-      margin: 0 auto 24px;
-      max-width: 600px;
-      font-size: 15px;
-      color: var(--ink-muted);
+    .hero-sub {
+      margin: 0 auto 22px;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 0.98rem;
     }
 
-    .hero-cta {
+    .hero-actions {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      flex-wrap: wrap;
     }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       text-decoration: none;
       background: var(--accent);
       color: #fff;
-      font-size: 14.5px;
-      font-weight: 600;
-      padding: 13px 22px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 22px;
       border-radius: 12px;
-      box-shadow: 0 12px 26px -14px rgba(20, 21, 24, 0.55);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
     }
 
-    .btn-secondary {
+    .btn-outline {
+      text-decoration: none;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid #cfd6e0;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--line-strong);
-      color: var(--ink);
-      font-size: 14.5px;
-      font-weight: 600;
-      padding: 13px 20px;
-      border-radius: 12px;
+      justify-content: center;
     }
 
-    .stats-strip {
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .google-box {
+      margin: 22px auto 0;
+      max-width: 560px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fafbfc;
+      border: 1px solid var(--line);
+      text-align: left;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 720px;
-      margin: 0 auto;
+      gap: 10px;
     }
 
-    @media (max-width: 600px) {
-      .stats-strip {
+    .google-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .google-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .google-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .google-slot-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-height: 40px;
+    }
+
+    .google-user-badge {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-line);
+      color: var(--success-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-logout-google {
+      border: 1px solid #a6f4c5;
+      background: #fff;
+      color: var(--success-text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
         grid-template-columns: 1fr;
       }
     }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.92);
+      padding: 16px 14px;
+      border-radius: 13px;
+      background: #fafbfc;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
     }
 
     .stat-num {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 28px;
-      line-height: 1.1;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
     }
 
-    .stat-label {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
+    .stat-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 46px 20px 64px;
-    }
-
-    .section-head {
-      margin-bottom: 20px;
-    }
-
-    .section-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 5px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
     .section-title {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(28px, 4.5vw, 36px);
-      line-height: 1.15;
       margin: 0 0 6px;
+      font-size: 1.45rem;
+      line-height: 1.25;
     }
 
-    .section-desc {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-muted);
-      max-width: 620px;
+    .section-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    .features-grid,
-    .testi-grid {
+    .three-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 46px;
     }
 
-    @media (max-width: 760px) {
-      .features-grid,
-      .testi-grid {
+    @media (max-width: 720px) {
+      .three-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .card,
-    .testi-card {
-      background: var(--surface);
+    .feature-box {
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 14px 34px -24px rgba(20, 21, 24, 0.14);
+      border-radius: 13px;
+      padding: 18px;
+      background: #fff;
     }
 
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 15.5px;
-      font-weight: 700;
+    .feature-box h3 {
+      margin: 0 0 7px;
+      font-size: 1.02rem;
     }
 
-    .card p {
+    .feature-box p {
       margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-muted);
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    .qna-list {
+    .faq-list {
       display: grid;
       gap: 12px;
-      margin-bottom: 48px;
     }
 
-    .qna-item {
-      background: var(--surface);
+    .faq-item {
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 20px;
-    }
-
-    .qna-q {
-      font-weight: 700;
-      font-size: 14.5px;
-      margin: 0 0 6px;
-    }
-
-    .qna-a {
-      margin: 0;
-      font-size: 13.8px;
-      color: var(--ink-muted);
-    }
-
-    .testi-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .testi-quote {
-      margin: 0;
-      font-size: 13.8px;
-    }
-
-    .testi-user {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .avatar-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13.5px;
-      flex-shrink: 0;
-      border: 1.5px solid var(--line-strong);
-    }
-
-    .avatar-a { background: #efe6d5; color: #5c4318; }
-    .avatar-b { background: #e4ebf5; color: #203a5e; }
-    .avatar-c { background: #e5f0ea; color: #1c4e35; }
-
-    .testi-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .testi-role {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .cta-box {
-      background: var(--accent);
-      color: #fff;
-      border-radius: 22px;
-      padding: 28px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .cta-box h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: 32px;
-      line-height: 1.15;
-      margin: 0 0 6px;
-    }
-
-    .cta-box p {
-      margin: 0;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.78);
-      max-width: 520px;
-    }
-
-    .btn-light {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      background: #fff;
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 13px 22px;
       border-radius: 12px;
-      flex-shrink: 0;
+      padding: 15px 16px;
+      background: #fafbfc;
     }
 
-    footer {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 24px 20px 44px;
-      border-top: 1px solid var(--line);
+    .faq-q {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+    }
+
+    .faq-a {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .footer {
+      max-width: 980px;
+      margin: 0 auto 36px;
+      padding: 0 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
-    footer a {
-      color: var(--ink-muted);
+    .footer a {
+      color: var(--muted);
       text-decoration: none;
-      margin-left: 14px;
-    }
-
-    footer a:hover {
-      color: var(--ink);
-      text-decoration: underline;
     }
   </style>
+  <!-- Ganti YOUR_GOOGLE_CLIENT_ID dengan Client ID Google Cloud kamu bila ingin mengaktifkan tombol resmi Google -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark">S</span>
-        <span class="brand-name">SatisfyNex</span>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">S</span>
+        <span>SatisfyNex</span>
       </a>
-      <nav class="nav-links">
-        <a href="#keunggulan">Keunggulan</a>
-        <a href="#qna">Tanya Jawab</a>
-        <a href="#testimoni">Testimoni Siswa</a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a class="nav-anchor" href="#keunggulan">Keunggulan</a>
+        <a class="nav-anchor" href="#tanya-jawab">Tanya Jawab</a>
+        <a class="nav-anchor" href="admin.html">Admin</a>
+        <a class="btn-nav" href="app.html">Mulai Kirim Soal →</a>
       </nav>
-      <a href="app.html" class="btn-nav">
-        <span>Masuk &amp; Upload</span>
-        <span aria-hidden="true">&rarr;</span>
-      </a>
     </div>
   </header>
 
-  <section class="hero-wrap">
-    <div class="hero-inner">
-      <span class="pill">SatisfyNex &bull; Alat Bantu Pemahaman &amp; Langkah Soal</span>
-      <h1>Tidak Paham Pelajaran di Sekolah? <em>Tenang,</em> Kita Urai Pelan-Pelan.</h1>
-      <p>
-        Dikasih PR atau latihan soal tapi bingung mulai dari mana? Unggah foto soalnya di SatisfyNex untuk mendapatkan uraian langkah penyelesaian, poin penting, dan latihan serupa secara otomatis.
+  <main class="container">
+    <section class="card hero">
+      <div class="pill">SatisfyNex • Pembahasan PR &amp; Tugas SMP/SMA</div>
+      <h1>Pembahasan PR &amp; Tugas Sekolah SMP/SMA — <em>Runtut, Jelas, dan Terbuka di Web.</em></h1>
+      <p class="hero-sub">
+        Biaya <strong>Rp10.000 per order (1 mata pelajaran)</strong>. Maksimal pengerjaan <strong>3 jam</strong> karena setiap tugas dikerjakan oleh <strong>manusia asli, bukan AI</strong>, dan hasilnya dibuka langsung di halaman web setelah pembayaran dikonfirmasi <strong>LUNAS</strong>.
       </p>
 
-      <div class="hero-cta">
-        <a href="app.html" class="btn-primary">
-          <span>Buka Halaman Upload &amp; Login</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-        <a href="#qna" class="btn-secondary">Lihat Tanya Jawab</a>
+      <div class="hero-actions">
+        <a class="btn-primary" href="app.html">Buka Halaman Kirim Soal →</a>
+        <a class="btn-outline" href="#tanya-jawab">Lihat Biaya &amp; Aturan</a>
       </div>
 
-      <div class="stats-strip">
+      <div class="google-box">
+        <div class="google-top">
+          <span class="google-title">Login with Google (Simpan Profil Siswa di Perangkat)</span>
+          <span class="google-hint">Opsional</span>
+        </div>
+
+        <div id="googleSignedInBox" class="google-user-badge">
+          <span id="googleUserText">Masuk sebagai siswa</span>
+          <button type="button" id="logoutGoogleBtn" class="btn-logout-google">Keluar</button>
+        </div>
+
+        <div id="googleSlotWrap" class="google-slot-wrap">
+          <div id="googleBtnContainer"></div>
+          <button type="button" id="manualGoogleProfileBtn" class="btn-outline" style="padding:8px 14px; font-size:0.86rem;">
+            Isi Profil Google Cepat
+          </button>
+        </div>
+        <span class="google-hint">
+          Catatan: profil Google disimpan di browser perangkat ini saja; pengiriman soal dan bukti transfer tetap diproses lewat <strong>app.html</strong> dan <strong>admin.html</strong>.
+        </span>
+      </div>
+
+      <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-num">Ribuan</div>
-          <div class="stat-label">Pengguna terbantu memahami soal</div>
+          <div class="stat-num">Rp10.000</div>
+          <div class="stat-desc">Biaya per order untuk 1 mata pelajaran</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">Maks. 3 Jam</div>
+          <div class="stat-desc">Dikerjakan oleh manusia asli, bukan AI</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">SMP &amp; SMA</div>
-          <div class="stat-label">Hingga belajar mandiri berbagai mapel</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">Gmail &amp; WA</div>
-          <div class="stat-label">Hasil dikirim bila proses berjalan lama</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="container">
-    <section id="keunggulan">
-      <div class="section-head">
-        <span class="section-kicker">Keunggulan</span>
-        <h2 class="section-title">Dibuat Supaya Kamu Benar-Benar Mengerti</h2>
-        <p class="section-desc">
-          Fokus membantu membaca alur soal, rumus, dan langkah kerjanya agar lebih mudah dipahami.
-        </p>
-      </div>
-
-      <div class="features-grid">
-        <div class="card">
-          <h3>Tinggal Upload Foto Soal</h3>
-          <p>Tidak perlu mengetik ulang soal panjang satu per satu. Foto soal dengan jelas, pilih mapel, lalu proses.</p>
-        </div>
-        <div class="card">
-          <h3>Langkah Runtut &amp; Jelas</h3>
-          <p>Pembahasan disusun bertahap agar kamu memahami alur kerja tiap bagian soal dengan lebih tenang.</p>
-        </div>
-        <div class="card">
-          <h3>Aman Lewat Gmail &amp; WA</h3>
-          <p>Kalau pemrosesan memakan waktu lebih lama, hasilnya diteruskan ke alamat Gmail dan nomor WhatsApp akunmu.</p>
+          <div class="stat-desc">Hasil tampil langsung di web setelah LUNAS</div>
         </div>
       </div>
     </section>
 
-    <section id="qna">
-      <div class="section-head">
-        <span class="section-kicker">Tanya Jawab (Q&amp;A)</span>
-        <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
-      </div>
+    <section id="keunggulan" class="card">
+      <div class="section-eyebrow">Keunggulan &amp; Alur Kerja</div>
+      <h2 class="section-title">Jasa Pembahasan PR Sekolah yang Transparan &amp; Terstruktur</h2>
+      <p class="section-lead">
+        Dirancang untuk siswa SMP/MTs dan SMA/MA/SMK agar dapat mengunggah foto soal, melampirkan bukti transfer Rp10.000, dan membaca pembahasan langkah demi langkah langsung di web.
+      </p>
 
-      <div class="qna-list">
-        <div class="qna-item">
-          <p class="qna-q">Q: Tidak ngerti pelajaran di sekolah, dikasih PR tapi tidak bisa buat—web ini bisa bantu?</p>
-          <p class="qna-a">A: Bisa. Web ini membantu menguraikan langkah penyelesaian dari soal yang kamu unggah dan menjelaskan bagian yang sering bikin macet agar kamu bisa menyelesaikannya dengan lebih paham.</p>
+      <div class="three-grid">
+        <div class="feature-box">
+          <h3>1. Upload Soal &amp; Bukti Transfer</h3>
+          <p>
+            Pilih <strong>1 mata pelajaran</strong>, unggah foto soal (maks. 5 foto), transfer <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, lalu lampirkan foto bukti transfer.
+          </p>
         </div>
-        <div class="qna-item">
-          <p class="qna-q">Q: Apakah pembahasan ini dikerjakan manusia atau AI?</p>
-          <p class="qna-a">A: Pembahasan disusun otomatis oleh sistem AI berdasarkan foto dan catatan yang kamu kirim—bukan diketik manual oleh manusia. Tetap periksa ulang dan cocokkan dengan catatan guru di kelas.</p>
+        <div class="feature-box">
+          <h3>2. Dikerjakan Manusia Asli (Maks. 3 Jam)</h3>
+          <p>
+            Tugas diperiksa dan disusun pembahasannya oleh <strong>manusia asli, bukan AI</strong>, dengan estimasi penyelesaian maksimal <strong>3 jam</strong> setelah order dan bukti transfer masuk.
+          </p>
         </div>
-        <div class="qna-item">
-          <p class="qna-q">Q: Kalau prosesnya lama, bagaimana hasilnya diterima?</p>
-          <p class="qna-a">A: Saat masuk atau daftar akun, kamu mengisi Nama, No. HP/WhatsApp, Alamat Gmail, Username, dan Password. Jika pemrosesan berjalan lebih lama, hasil dikirim ke Gmail dan WhatsApp terdaftar.</p>
-        </div>
-        <div class="qna-item">
-          <p class="qna-q">Q: Apakah web ini untuk menyalin jawaban mentah saat PR/ujian?</p>
-          <p class="qna-a">A: Bukan. SatisfyNex dirancang sebagai alat bantu belajar dan pemahaman langkah agar kamu tetap mengikuti aturan sekolah.</p>
+        <div class="feature-box">
+          <h3>3. Hasil Terbuka di Web Setelah LUNAS</h3>
+          <p>
+            Selama status belum ditandai <strong>LUNAS</strong> oleh admin, bagian hasil tidak tampil. Begitu berstatus <strong>LUNAS</strong>, pembahasan lengkap langsung bisa dibaca dan disalin di web.
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="testimoni">
-      <div class="section-head">
-        <span class="section-kicker">Testimoni Pelajar Indonesia</span>
-        <h2 class="section-title">Ribuan Pelajar Telah Terbantu Memahami Soal</h2>
-        <p class="section-desc">
-          Pengalaman siswa SMP dan SMA di Indonesia saat mengurai langkah soal dan mengatur waktu belajar.
-        </p>
-      </div>
+    <section id="tanya-jawab" class="card">
+      <div class="section-eyebrow">Tanya Jawab (FAQ)</div>
+      <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+      <p class="section-lead">Informasi singkat mengenai tarif, rekening pembayaran, estimasi waktu, dan akses hasil pembahasan.</p>
 
-      <div class="testi-grid">
-        <article class="testi-card">
-          <p class="testi-quote">
-            &ldquo;Waktu PR Matematika dan IPA numpuk habis pulang latihan, tinggal upload fotonya. Langkahnya runtut jadi gampang diikuti.&rdquo;
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Berapa biaya per order di SatisfyNex?</div>
+          <p class="faq-a">
+            Biayanya <strong>Rp10.000 per order</strong> untuk <strong>1 mata pelajaran</strong>. Jika ada mata pelajaran lain, silakan buat order terpisah.
           </p>
-          <div class="testi-user">
-            <span class="avatar-badge avatar-a" aria-hidden="true">NP</span>
-            <div>
-              <div class="testi-name">Nabila Putri</div>
-              <div class="testi-role">Siswi Kelas 8 SMP &bull; Denpasar</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="testi-card">
-          <p class="testi-quote">
-            &ldquo;Awalnya bingung di bagian rumus Fisika dan Kimia. Setelah lihat urainya per langkah, akhirnya paham cara menyusunnya.&rdquo;
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Transfer ke rekening mana dan berapa lama pengerjaannya?</div>
+          <p class="faq-a">
+            Transfer <strong>Rp10.000</strong> ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong> dan unggah bukti transfernya. Maksimal pengerjaan <strong>3 jam</strong> karena tugas dikerjakan oleh <strong>manusia asli, bukan AI</strong>.
           </p>
-          <div class="testi-user">
-            <span class="avatar-badge avatar-b" aria-hidden="true">DP</span>
-            <div>
-              <div class="testi-name">Dimas Pratama</div>
-              <div class="testi-role">Siswa Kelas 11 SMA &bull; Bandung</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="testi-card">
-          <p class="testi-quote">
-            &ldquo;Enaknya bisa login pakai Gmail dan nomor WA. Pas soal yang dikirim lumayan banyak, hasilnya tetap masuk tanpa harus nungguin terus.&rdquo;
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Kapan hasil pembahasan bisa dibuka?</div>
+          <p class="faq-a">
+            Hasil pembahasan hanya muncul di halaman web setelah admin memverifikasi pembayaran dan menandai order menjadi <strong>LUNAS</strong>.
           </p>
-          <div class="testi-user">
-            <span class="avatar-badge avatar-c" aria-hidden="true">KM</span>
-            <div>
-              <div class="testi-name">Kezia Maharani</div>
-              <div class="testi-role">Siswi Kelas 12 SMA &bull; Surabaya</div>
-            </div>
-          </div>
-        </article>
+        </div>
       </div>
-    </section>
-
-    <section class="cta-box">
-      <div>
-        <h2>Siap Mengurai Soalmu Hari Ini?</h2>
-        <p>
-          Masuk ke akun SatisfyNex di halaman berikutnya untuk mengunggah foto soal, memilih mata pelajaran, dan melanjutkan proses.
-        </p>
-      </div>
-      <a href="app.html" class="btn-light">
-        <span>Masuk ke Halaman Soal</span>
-        <span aria-hidden="true">&rarr;</span>
-      </a>
     </section>
   </main>
 
-  <footer>
-    <span>&copy; 2026 SatisfyNex &bull; Alat bantu belajar berbasis AI</span>
-    <div>
-      <a href="#qna">Q&amp;A</a>
-      <a href="#testimoni">Testimoni</a>
-      <a href="app.html">Halaman Tool</a>
-    </div>
+  <footer class="footer">
+    <span>© 2026 SatisfyNex • Rp10.000 / 1 Mapel • Maks. 3 Jam (Manusia Asli, Bukan AI)</span>
+    <a href="app.html">Kirim Soal Sekarang →</a>
   </footer>
+
+  <script>
+    const GOOGLE_PROFILE_KEY = "satisfynex_google_profile_v1";
+    const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID";
+
+    const googleSignedInBox = document.getElementById("googleSignedInBox");
+    const googleUserText = document.getElementById("googleUserText");
+    const logoutGoogleBtn = document.getElementById("logoutGoogleBtn");
+    const manualGoogleProfileBtn = document.getElementById("manualGoogleProfileBtn");
+    const googleBtnContainer = document.getElementById("googleBtnContainer");
+
+    function parseJwtPayload(token) {
+      try {
+        const parts = String(token || "").split(".");
+        if (parts.length !== 3) return null;
+        const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+        const jsonStr = decodeURIComponent(
+          atob(padded)
+            .split("")
+            .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+            .join("")
+        );
+        return JSON.parse(jsonStr);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function loadGoogleProfile() {
+      try {
+        const raw = localStorage.getItem(GOOGLE_PROFILE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveGoogleProfile(profile) {
+      localStorage.setItem(GOOGLE_PROFILE_KEY, JSON.stringify(profile));
+      renderGoogleProfile();
+    }
+
+    function clearGoogleProfile() {
+      localStorage.removeItem(GOOGLE_PROFILE_KEY);
+      renderGoogleProfile();
+    }
+
+    function renderGoogleProfile() {
+      const profile = loadGoogleProfile();
+      if (profile && (profile.name || profile.email)) {
+        const label = profile.email ? `${profile.name || "Siswa"} (${profile.email})` : profile.name;
+        googleUserText.textContent = `Login Google aktif: ${label}`;
+        googleSignedInBox.style.display = "flex";
+      } else {
+        googleUserText.textContent = "";
+        googleSignedInBox.style.display = "none";
+      }
+    }
+
+    window.handleGoogleCredentialResponse = function (response) {
+      const payload = parseJwtPayload(response && response.credential);
+      if (!payload) return;
+      saveGoogleProfile({
+        name: payload.name || "Siswa",
+        email: payload.email || "",
+        picture: payload.picture || "",
+        provider: "google",
+        updated_at: new Date().toISOString()
+      });
+    };
+
+    function initGoogleIdentityIfConfigured() {
+      if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === "YOUR_GOOGLE_CLIENT_ID") return;
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) return;
+
+      try {
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: window.handleGoogleCredentialResponse
+        });
+        window.google.accounts.id.renderButton(googleBtnContainer, {
+          theme: "outline",
+          size: "medium",
+          text: "signin_with",
+          shape: "pill"
+        });
+      } catch (_) {
+        // Abaikan jika SDK belum siap
+      }
+    }
+
+    manualGoogleProfileBtn.addEventListener("click", () => {
+      const nameInput = window.prompt("Masukkan nama akun Google siswa:");
+      if (!nameInput || !nameInput.trim()) return;
+      const emailInput = window.prompt("Masukkan email Google siswa (opsional):") || "";
+      saveGoogleProfile({
+        name: nameInput.trim(),
+        email: emailInput.trim(),
+        provider: "google-manual",
+        updated_at: new Date().toISOString()
+      });
+    });
+
+    logoutGoogleBtn.addEventListener("click", clearGoogleProfile);
+
+    renderGoogleProfile();
+    window.addEventListener("load", () => {
+      initGoogleIdentityIfConfigured();
+      setTimeout(initGoogleIdentityIfConfigured, 800);
+    });
+  </script>
 </body>
 </html>
