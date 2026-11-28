@@ -451,6 +451,10 @@
       cursor: pointer;
     }
 
+    .btn-save:hover {
+      background: var(--surface-soft);
+    }
+
     .btn-pending {
       padding: 11px 14px;
       border-radius: 11px;
@@ -886,7 +890,6 @@
   </header>
 
   <main class="container">
-    <!-- Pemisah Mode: Order vs Artikel -->
     <div class="mode-switcher" role="tablist" aria-label="Pilih Bagian Admin">
       <button type="button" id="tabOrdersBtn" class="mode-tab-btn is-active" role="tab" aria-selected="true">
         📋 Order &amp; Pembahasan
@@ -896,7 +899,6 @@
       </button>
     </div>
 
-    <!-- ==================== KOLOM / PANEL ORDER & PEMBAHASAN ==================== -->
     <div id="ordersPanel">
       <section class="card">
         <h1>Panel Admin Order &amp; Pembahasan</h1>
@@ -923,7 +925,6 @@
       <section id="ordersContainer" class="orders-list"></section>
     </div>
 
-    <!-- ==================== KOLOM / PANEL TULIS & KELOLA ARTIKEL ==================== -->
     <div id="articlesPanel" style="display:none;">
       <section id="kelola-artikel" class="card">
         <div class="article-admin-head">
@@ -1126,7 +1127,6 @@
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // ==================== SWITCH TAB ORDER vs ARTIKEL ====================
     const tabOrdersBtn = document.getElementById("tabOrdersBtn");
     const tabArticlesBtn = document.getElementById("tabArticlesBtn");
     const ordersPanel = document.getElementById("ordersPanel");
@@ -1153,7 +1153,6 @@
     tabOrdersBtn.addEventListener("click", () => switchAdminTab("orders"));
     tabArticlesBtn.addEventListener("click", () => switchAdminTab("articles"));
 
-    // ==================== PANEL ORDER & PEMBAHASAN ====================
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
     const filterButtons = Array.from(document.querySelectorAll(".chip-btn"));
@@ -1223,6 +1222,17 @@
       return "PENDING";
     }
 
+    function getOrderLookup(order) {
+      if (order.id !== undefined && order.id !== null && String(order.id).trim() !== "") {
+        return { column: "id", value: order.id, code: String(order.id) };
+      }
+      return {
+        column: "order_code",
+        value: order.order_code,
+        code: String(order.order_code || "")
+      };
+    }
+
     async function fetchOrdersFromSupabase() {
       isLoading = true;
       refreshBtn.disabled = true;
@@ -1262,8 +1272,8 @@
         <div class="media-grid">
           ${items
             .map((file, idx) => {
-              const dataUrl = file && file.dataUrl ? file.dataUrl : "";
-              const rawName = file && file.name ? file.name : `${prefixLabel}-${idx + 1}.jpg`;
+              const dataUrl = (file && (file.dataUrl || file.url)) || "";
+              const rawName = (file && file.name) || `${prefixLabel}-${idx + 1}.jpg`;
               const safeName = sanitizeFilename(
                 rawName,
                 `${orderCode}-${prefixLabel}-${idx + 1}.jpg`
@@ -1308,7 +1318,8 @@
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = cachedOrders.filter((order) => {
-        const code = String(order.id || order.order_code || "");
+        const lookup = getOrderLookup(order);
+        const code = lookup.code;
         const statusNorm = normalizeStatus(order.status);
         if (activeFilter !== "ALL" && statusNorm !== activeFilter) {
           return false;
@@ -1316,6 +1327,7 @@
         if (!q) return true;
         const hay = [
           code,
+          order.order_code,
           order.user_email,
           order.mapel || order.subject,
           order.jenjang || order.level,
@@ -1339,7 +1351,8 @@
 
       ordersContainer.innerHTML = filtered
         .map((order) => {
-          const code = String(order.id || order.order_code || "");
+          const lookup = getOrderLookup(order);
+          const code = lookup.code;
           const statusNorm = normalizeStatus(order.status);
           const isPaid = statusNorm === "LUNAS";
           const subjectVal = order.mapel || order.subject || "-";
@@ -1412,18 +1425,46 @@
               </div>
 
               <div class="actions-row">
-                <button type="button" class="btn-paid" data-action="mark-paid" data-code="${escapeHtml(code)}">
+                <button
+                  type="button"
+                  class="btn-paid"
+                  data-action="mark-paid"
+                  data-col="${escapeHtml(lookup.column)}"
+                  data-val="${escapeHtml(String(lookup.value))}"
+                  data-code="${escapeHtml(code)}"
+                >
                   Simpan &amp; Tandai LUNAS
                 </button>
-                <button type="button" class="btn-save" data-action="save-only" data-code="${escapeHtml(code)}">
+                <button
+                  type="button"
+                  class="btn-save"
+                  data-action="save-only"
+                  data-col="${escapeHtml(lookup.column)}"
+                  data-val="${escapeHtml(String(lookup.value))}"
+                  data-code="${escapeHtml(code)}"
+                >
                   Simpan Pembahasan Saja
                 </button>
                 ${
                   isPaid
-                    ? `<button type="button" class="btn-pending" data-action="mark-pending" data-code="${escapeHtml(code)}">Kembalikan ke Menunggu</button>`
+                    ? `<button
+                        type="button"
+                        class="btn-pending"
+                        data-action="mark-pending"
+                        data-col="${escapeHtml(lookup.column)}"
+                        data-val="${escapeHtml(String(lookup.value))}"
+                        data-code="${escapeHtml(code)}"
+                      >Kembalikan ke Menunggu</button>`
                     : ""
                 }
-                <button type="button" class="btn-delete" data-action="delete-order" data-code="${escapeHtml(code)}">
+                <button
+                  type="button"
+                  class="btn-delete"
+                  data-action="delete-order"
+                  data-col="${escapeHtml(lookup.column)}"
+                  data-val="${escapeHtml(String(lookup.value))}"
+                  data-code="${escapeHtml(code)}"
+                >
                   Hapus Order
                 </button>
               </div>
@@ -1462,8 +1503,15 @@
         btn.addEventListener("click", async () => {
           const action = btn.getAttribute("data-action");
           const code = btn.getAttribute("data-code");
+          const col = btn.getAttribute("data-col") || "id";
+          const val = btn.getAttribute("data-val");
           const textarea = document.getElementById(`res-${code}`);
           const textVal = textarea ? textarea.value : "";
+
+          if (action === "delete-order") {
+            const ok = window.confirm(`Yakin ingin menghapus order ${code}?`);
+            if (!ok) return;
+          }
 
           setButtonsDisabled(code, true);
 
@@ -1475,7 +1523,7 @@
                   solution: textVal,
                   status: "LUNAS"
                 })
-                .eq("id", code);
+                .eq(col, val);
               if (error) throw error;
 
               feedbackByOrder[code] = {
@@ -1487,7 +1535,7 @@
               const { error } = await sb
                 .from("orders")
                 .update({ solution: textVal })
-                .eq("id", code);
+                .eq(col, val);
               if (error) throw error;
 
               feedbackByOrder[code] = {
@@ -1502,7 +1550,7 @@
                   solution: textVal,
                   status: "MENUNGGU"
                 })
-                .eq("id", code);
+                .eq(col, val);
               if (error) throw error;
 
               feedbackByOrder[code] = {
@@ -1514,7 +1562,7 @@
               const { error } = await sb
                 .from("orders")
                 .delete()
-                .eq("id", code);
+                .eq(col, val);
               if (error) throw error;
 
               delete feedbackByOrder[code];
@@ -1550,7 +1598,6 @@
 
     fetchOrdersFromSupabase();
 
-    // ==================== PANEL TULIS & KELOLA ARTIKEL ====================
     const artForm = document.getElementById("articleForm");
     const artIdEl = document.getElementById("artId");
     const titleEl = document.getElementById("artTitleInput");
@@ -1650,6 +1697,19 @@
       }
     });
 
+    function formatInlineBold(str) {
+      const parts = String(str || "").split(/(<strong>[\s\S]*?<\/strong>)/gi);
+      return parts
+        .map((part) => {
+          if (/^<strong>[\s\S]*<\/strong>$/i.test(part)) {
+            return part;
+          }
+          const escaped = escapeHtml(part);
+          return escaped.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        })
+        .join("");
+    }
+
     function convertPlainTextToHtml(raw) {
       const text = String(raw || "").trim();
       if (!text) return "";
@@ -1659,25 +1719,36 @@
       }
 
       const blocks = text.split(/\n\s*\n/);
-      return blocks.map((block) => {
-        const trimmed = block.trim();
-        if (!trimmed) return "";
+      return blocks
+        .map((block) => {
+          const trimmed = block.trim();
+          if (!trimmed) return "";
 
-        if (/^##\s+/.test(trimmed)) {
-          return `<h2>${escapeHtml(trimmed.replace(/^##\s+/, ""))}</h2>`;
-        }
+          if (/^##\s+/.test(trimmed)) {
+            const headingText = trimmed.replace(/^##\s+/, "");
+            return `<h2>${formatInlineBold(headingText)}</h2>`;
+          }
 
-        const lines = trimmed.split(/\n/).map((l) => l.trim()).filter(Boolean);
-        const allBullets = lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l));
+          const lines = trimmed
+            .split(/\n/)
+            .map((l) => l.trim())
+            .filter(Boolean);
 
-        if (allBullets) {
-          const items = lines.map((l) => `<li>${escapeHtml(l.replace(/^[-*•]\s+/, ""))}</li>`).join("");
-          return `<ul>${items}</ul>`;
-        }
+          const allBullets =
+            lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l));
 
-        const joinedLines = lines.map((l) => escapeHtml(l)).join("<br>");
-        return `<p>${joinedLines}</p>`;
-      }).filter(Boolean).join("\n\n");
+          if (allBullets) {
+            const items = lines
+              .map((l) => `<li>${formatInlineBold(l.replace(/^[-*•]\s+/, ""))}</li>`)
+              .join("");
+            return `<ul>${items}</ul>`;
+          }
+
+          const joinedLines = lines.map((l) => formatInlineBold(l)).join("<br>");
+          return `<p>${joinedLines}</p>`;
+        })
+        .filter(Boolean)
+        .join("\n\n");
     }
 
     document.getElementById("btnAutoConvertHtml").addEventListener("click", () => {
@@ -1911,6 +1982,10 @@
       artListEl.querySelectorAll("[data-del-id]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.delId;
+          const found = rows.find((r) => String(r.id) === String(id));
+          const ok = window.confirm(`Yakin ingin menghapus artikel "${found ? found.title : id}"?`);
+          if (!ok) return;
+
           const { error: delError } = await sb.from("articles").delete().eq("id", id);
           if (delError) {
             setArtStatus(`Gagal menghapus: ${delError.message}`, true);
