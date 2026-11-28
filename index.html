@@ -138,84 +138,100 @@
       line-height: 1.65;
     }
 
-    .topbar {
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
-    .topbar-inner {
+    .site-header__inner {
       max-width: 980px;
       margin: 0 auto;
-      padding: 14px 18px;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
+    .site-brand {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 800;
-      font-size: 1.06rem;
     }
 
-    .brand-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+    .site-brand__mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
       display: grid;
       place-items: center;
-      font-size: 0.92rem;
       font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
     }
 
-    .nav-links {
+    .site-brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .site-brand__name {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .site-brand__tag {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .site-nav {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .nav-anchor {
+    .site-nav__link {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       padding: 6px 8px;
     }
 
-    .nav-anchor:hover {
+    .site-nav__link:hover {
       color: var(--text);
     }
 
-    .btn-nav {
+    .site-nav__cta {
       text-decoration: none;
-      color: #fff;
       background: var(--accent);
+      color: #ffffff;
       font-size: 0.88rem;
       font-weight: 700;
-      padding: 8px 15px;
+      padding: 9px 15px;
       border-radius: 999px;
     }
 
-    .btn-nav:hover {
+    .site-nav__cta:hover {
       background: var(--accent-hover);
     }
 
     .container {
       max-width: 980px;
-      margin: 24px auto 64px;
+      margin: 24px auto 48px;
       padding: 0 18px;
       display: grid;
       gap: 20px;
@@ -483,39 +499,99 @@
       font-size: 0.91rem;
     }
 
-    .footer {
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+    }
+
+    .site-footer__inner {
       max-width: 980px;
-      margin: 0 auto 36px;
-      padding: 0 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
+      margin: 0 auto;
+      padding: 28px 18px 22px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .site-footer__top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .site-footer__top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .site-footer__desc {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .site-footer__heading {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .site-footer__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .footer a {
-      color: var(--muted);
+    .site-footer__list a {
       text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .site-footer__list a:hover {
+      color: var(--text);
+    }
+
+    .site-footer__bottom {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
   </style>
   <!-- Ganti YOUR_GOOGLE_CLIENT_ID dengan Client ID Google Cloud kamu bila ingin mengaktifkan tombol resmi Google -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-badge">S</span>
-        <span>SatisfyNex</span>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="https://satisfynex.com/index.html" aria-label="Beranda SatisfyNex">
+        <span class="site-brand__mark" aria-hidden="true">S</span>
+        <span class="site-brand__text">
+          <span class="site-brand__name">SatisfyNex</span>
+          <span class="site-brand__tag">Pembahasan PR SMP/SMA • Rp10.000</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Navigasi Utama">
-        <a class="nav-anchor" href="#keunggulan">Keunggulan</a>
-        <a class="nav-anchor" href="#tanya-jawab">Tanya Jawab</a>
-        <a class="nav-anchor" href="admin.html">Admin</a>
-        <a class="btn-nav" href="app.html">Mulai Kirim Soal →</a>
+
+      <nav class="site-nav" aria-label="Navigasi Utama">
+        <a class="site-nav__link" href="https://satisfynex.com/index.html#keunggulan">Keunggulan</a>
+        <a class="site-nav__link" href="https://satisfynex.com/index.html#tanya-jawab">Tanya Jawab</a>
+        <a class="site-nav__link" href="https://satisfynex.com/admin.html">Admin</a>
+        <a class="site-nav__cta" href="https://satisfynex.com/app.html">Kirim Soal (Rp10.000) →</a>
       </nav>
     </div>
   </header>
@@ -529,7 +605,7 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn-primary" href="app.html">Buka Halaman Kirim Soal →</a>
+        <a class="btn-primary" href="https://satisfynex.com/app.html">Buka Halaman Kirim Soal →</a>
         <a class="btn-outline" href="#tanya-jawab">Lihat Biaya &amp; Aturan</a>
       </div>
 
@@ -628,9 +704,43 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <span>© 2026 SatisfyNex • Rp10.000 / 1 Mapel • Maks. 3 Jam (Manusia Asli, Bukan AI)</span>
-    <a href="app.html">Kirim Soal Sekarang →</a>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__brand-col">
+          <a class="site-brand" href="https://satisfynex.com/index.html">
+            <span class="site-brand__mark" aria-hidden="true">S</span>
+            <span class="site-brand__name">SatisfyNex</span>
+          </a>
+          <p class="site-footer__desc">
+            Layanan pembahasan PR dan tugas sekolah tingkat SMP/MTs &amp; SMA/MA/SMK per 1 mata pelajaran. Biaya <strong>Rp10.000</strong> per order, transfer ke <strong>BNI 2081691431 a.n. Ketut Gede Ariyasa</strong>, maksimal pengerjaan <strong>3 jam</strong> oleh <strong>manusia asli (bukan AI)</strong>, dan hasil tampil langsung di web setelah status <strong>LUNAS</strong>.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <div class="site-footer__heading">Halaman</div>
+          <ul class="site-footer__list">
+            <li><a href="https://satisfynex.com/index.html">Beranda</a></li>
+            <li><a href="https://satisfynex.com/app.html">Kirim Soal &amp; Bukti Transfer</a></li>
+            <li><a href="https://satisfynex.com/admin.html">Panel Admin</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <div class="site-footer__heading">Ketentuan Singkat</div>
+          <ul class="site-footer__list">
+            <li>1 Order = 1 Mata Pelajaran</li>
+            <li>Tarif: Rp10.000 / Order</li>
+            <li>Maksimal 3 Jam (Manusia Asli, Bukan AI)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© 2026 SatisfyNex (satisfynex.com). Seluruh hak cipta dilindungi.</span>
+        <span>Pembayaran manual BNI 2081691431 a.n. Ketut Gede Ariyasa</span>
+      </div>
+    </div>
   </footer>
 
   <script>
