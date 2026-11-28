@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BantuPaham — Pembahas Langkah &amp; Latihan Soal</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5a6577;
+      --line: #e2e6ee;
+      --accent: #1652f0;
+      --accent-soft: #eef3ff;
+      --warn-bg: #fff8e7;
+      --warn-line: #f3d286;
+      --ok-bg: #eefaf3;
+      --ok-line: #b7e4c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #4b3808;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    select,
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      border: 1px solid #cfd6e4;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #eef2f7;
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f3f5f9;
+      color: var(--text);
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+    }
+
+    .result-box {
+      white-space: pre-wrap;
+      background: #fafbfe;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    footer a {
+      color: var(--muted);
+      margin: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Alat Bantu Belajar &amp; Pemahaman</div>
+      <h1>Pembahas Langkah &amp; Latihan Soal</h1>
+      <p class="subtitle">
+        Masukkan soal atau topik materi untuk melihat langkah penyelesaian, poin penting, dan latihan serupa.
+      </p>
+    </header>
+
+    <div class="notice">
+      <strong>Catatan:</strong> Layanan ini berfungsi sebagai alat bantu belajar dan pemahaman langkah, bukan pengganti proses belajar atau menyalin jawaban mentah. Hasil AI dapat keliru dan tetap perlu dicocokkan dengan catatan atau instruksi guru/pengajar masing-masing.
+    </div>
+
+    <form id="toolForm" class="card">
+      <div class="row">
+        <div>
+          <label for="jenjang">Jenjang / Konteks</label>
+          <select id="jenjang" name="jenjang">
+            <option value="SMP/MTs">SMP / MTs</option>
+            <option value="SMA/SMK/MA">SMA / SMK / MA</option>
+            <option value="Kuliah / Mandiri">Kuliah / Belajar Mandiri</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="paket">Paket Proses</label>
+          <select id="paket" name="paket">
+            <option value="5_soal" data-max="2500">Hingga 5 Soal (Langkah + Latihan)</option>
+            <option value="10_soal" data-max="5000">Hingga 10 Soal (Ringkas + Kerangka)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="catatan">Catatan Tambahan (Opsional)</label>
+      <input
+        id="catatan"
+        name="catatan"
+        type="text"
+        maxlength="140"
+        placeholder="Misal: pakai satuan detik, atau fokus ke rumus dasar"
+      />
+
+      <div style="margin-top: 14px;">
+        <label for="soalInput">Teks Soal / Topik Materi</label>
+        <div class="hint">
+          Ketik atau tempel teks soal secara jelas agar mudah dipahami sistem. Hindari menempelkan materi berhak cipta penuh atau data pribadi sensitif.
+        </div>
+        <textarea
+          id="soalInput"
+          name="soalInput"
+          placeholder="Contoh: Sebuah bus berangkat pukul 06.30 menempuh jarak 180 km dengan kecepatan 60 km/jam dan istirahat 30 menit. Pukul berapa bus tiba?"
+          required
+        ></textarea>
+      </div>
+
+      <div class="meta-bar">
+        <span id="charCount">0 / 2500 karakter</span>
+        <span>Pembayaran &amp; proses otomatis</span>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn">
+        Lanjutkan ke Pembayaran &amp; Proses
+      </button>
+
+      <div id="statusBox" class="status"></div>
+    </form>
+
+    <section id="resultSection" class="card" style="display: none;">
+      <h2 style="margin: 0 0 6px; font-size: 18px;">Hasil Pembahasan &amp; Latihan</h2>
+      <p class="subtitle" style="font-size: 12px;">
+        Selalu periksa kembali langkah dan perhitungan sebelum digunakan.
+      </p>
+      <div id="resultOutput" class="result-box"></div>
+      <button type="button" id="copyBtn" class="btn btn-secondary">Salin Hasil</button>
+    </section>
+
+    <footer>
+      <span>BantuPaham</span> •
+      <a href="#terms" onclick="alert('Syarat & Ketentuan: Alat bantu belajar mandiri. Pengguna bertanggung jawab atas teks yang dikirimkan.'); return false;">Syarat &amp; Ketentuan</a>
+      <a href="#privacy" onclick="alert('Kebijakan Privasi: Data diproses untuk memenuhi permintaan Anda dan tidak dipublikasikan.'); return false;">Kebijakan Privasi</a>
+    </footer>
+  </div>
+
+  <script>
+    // Ganti URL di bawah ini saat endpoint serverless backend sudah siap.
+    // Jangan pernah menaruh API key AI atau Server Key payment gateway di file HTML ini.
+    const BACKEND_CREATE_ORDER_URL = "/api/create-order";
+    const BACKEND_STATUS_URL = "/api/order-status";
+
+    const form = document.getElementById("toolForm");
+    const paketSelect = document.getElementById("paket");
+    const soalInput = document.getElementById("soalInput");
+    const catatanInput = document.getElementById("catatan");
+    const jenjangSelect = document.getElementById("jenjang");
+    const charCount = document.getElementById("charCount");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+    const resultSection = document.getElementById("resultSection");
+    const resultOutput = document.getElementById("resultOutput");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function getMaxChars() {
+      const selected = paketSelect.options[paketSelect.selectedIndex];
+      return Number(selected.dataset.max || 2500);
+    }
+
+    function updateCounter() {
+      const max = getMaxChars();
+      soalInput.maxLength = max;
+      if (soalInput.value.length > max) {
+        soalInput.value = soalInput.value.slice(0, max);
+      }
+      charCount.textContent = `${soalInput.value.length} / ${max} karakter`;
+    }
+
+    function showStatus(message, isOk = false) {
+      statusBox.textContent = message;
+      statusBox.className = isOk ? "status show ok" : "status show";
+    }
+
+    paketSelect.addEventListener("change", updateCounter);
+    soalInput.addEventListener("input", updateCounter);
+    updateCounter();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        jenjang: jenjangSelect.value,
+        paket: paketSelect.value,
+        catatan: catatanInput.value.trim(),
+        soal: soalInput.value.trim()
+      };
+
+      if (!payload.soal) {
+        showStatus("Silakan masukkan teks soal atau topik terlebih dahulu.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      resultSection.style.display = "none";
+      showStatus("Menyiapkan transaksi QRIS...");
+
+      try {
+        // Langkah 1: Backend membuat tagihan QRIS & menyimpan input sementara
+        const res = await fetch(BACKEND_CREATE_ORDER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("Endpoint backend belum aktif atau gagal membuat tagihan.");
+        }
+
+        const data = await res.json();
+
+        // Jika backend mengembalikan URL/QRIS, arahkan atau tampilkan instruksi bayar
+        if (data.payment_url) {
+          showStatus("Tagihan siap. Membuka halaman pembayaran...", true);
+          window.open(data.payment_url, "_blank", "noopener,noreferrer");
+        }
+
+        // Langkah 2: Polling status sampai webhook pembayaran masuk & AI selesai memproses
+        if (data.order_id) {
+          showStatus("Menunggu konfirmasi pembayaran QRIS & proses hasil...");
+          const hasil = await tungguHasilOtomatis(data.order_id);
+          resultOutput.textContent = hasil;
+          resultSection.style.display = "block";
+          showStatus("Selesai. Hasil sudah ditampilkan di bawah.", true);
+        } else {
+          showStatus("Order dibuat, tetapi order_id belum dikembalikan oleh backend.");
+        }
+      } catch (err) {
+        showStatus(
+          "Mode tampilan awal: " +
+            err.message +
+            " Hubungkan endpoint /api/create-order & /api/order-status di backend agar alur QRIS + AI berjalan otomatis."
+        );
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    async function tungguHasilOtomatis(orderId) {
+      const maksimalPercobaan = 40;
+      const jedaMs = 2000;
+
+      for (let i = 0; i < maksimalPercobaan; i++) {
+        await new Promise((r) => setTimeout(r, jedaMs));
+        const r = await fetch(`${BACKEND_STATUS_URL}?order_id=${encodeURIComponent(orderId)}`);
+        if (!r.ok) continue;
+
+        const statusData = await r.json();
+        if (statusData.status === "COMPLETED" && statusData.result_text) {
+          return statusData.result_text;
+        }
+        if (statusData.status === "FAILED") {
+          throw new Error(statusData.error_message || "Pemrosesan gagal.");
+        }
+      }
+
+      throw new Error("Waktu tunggu habis. Jika sudah membayar, simpan ID pesanan Anda dan muat ulang.");
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(resultOutput.textContent);
+        copyBtn.textContent = "Tersalin";
+        setTimeout(() => {
+          copyBtn.textContent = "Salin Hasil";
+        }, 1500);
+      } catch {
+        showStatus("Gagal menyalin otomatis. Anda bisa memilih teks secara manual.");
+      }
+    });
+  </script>
+</body>
+</html>
