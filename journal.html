@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/favicon.png" />
   <meta
     name="description"
-    content="Kumpulan panduan rumus, cara mengerjakan soal, dan tips belajar PR SMP/SMA dari SatisfyNex. Penjelasan runtut sebelum kamu kirim soal."
+    content="Kumpulan panduan rumus, cara mengerjakan soal, dan catatan belajar PR SMP/SMA dari SatisfyNex. Penjelasan runtut dan mudah dipahami."
   />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://satisfynex.com/journal.html" />
@@ -20,7 +20,7 @@
   <meta property="og:title" content="Jurnal &amp; Panduan Belajar PR — SatisfyNex" />
   <meta
     property="og:description"
-    content="Panduan rumus luas, keliling, volume, dan cara menyelesaikan PR sekolah SMP/SMA secara runtut."
+    content="Panduan rumus, contoh soal bertahap, dan catatan belajar sekolah SMP/SMA secara runtut."
   />
   <meta property="og:url" content="https://satisfynex.com/journal.html" />
 
@@ -295,21 +295,6 @@
       color: var(--muted);
     }
 
-    .article-slug {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: #ffffff;
-      border: 1px solid #e6eaf3;
-      padding: 4px 8px;
-      border-radius: 8px;
-      display: inline-block;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
     .read-link {
       text-decoration: none;
       font-size: 0.88rem;
@@ -399,7 +384,7 @@
       <div class="eyebrow">Jurnal Belajar</div>
       <h1>Panduan Rumus &amp; Cara Menyelesaikan PR</h1>
       <p class="lead">
-        Catatan ringkas dan contoh soal langkah demi langkah untuk membantu memahami konsep sebelum kamu mengirim soal PR ke SatisfyNex.
+        Catatan ringkas, konsep inti, dan contoh soal langkah demi langkah untuk membantu memahami materi pelajaran SMP dan SMA secara mandiri.
       </p>
 
       <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter topik artikel">
@@ -415,10 +400,10 @@
 
     <section class="card cta-strip">
       <div>
-        <h2>Masih buntu dengan soal PR di rumah?</h2>
-        <p>Kirim foto soal 1 mata pelajaran (Rp10.000), dikerjakan manusia asli maks. 3 jam.</p>
+        <h2>Ingin latihan lebih lanjut atau butuh bantuan soal?</h2>
+        <p>Jelajahi panduan topik lainnya di jurnal atau kirim soal PR untuk dibahas langkah demi langkah.</p>
       </div>
-      <a class="btn-primary" href="app.html">Kirim Soal Sekarang →</a>
+      <a class="btn-primary" href="app.html">Buka Halaman Soal →</a>
     </section>
   </main>
 
@@ -537,8 +522,7 @@
             </h2>
             <p class="article-summary">${escapeHtml(summaryText)}</p>
           </div>
-          <div style="display:grid; gap:8px;">
-            <span class="article-slug">/article.html?slug=${escapeHtml(art.slug)}</span>
+          <div>
             <a class="read-link" href="${url}">Baca panduan →</a>
           </div>
         `;
