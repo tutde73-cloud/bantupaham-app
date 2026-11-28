@@ -222,6 +222,13 @@
       color: var(--ink);
     }
 
+    .field-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
     select,
     input[type="text"],
     input[type="tel"],
@@ -306,9 +313,10 @@
       color: var(--ink-muted);
     }
 
-    .preview-wrap {
+    .preview-list {
       margin-top: 14px;
-      display: none;
+      display: grid;
+      gap: 10px;
       text-align: left;
     }
 
@@ -331,8 +339,8 @@
     }
 
     .preview-img {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--line);
@@ -373,6 +381,25 @@
       resize: vertical;
     }
 
+    .rule-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fcfbf9;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.8px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .rule-check input {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
     .editor-footer {
       display: flex;
       justify-content: space-between;
@@ -380,7 +407,7 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       font-size: 12px;
       color: var(--ink-muted);
     }
@@ -444,6 +471,52 @@
 
     .qris-panel {
       display: none;
+    }
+
+    .spill-box {
+      background: #fcfbf9;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .spill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .spill-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .spill-lock {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .spill-preview {
+      margin: 0 0 10px;
+      font-size: 13.8px;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .spill-fade {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-strong);
     }
 
     .qris-box {
@@ -569,7 +642,7 @@
     <section class="hero">
       <h1>Masuk Akun &amp; Upload Foto Soal</h1>
       <p>
-        Login terlebih dahulu untuk menyimpan data Gmail &amp; WhatsApp, lalu unggah foto soal dan selesaikan pembayaran QRIS di halaman ini.
+        Login terlebih dahulu untuk menyimpan data Gmail &amp; WhatsApp, lalu unggah lembar foto soal untuk <strong>1 mata pelajaran per order</strong>.
       </p>
     </section>
 
@@ -634,7 +707,7 @@
 
       <div class="field-row">
         <div>
-          <label class="field-label" for="mapel">1. Mata Pelajaran</label>
+          <label class="field-label" for="mapel">1. Mata Pelajaran (1 Order = 1 Mapel)</label>
           <select id="mapel" name="mapel">
             <option value="Matematika">Matematika</option>
             <option value="Fisika">Fisika</option>
@@ -648,6 +721,7 @@
             <option value="Informatika / Komputer">Informatika / Komputer</option>
             <option value="Lainnya">Lainnya</option>
           </select>
+          <span class="field-hint">Jangan mencampur mata pelajaran berbeda dalam 1 order.</span>
         </div>
 
         <div>
@@ -660,7 +734,7 @@
         </div>
       </div>
 
-      <label class="field-label">3. Upload Foto Soal</label>
+      <label class="field-label">3. Upload Foto Lembar Soal (Maks. 5 Foto)</label>
       <div class="upload-box">
         <input
           type="file"
@@ -668,26 +742,16 @@
           name="fotoInput"
           class="upload-input"
           accept="image/jpeg,image/png,image/webp"
+          multiple
         />
         <label for="fotoInput" class="upload-trigger">
-          <span>Pilih Foto Soal dari Galeri / Kamera</span>
+          <span>Pilih 1–5 Foto Soal dari Galeri / Kamera</span>
         </label>
         <p class="upload-note">
-          Format JPG, PNG, atau WEBP (maks. 3 MB agar cepat terkirim).
+          Bisa pilih beberapa lembar sekaligus (JPG, PNG, atau WEBP, maks. 3 MB per foto).
         </p>
 
-        <div id="previewWrap" class="preview-wrap">
-          <div class="preview-card">
-            <div class="preview-left">
-              <img id="previewImg" class="preview-img" alt="Pratinjau foto soal" />
-              <div class="preview-meta">
-                <div id="previewName" class="preview-name"></div>
-                <div id="previewSize" class="preview-size"></div>
-              </div>
-            </div>
-            <button type="button" id="removeFotoBtn" class="btn-remove">Hapus</button>
-          </div>
-        </div>
+        <div id="previewList" class="preview-list"></div>
       </div>
 
       <div class="field-block">
@@ -696,17 +760,24 @@
           id="catatan"
           name="catatan"
           maxlength="2000"
-          placeholder="Opsional: tulis bagian soal yang kurang jelas di foto atau instruksi tambahan..."
+          placeholder="Opsional: tulis nomor halaman/soal yang kurang jelas atau instruksi khusus untuk mapel yang dipilih..."
         ></textarea>
       </div>
 
+      <label class="rule-check">
+        <input type="checkbox" id="singleMapelCheck" required />
+        <span>
+          Saya memastikan seluruh foto dan catatan pada order ini hanya untuk <strong>1 mata pelajaran</strong> yang dipilih di atas. Jika ada mapel lain, saya akan membuat order terpisah.
+        </span>
+      </label>
+
       <div class="editor-footer">
+        <span id="photoCount">0 / 5 foto dipilih</span>
         <span id="charCount">0 / 2.000 karakter catatan</span>
-        <span>Jika proses lama, hasil dikirim ke Gmail &amp; WA</span>
       </div>
 
       <button type="submit" id="submitBtn" class="btn-primary">
-        <span>Tampilkan QRIS &amp; Buat Order</span>
+        <span>Lihat Cuplikan &amp; Tampilkan QRIS</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
 
@@ -714,10 +785,21 @@
     </form>
 
     <section id="qrisPanel" class="panel qris-panel">
-      <h2 class="panel-title">Pembayaran QRIS</h2>
+      <h2 class="panel-title">Cuplikan Hasil &amp; Pembayaran QRIS</h2>
       <p class="panel-sub">
-        Scan kode QRIS di bawah ini menggunakan aplikasi bank atau e-wallet kamu. Jika pemrosesan berjalan lama, hasil dikirim ke Gmail &amp; WhatsApp akunmu.
+        Soal kamu sudah terdeteksi. Baca cuplikan singkat di bawah, lalu selesaikan pembayaran QRIS untuk membuka pembahasan lengkapnya.
       </p>
+
+      <div class="spill-box">
+        <div class="spill-head">
+          <span class="spill-tag">Cuplikan Terdeteksi</span>
+          <span class="spill-lock">Terkunci — Buka penuh setelah bayar</span>
+        </div>
+        <p id="spillPreviewText" class="spill-preview"></p>
+        <div class="spill-fade">
+          Sisa langkah penyelesaian, rumus/poin penting, dan latihan soal akan terbuka penuh setelah pembayaran QRIS dikonfirmasi (atau dikirim ke Gmail &amp; WA jika proses lama).
+        </div>
+      </div>
 
       <div class="qris-box">
         <span id="qrisOrderBadge" class="qris-code-badge">Kode Order: -</span>
@@ -729,7 +811,7 @@
 
       <div class="qris-actions">
         <button type="button" id="paidConfirmBtn" class="btn-primary">
-          <span>Saya Sudah Bayar — Cek Status</span>
+          <span>Selesaikan Pembayaran &amp; Buka Hasil Penuh</span>
         </button>
         <button type="button" id="backFormBtn" class="btn-ghost">Ubah Soal</button>
       </div>
@@ -739,7 +821,7 @@
 
     <section id="resultSection" class="panel result-panel">
       <div class="result-head">
-        <h2>Hasil Pembahasan</h2>
+        <h2>Hasil Pembahasan Lengkap</h2>
         <button type="button" id="copyBtn" class="btn-ghost">Salin Teks</button>
       </div>
       <div id="resultOutput" class="result-body"></div>
@@ -759,6 +841,7 @@
     const DEFAULT_QRIS_IMAGE = "qris-bayar.png";
     const SESSION_STORAGE_KEY = "satisfynex_user_session";
     const LOCAL_USERS_KEY = "satisfynex_local_users";
+    const MAX_FILES = 5;
     const MAX_FILE_BYTES = 3 * 1024 * 1024;
 
     const authPanel = document.getElementById("authPanel");
@@ -782,17 +865,16 @@
     const mapelSelect = document.getElementById("mapel");
     const jenjangSelect = document.getElementById("jenjang");
     const fotoInput = document.getElementById("fotoInput");
-    const previewWrap = document.getElementById("previewWrap");
-    const previewImg = document.getElementById("previewImg");
-    const previewName = document.getElementById("previewName");
-    const previewSize = document.getElementById("previewSize");
-    const removeFotoBtn = document.getElementById("removeFotoBtn");
+    const previewList = document.getElementById("previewList");
     const catatanInput = document.getElementById("catatan");
+    const singleMapelCheck = document.getElementById("singleMapelCheck");
+    const photoCount = document.getElementById("photoCount");
     const charCount = document.getElementById("charCount");
     const submitBtn = document.getElementById("submitBtn");
     const statusBox = document.getElementById("statusBox");
 
     const qrisPanel = document.getElementById("qrisPanel");
+    const spillPreviewText = document.getElementById("spillPreviewText");
     const qrisOrderBadge = document.getElementById("qrisOrderBadge");
     const qrisImage = document.getElementById("qrisImage");
     const qrisSummary = document.getElementById("qrisSummary");
@@ -806,9 +888,9 @@
 
     let authMode = "login";
     let activeUser = null;
-    let selectedBase64 = null;
-    let selectedMime = null;
+    let selectedPhotos = [];
     let currentOrderId = null;
+    let currentSpillText = "";
 
     function readLocalUsers() {
       try {
@@ -860,6 +942,7 @@
     function applyLoggedOutState() {
       activeUser = null;
       currentOrderId = null;
+      currentSpillText = "";
       sessionStorage.removeItem(SESSION_STORAGE_KEY);
       toolForm.style.display = "none";
       qrisPanel.style.display = "none";
@@ -978,55 +1061,124 @@
       qrisStatus.className = isOk ? "status-banner show ok" : "status-banner show";
     }
 
-    function resetFoto() {
-      selectedBase64 = null;
-      selectedMime = null;
-      fotoInput.value = "";
-      previewImg.src = "";
-      previewWrap.style.display = "none";
+    function renderPhotoList() {
+      previewList.innerHTML = "";
+      photoCount.textContent = `${selectedPhotos.length} / ${MAX_FILES} foto dipilih`;
+
+      selectedPhotos.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "preview-card";
+
+        const left = document.createElement("div");
+        left.className = "preview-left";
+
+        const img = document.createElement("img");
+        img.className = "preview-img";
+        img.src = item.dataUrl;
+        img.alt = `Lembar soal ${index + 1}`;
+
+        const meta = document.createElement("div");
+        meta.className = "preview-meta";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "preview-name";
+        nameEl.textContent = `${index + 1}. ${item.name}`;
+
+        const sizeEl = document.createElement("div");
+        sizeEl.className = "preview-size";
+        sizeEl.textContent = formatUkuran(item.size);
+
+        meta.appendChild(nameEl);
+        meta.appendChild(sizeEl);
+        left.appendChild(img);
+        left.appendChild(meta);
+
+        const btnRemove = document.createElement("button");
+        btnRemove.type = "button";
+        btnRemove.className = "btn-remove";
+        btnRemove.textContent = "Hapus";
+        btnRemove.addEventListener("click", () => {
+          selectedPhotos.splice(index, 1);
+          renderPhotoList();
+        });
+
+        card.appendChild(left);
+        card.appendChild(btnRemove);
+        previewList.appendChild(card);
+      });
     }
 
-    fotoInput.addEventListener("change", () => {
-      const file = fotoInput.files && fotoInput.files[0];
-      if (!file) return;
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(String(e.target.result || ""));
+        reader.onerror = () => reject(new Error("Gagal membaca file foto."));
+        reader.readAsDataURL(file);
+      });
+    }
 
-      if (!file.type.startsWith("image/")) {
-        showStatus("Silakan pilih file gambar (JPG, PNG, atau WEBP).");
-        resetFoto();
-        return;
+    fotoInput.addEventListener("change", async () => {
+      const files = Array.from(fotoInput.files || []);
+      fotoInput.value = "";
+      if (!files.length) return;
+
+      for (const file of files) {
+        if (selectedPhotos.length >= MAX_FILES) {
+          showStatus(`Maksimal ${MAX_FILES} lembar foto per order.`);
+          break;
+        }
+        if (!file.type.startsWith("image/")) {
+          showStatus(`File "${file.name}" bukan gambar (JPG/PNG/WEBP).`);
+          continue;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          showStatus(`File "${file.name}" melebihi batas 3 MB.`);
+          continue;
+        }
+
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          const commaIndex = dataUrl.indexOf(",");
+          const base64 = commaIndex >= 0 ? dataUrl.slice(commaIndex + 1) : null;
+          if (!base64) continue;
+
+          selectedPhotos.push({
+            name: file.name,
+            size: file.size,
+            mime: file.type,
+            dataUrl,
+            base64
+          });
+        } catch {
+          showStatus(`Gagal memuat "${file.name}".`);
+        }
       }
 
-      if (file.size > MAX_FILE_BYTES) {
-        showStatus("Ukuran foto maksimal 3 MB.");
-        resetFoto();
-        return;
-      }
-
-      selectedMime = file.type;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const dataUrl = String(e.target.result || "");
-        previewImg.src = dataUrl;
-        previewName.textContent = file.name;
-        previewSize.textContent = formatUkuran(file.size);
-        previewWrap.style.display = "block";
-        const commaIndex = dataUrl.indexOf(",");
-        selectedBase64 = commaIndex >= 0 ? dataUrl.slice(commaIndex + 1) : null;
-        statusBox.className = "status-banner";
-      };
-      reader.readAsDataURL(file);
+      renderPhotoList();
     });
 
-    removeFotoBtn.addEventListener("click", resetFoto);
     catatanInput.addEventListener("input", () => {
       charCount.textContent = `${catatanInput.value.length.toLocaleString("id-ID")} / 2.000 karakter catatan`;
     });
 
-    function tampilkanPanelQris(orderId, qrSrc) {
+    function buatSpillSingkat(mapel, jenjang, jumlahFoto, catatan) {
+      const infoSumber =
+        jumlahFoto > 0
+          ? `${jumlahFoto} lembar foto soal${catatan ? " + catatan" : ""}`
+          : "catatan soal yang kamu tulis";
+      const cuplikanCatatan = catatan
+        ? ` Fokus catatanmu: "${catatan.slice(0, 90)}${catatan.length > 90 ? "..." : ""}".`
+        : "";
+
+      return `Mapel ${mapel} (${jenjang}) dari ${infoSumber} sudah masuk antrean analisis.${cuplikanCatatan}\nLangkah 1: Identifikasi data/diketahui & konsep utama soal...`;
+    }
+
+    function tampilkanPanelQris(orderId, qrSrc, spillText) {
       currentOrderId = orderId;
+      currentSpillText = spillText;
       qrisOrderBadge.textContent = `Kode Order: ${orderId}`;
       qrisImage.src = qrSrc || DEFAULT_QRIS_IMAGE;
+      spillPreviewText.textContent = spillText;
 
       const tujuan = [];
       if (activeUser && activeUser.gmail) tujuan.push(activeUser.gmail);
@@ -1034,8 +1186,8 @@
 
       qrisSummary.textContent =
         tujuan.length > 0
-          ? `Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke ${tujuan.join(" & ")}.`
-          : `Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke Gmail & WA terdaftar.`;
+          ? `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke ${tujuan.join(" & ")}.`
+          : `1 Mapel: ${mapelSelect.value} (${jenjangSelect.value}). Jika proses lama, hasil dikirim ke Gmail & WA terdaftar.`;
 
       qrisStatus.className = "status-banner";
       qrisPanel.style.display = "block";
@@ -1051,22 +1203,33 @@
       }
 
       const catatan = catatanInput.value.trim();
-      if (!selectedBase64 && !catatan) {
-        showStatus("Silakan upload foto soal atau isi catatan teks terlebih dahulu.");
+      if (!selectedPhotos.length && !catatan) {
+        showStatus("Silakan upload minimal 1 foto soal atau isi catatan teks terlebih dahulu.");
+        return;
+      }
+
+      if (!singleMapelCheck.checked) {
+        showStatus("Centang pernyataan bahwa order ini hanya untuk 1 mata pelajaran.");
         return;
       }
 
       const orderId = `SN-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+      let spillText = buatSpillSingkat(
+        mapelSelect.value,
+        jenjangSelect.value,
+        selectedPhotos.length,
+        catatan
+      );
 
       if (!BACKEND_CREATE_ORDER_URL) {
-        showStatus("Kode QRIS ditampilkan untuk uji coba.", true);
-        tampilkanPanelQris(orderId, DEFAULT_QRIS_IMAGE);
+        showStatus("Cuplikan & kode QRIS ditampilkan untuk uji coba.", true);
+        tampilkanPanelQris(orderId, DEFAULT_QRIS_IMAGE, spillText);
         return;
       }
 
       submitBtn.disabled = true;
       resultSection.style.display = "none";
-      showStatus("Menyiapkan order & menampilkan kode QRIS...");
+      showStatus("Menyiapkan cuplikan & kode QRIS...");
 
       let qrSrc = DEFAULT_QRIS_IMAGE;
       let finalOrderId = orderId;
@@ -1082,9 +1245,13 @@
             no_hp: activeUser.no_hp,
             mapel: mapelSelect.value,
             jenjang: jenjangSelect.value,
+            single_subject_confirmed: true,
             catatan,
-            image_base64: selectedBase64,
-            image_mime: selectedMime
+            images: selectedPhotos.map((p) => ({
+              name: p.name,
+              mime: p.mime,
+              base64: p.base64
+            }))
           })
         });
         const data = await res.json();
@@ -1093,12 +1260,13 @@
         }
         if (data.order_id) finalOrderId = data.order_id;
         if (data.qris_image_url) qrSrc = data.qris_image_url;
-        showStatus("Kode QRIS siap di bawah ini.", true);
+        if (data.preview_text) spillText = data.preview_text;
+        showStatus("Cuplikan & kode QRIS siap di bawah ini.", true);
       } catch (err) {
-        showStatus(`${err.message || "Gagal membuat order."} QRIS tetap ditampilkan.`, false);
+        showStatus(`${err.message || "Gagal membuat order."} Cuplikan & QRIS tetap ditampilkan.`, false);
       } finally {
         submitBtn.disabled = false;
-        tampilkanPanelQris(finalOrderId, qrSrc);
+        tampilkanPanelQris(finalOrderId, qrSrc, spillText);
       }
     });
 
@@ -1111,15 +1279,19 @@
       if (!currentOrderId) return;
 
       if (!BACKEND_STATUS_URL) {
+        resultOutput.textContent =
+          `${currentSpillText}\n\nLangkah 2 & seterusnya: Akan terbuka otomatis setelah konfirmasi pembayaran QRIS aktif di server, atau dikirim ke Gmail & WhatsApp terdaftar bila proses lama.`;
+        resultSection.style.display = "block";
         showQrisStatus(
-          `Order ${currentOrderId} dicatat di browser. Endpoint otomatis belum dihubungkan; jika proses lama, hasil dikirim ke Gmail & WA akunmu.`,
+          "Mode uji coba: cuplikan dibuka di bawah. Sambungkan BACKEND_STATUS_URL untuk verifikasi pembayaran otomatis.",
           true
         );
+        resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
 
       paidConfirmBtn.disabled = true;
-      showQrisStatus("Memeriksa status pembayaran & hasil pembahasan...", true);
+      showQrisStatus("Memverifikasi pembayaran & membuka hasil lengkap...", true);
 
       try {
         const res = await fetch(`${BACKEND_STATUS_URL}?order_id=${encodeURIComponent(currentOrderId)}`);
@@ -1127,15 +1299,16 @@
         if (res.ok && data.status === "COMPLETED" && data.result_text) {
           resultOutput.textContent = data.result_text;
           resultSection.style.display = "block";
-          showQrisStatus("Pembahasan siap dibaca di bawah.", true);
+          showQrisStatus("Pembayaran terkonfirmasi — hasil lengkap terbuka di bawah.", true);
+          resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } else {
           showQrisStatus(
-            "Pembayaran atau pembahasan masih diproses. Jika proses lama, hasil dikirim ke Gmail & WA.",
+            "Pembayaran belum terkonfirmasi atau pembahasan masih diproses. Jika proses lama, hasil dikirim ke Gmail & WA.",
             true
           );
         }
       } catch {
-        showQrisStatus("Belum bisa memeriksa status otomatis saat ini.", false);
+        showQrisStatus("Belum bisa memeriksa status pembayaran saat ini.", false);
       } finally {
         paidConfirmBtn.disabled = false;
       }
